@@ -109,7 +109,7 @@ export default function ShopClient({
           <h1 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-stone-900 mb-2 sm:mb-3 leading-[1.15] tracking-tight">
             فروشگاه{' '}
             <span className="relative inline-block">
-              <span className="relative z-10 text-[#1e5d3f]">دکتر معجون</span>
+              <span className="relative z-10 text-[#1e5d3f]">معجون دات ای ار</span>
               <DecorativeLine className="absolute -bottom-1 sm:-bottom-2 right-0 text-[#1e5d3f] w-16 sm:w-20" />
             </span>
           </h1>

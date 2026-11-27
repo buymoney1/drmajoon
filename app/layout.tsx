@@ -13,7 +13,7 @@ const vazir = Vazirmatn({
 })
 
 export const metadata: Metadata = {
-  title: 'دکتر معجون | طبیعت، سلامت، زندگی',
+  title: 'معجون دات ای ار | طبیعت، سلامت، زندگی',
   description: 'سفارش آنلاین معجون‌های گیاهی',
 }
 

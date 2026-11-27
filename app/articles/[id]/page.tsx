@@ -81,7 +81,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const article = await prisma.article.findUnique({ where: { id } })
 
   if (!article) {
-    return { title: 'مقاله یافت نشد | دکتر معجون' }
+    return { title: 'مقاله یافت نشد | معجون دات ای ار' }
   }
 
   return {
@@ -121,8 +121,8 @@ export default async function ArticleDetailPage({ params }: Props) {
     '@type': 'Article',
     headline: article.title,
     datePublished: new Date(article.createdAt).toISOString(),
-    author: { '@type': 'Organization', name: 'دکتر معجون' },
-    publisher: { '@type': 'Organization', name: 'دکتر معجون' },
+    author: { '@type': 'Organization', name: 'معجون دات ای ار' },
+    publisher: { '@type': 'Organization', name: 'معجون دات ای ار' },
   }
 
   return (
@@ -173,7 +173,7 @@ export default async function ArticleDetailPage({ params }: Props) {
                     </li>
                     <li className="flex items-center gap-2">
                       <User className="w-3.5 h-3.5 text-stone-300" />
-                      تیم دکتر معجون
+                      تیم معجون دات ای ار
                     </li>
                   </ul>
                 </div>
@@ -224,7 +224,7 @@ export default async function ArticleDetailPage({ params }: Props) {
                   <div className="w-7 h-7 rounded-full bg-gradient-to-br from-emerald-100 to-emerald-200 flex items-center justify-center text-[10px] font-bold text-emerald-700 shadow-sm">
                     د
                   </div>
-                  تیم دکتر معجون
+                  تیم معجون دات ای ار
                 </span>
                 <span className="flex items-center gap-1.5">
                   <Calendar className="w-3.5 h-3.5 text-stone-300" />

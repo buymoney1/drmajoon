@@ -51,7 +51,7 @@ export default function Header() {
               </div>
               <div className="flex flex-col leading-tight min-w-0">
                 <span className="font-black text-xs sm:text-sm text-[#1e5d3f] whitespace-nowrap">
-                  دکتر معجون
+                  معجون دات ای ار
                 </span>
                 <span className="hidden sm:block text-[9px] sm:text-[10px] text-stone-400 font-medium whitespace-nowrap">
                   طبیعت، سلامت، زندگی

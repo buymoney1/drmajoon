@@ -10,7 +10,7 @@ export default function Footer() {
           <div>
             <div className="flex items-center gap-2 mb-4">
               <Leaf className="w-7 h-7" />
-              <span className="font-bold text-xl">دکتر معجون</span>
+              <span className="font-bold text-xl">معجون دات ای ار</span>
             </div>
             <p className="text-sm text-white/70 leading-relaxed">
               طبیعت، سلامت، زندگی. با ما سلامتی را به خانه خود بیاورید.
@@ -49,7 +49,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="w-4 h-4" />
-                info@drmajoon.ir
+                info@majooun.ir
               </li>
               <li className="flex items-center gap-2">
                 <MapPin className="w-4 h-4" />
@@ -66,7 +66,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-white/10 mt-8 pt-6 text-center text-sm text-white/50">
-          © ۱۴۰۳ دکتر معجون. تمامی حقوق محفوظ است.
+          © ۱۴۰۳ معجون دات ای ار. تمامی حقوق محفوظ است.
         </div>
       </div>
     </footer>

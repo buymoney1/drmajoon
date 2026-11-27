@@ -94,7 +94,7 @@ export default function AdminLogin() {
             ورود به پنل مدیریت
           </h1>
           <p className="text-[11px] text-stone-400 font-medium">
-            دکتر معجون — پنل ادمین
+            معجون دات ای ار — پنل ادمین
           </p>
         </div>
 

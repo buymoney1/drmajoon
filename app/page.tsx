@@ -437,7 +437,7 @@ export default async function Home() {
 
                 <div className="relative w-full h-full rounded-[1.75rem] sm:rounded-[2rem] md:rounded-[2.5rem] overflow-hidden border border-stone-200/80 shadow-2xl shadow-emerald-900/10 bg-stone-100">
                   <Image
-                    src="/images/majoon.webp"
+                    src="/images/majooun.png"
                     alt="گیاهان دارویی"
                     fill
                     priority
@@ -490,7 +490,7 @@ export default async function Home() {
               </span>
             </div>
             <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-stone-900 mb-2 sm:mb-3">
-              چرا دکتر معجون؟
+              چرا معجون دات ای ار؟
             </h2>
             <p className="text-stone-500 text-xs sm:text-sm max-w-lg mx-auto">
               تعهد ما به سلامتی شما با کیفیت، اصالت و اعتماد
@@ -755,7 +755,7 @@ export default async function Home() {
               مشتریان درباره‌مون چی می‌گن؟
             </h2>
             <p className="text-stone-500 text-xs sm:text-sm max-w-lg mx-auto">
-              هزاران نفر با دکتر معجون سلامتی‌شون رو بهبود دادن
+              هزاران نفر با معجون دات ای ار سلامتی‌شون رو بهبود دادن
             </p>
           </div>
 

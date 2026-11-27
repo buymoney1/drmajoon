@@ -145,7 +145,7 @@ export default function ArticlesClient({ articles }: { articles: Article[] }) {
           <h1 className="text-3xl md:text-4xl lg:text-5xl font-black text-stone-900 mb-4 leading-[1.15] tracking-tight">
             مقالات{' '}
             <span className="relative inline-block">
-              <span className="relative z-10 text-[#2D6A4F]">دکتر معجون</span>
+              <span className="relative z-10 text-[#2D6A4F]">معجون دات ای ار</span>
               <DecorativeLine className="absolute -bottom-2 right-0 text-[#2D6A4F]" />
             </span>
           </h1>

@@ -5,7 +5,7 @@ import ArticlesClient from './ArticlesClient'
 import { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'مقالات آموزشی | دکتر معجون',
+  title: 'مقالات آموزشی | معجون دات ای ار',
   description:
     'جدیدترین مقالات علمی و کاربردی در زمینه گیاهان دارویی، طب سنتی و سلامتی',
 }

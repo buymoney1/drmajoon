@@ -88,7 +88,7 @@ export default function Sidebar() {
             </div>
             <div className="flex-1 min-w-0">
               <p className="font-black text-sm text-stone-900 leading-tight">
-                دکتر معجون
+                معجون دات ای ار
               </p>
               <p className="text-[10px] text-stone-400 font-medium mt-0.5">
                 پنل مدیریت
