@@ -119,21 +119,21 @@ export default function ArticlesClient({ articles }: { articles: Article[] }) {
   return (
     <div
       dir="rtl"
-      className="min-h-screen bg-[#FBFBF9] selection:bg-[#2D6A4F]/20 selection:text-[#0F1F18] relative"
+      className="min-h-screen bg-[#EAE0D5] selection:bg-[#2C3E35]/20 selection:text-[#2C3E35] relative"
     >
       {/* ===== Background Texture ===== */}
       <div
         className="fixed inset-0 pointer-events-none opacity-[0.012]"
         style={{
-          backgroundImage: `radial-gradient(circle at 25% 35%, #2D6A4F 1px, transparent 1px),
+          backgroundImage: `radial-gradient(circle at 25% 35%, #2C3E35 1px, transparent 1px),
                             radial-gradient(circle at 75% 65%, #166534 1px, transparent 1px)`,
           backgroundSize: '64px 64px',
         }}
       />
 
       {/* ===== Background Blurs ===== */}
-      <div className="fixed top-0 right-0 w-[60%] h-[60%] bg-[#2D6A4F]/[0.04] rounded-full blur-[150px] pointer-events-none -translate-y-1/4 translate-x-1/4" />
-      <div className="fixed bottom-0 left-0 w-[50%] h-[50%] bg-[#e6b741]/[0.03] rounded-full blur-[130px] pointer-events-none translate-y-1/4 -translate-x-1/4" />
+      <div className="fixed top-0 right-0 w-[60%] h-[60%] bg-[#2C3E35]/[0.04] rounded-full blur-[150px] pointer-events-none -translate-y-1/4 translate-x-1/4" />
+      <div className="fixed bottom-0 left-0 w-[50%] h-[50%] bg-[#604B34]/[0.03] rounded-full blur-[130px] pointer-events-none translate-y-1/4 -translate-x-1/4" />
 
    
 
@@ -145,8 +145,8 @@ export default function ArticlesClient({ articles }: { articles: Article[] }) {
           <h1 className="text-3xl md:text-4xl lg:text-5xl font-black text-stone-900 mb-4 leading-[1.15] tracking-tight">
             مقالات{' '}
             <span className="relative inline-block">
-              <span className="relative z-10 text-[#2D6A4F]">معجون دات ای ار</span>
-              <DecorativeLine className="absolute -bottom-2 right-0 text-[#2D6A4F]" />
+              <span className="relative z-10 text-[#2C3E35]">نووان</span>
+              <DecorativeLine className="absolute -bottom-2 right-0 text-[#2C3E35]" />
             </span>
           </h1>
 
@@ -162,7 +162,7 @@ export default function ArticlesClient({ articles }: { articles: Article[] }) {
         <div className="max-w-lg mx-auto">
           <form
             onSubmit={(e) => e.preventDefault()}
-            className="relative flex items-center bg-white border border-stone-200/80 rounded-full overflow-hidden shadow-sm shadow-black/[0.02] transition-all focus-within:border-[#2D6A4F]/40 focus-within:shadow-md focus-within:shadow-emerald-100/30"
+            className="relative flex items-center bg-white border border-stone-200/80 rounded-full overflow-hidden shadow-sm shadow-black/[0.02] transition-all focus-within:border-[#2C3E35]/40 focus-within:shadow-md focus-within:shadow-emerald-100/30"
           >
             <Search className="absolute right-4 w-4 h-4 text-stone-400 flex-shrink-0" />
             <input
@@ -206,7 +206,7 @@ export default function ArticlesClient({ articles }: { articles: Article[] }) {
               {search && (
                 <button
                   onClick={() => setSearch('')}
-                  className="inline-flex items-center gap-2 text-xs font-bold text-[#2D6A4F] hover:text-[#1e4a37] bg-emerald-50 hover:bg-emerald-100 px-4 py-2.5 rounded-full transition-all"
+                  className="inline-flex items-center gap-2 text-xs font-bold text-[#2C3E35] hover:text-[#26362E] bg-emerald-50 hover:bg-emerald-100 px-4 py-2.5 rounded-full transition-all"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   نمایش همه مقالات
@@ -219,7 +219,7 @@ export default function ArticlesClient({ articles }: { articles: Article[] }) {
               {featured && (
                 <Link
                   href={`/articles/${featured.id}`}
-                  className="group block bg-white rounded-[28px] border border-stone-200/80 overflow-hidden hover:border-[#2D6A4F]/30 hover:shadow-xl hover:shadow-emerald-100/30 transition-all duration-300 mb-8"
+                  className="group block bg-white rounded-[28px] border border-stone-200/80 overflow-hidden hover:border-[#2C3E35]/30 hover:shadow-xl hover:shadow-emerald-100/30 transition-all duration-300 mb-8"
                 >
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
                     {featured.image && (
@@ -233,8 +233,8 @@ export default function ArticlesClient({ articles }: { articles: Article[] }) {
                           unoptimized
                         />
                         {/* Featured Badge */}
-                        <span className="absolute top-4 right-4 inline-flex items-center gap-1.5 bg-[#2D6A4F] text-white px-3 py-1.5 rounded-full text-[10px] font-bold shadow-lg shadow-emerald-900/20">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#e6b741] animate-pulse" />
+                        <span className="absolute top-4 right-4 inline-flex items-center gap-1.5 bg-[#2C3E35] text-white px-3 py-1.5 rounded-full text-[10px] font-bold shadow-lg shadow-emerald-900/20">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#604B34] animate-pulse" />
                           مقاله ویژه
                         </span>
                         {/* Overlay */}
@@ -257,7 +257,7 @@ export default function ArticlesClient({ articles }: { articles: Article[] }) {
                       </div>
 
                       {/* Title */}
-                      <h2 className="text-xl md:text-2xl lg:text-3xl font-black text-stone-900 mb-4 leading-tight group-hover:text-[#2D6A4F] transition-colors">
+                      <h2 className="text-xl md:text-2xl lg:text-3xl font-black text-stone-900 mb-4 leading-tight group-hover:text-[#2C3E35] transition-colors">
                         {featured.title}
                       </h2>
 
@@ -267,7 +267,7 @@ export default function ArticlesClient({ articles }: { articles: Article[] }) {
                       </p>
 
                       {/* CTA */}
-                      <span className="inline-flex items-center gap-2 text-[#2D6A4F] font-bold text-xs self-start bg-emerald-50 group-hover:bg-[#2D6A4F] group-hover:text-white px-4 py-2.5 rounded-full transition-all duration-300">
+                      <span className="inline-flex items-center gap-2 text-[#2C3E35] font-bold text-xs self-start bg-emerald-50 group-hover:bg-[#2C3E35] group-hover:text-white px-4 py-2.5 rounded-full transition-all duration-300">
                         ادامه مطلب
                         <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
                       </span>
@@ -299,7 +299,7 @@ function ArticleCard({ article }: { article: Article }) {
   return (
     <Link
       href={`/articles/${article.id}`}
-      className="group block bg-white rounded-[24px] border border-stone-200/80 overflow-hidden hover:border-[#2D6A4F]/30 hover:shadow-xl hover:shadow-emerald-100/20 transition-all duration-300 hover:-translate-y-1"
+      className="group block bg-white rounded-[24px] border border-stone-200/80 overflow-hidden hover:border-[#2C3E35]/30 hover:shadow-xl hover:shadow-emerald-100/20 transition-all duration-300 hover:-translate-y-1"
     >
       {/* Cover Image */}
       <div className="relative aspect-[16/10] bg-stone-50 overflow-hidden">
@@ -339,7 +339,7 @@ function ArticleCard({ article }: { article: Article }) {
         </div>
 
         {/* Title */}
-        <h3 className="text-sm font-bold text-stone-800 mb-2 line-clamp-2 leading-relaxed group-hover:text-[#2D6A4F] transition-colors">
+        <h3 className="text-sm font-bold text-stone-800 mb-2 line-clamp-2 leading-relaxed group-hover:text-[#2C3E35] transition-colors">
           {article.title}
         </h3>
 
@@ -351,10 +351,10 @@ function ArticleCard({ article }: { article: Article }) {
         {/* Footer */}
         <div className="flex items-center justify-between pt-3 border-t border-stone-100">
           <span className="text-[10px] text-stone-400 flex items-center gap-1">
-            <Hash className="w-3 h-3 text-[#2D6A4F]/60" />
+            <Hash className="w-3 h-3 text-[#2C3E35]/60" />
             مقاله
           </span>
-          <span className="text-[11px] text-[#2D6A4F] font-bold flex items-center gap-1 group-hover:gap-1.5 transition-all">
+          <span className="text-[11px] text-[#2C3E35] font-bold flex items-center gap-1 group-hover:gap-1.5 transition-all">
             مطالعه
             <ArrowLeft className="w-3 h-3 group-hover:-translate-x-0.5 transition-transform" />
           </span>

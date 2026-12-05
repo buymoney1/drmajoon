@@ -1,16 +1,77 @@
 /* app/globals.css */
 @import "tailwindcss";
 
+/* ============================================================
+   NUVAN — Premium Light Theme
+   Palette remaps the neutral / green / accent scales so every
+   existing utility class (stone-*, emerald-*, amber-*) resolves
+   to a cohesive, warm, premium palette.
+   ============================================================ */
+@theme {
+  /* Warm taupe neutrals (surfaces, borders, text) */
+  --color-stone-50:  #F7F2EC;
+  --color-stone-100: #EFE7DC;
+  --color-stone-200: #E4DACE;
+  --color-stone-300: #D2C6B7;
+  --color-stone-400: #9E8F7D;
+  --color-stone-500: #8A7B6B;
+  --color-stone-600: #6E6152;
+  --color-stone-700: #574C40;
+  --color-stone-800: #423A31;
+  --color-stone-900: #2C2620;
 
+  /* Soft sage — primary brand green */
+  --color-emerald-50:  #EDF1ED;
+  --color-emerald-100: #DEE7E0;
+  --color-emerald-200: #C8D5CA;
+  --color-emerald-300: #A9BCAD;
+  --color-emerald-400: #7E9784;
+  --color-emerald-500: #5C7A64;
+  --color-emerald-600: #47614F;
+  --color-emerald-700: #3A5042;
+  --color-emerald-800: #2F4236;
+  --color-emerald-900: #28382F;
+
+  /* Warm brown / caramel — secondary accents & highlights */
+  --color-amber-50:  #F2ECE3;
+  --color-amber-100: #E7DCCB;
+  --color-amber-200: #D6C4AC;
+  --color-amber-300: #C0A98C;
+  --color-amber-400: #A6886A;
+  --color-amber-500: #8A6A4A;
+  --color-amber-600: #604B34;
+  --color-amber-700: #4E3C29;
+  --color-amber-800: #3E3021;
+  --color-amber-900: #2F241A;
+
+  /* Named brand tokens (optional use) */
+  --color-brand: #2C3E35;
+  --color-brand-dark: #22302A;
+  --color-accent: #4D3541;
+  --color-highlight: #604B34;
+  --color-contrast: #413D51;
+  --color-sand: #EAE0D5;
+  --color-border-soft: #C2B8AE;
+
+  --shadow-soft: 0 2px 14px rgba(44, 38, 32, 0.05);
+  --shadow-card: 0 10px 34px -12px rgba(44, 38, 32, 0.14);
+}
 
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  background-color: #f8faf5;
-  color: #1a1a1a;
+  background-color: #EAE0D5;
+  color: #2C3E35;
   font-family: var(--font-vazirmatn), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: rgba(77, 53, 65, 0.18);
+  color: #2C3E35;
 }
 
 /* ===== Container با پدینگ ===== */
@@ -44,21 +105,22 @@ body {
 
 /* ===== اسکرول‌بار سفارشی ===== */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e5d3f;
-  border-radius: 4px;
+  background: #C2B8AE;
+  border-radius: 999px;
+  border: 2px solid #EAE0D5;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #153f2b;
+  background: #A79B8E;
 }
 
 /* ===== انیمیشن‌ها ===== */
@@ -74,7 +136,7 @@ body {
 /* ==================== Slim Scrollbar for Horizontal Lists ==================== */
 .slim-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: rgba(30, 93, 63, 0.2) transparent;
+  scrollbar-color: rgba(44, 62, 53, 0.2) transparent;
 }
 
 .slim-scrollbar::-webkit-scrollbar {
@@ -87,11 +149,11 @@ body {
 }
 
 .slim-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(30, 93, 63, 0.15);
+  background: rgba(44, 62, 53, 0.15);
   border-radius: 999px;
   transition: background 0.2s;
 }
 
 .slim-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(30, 93, 63, 0.3);
+  background: rgba(44, 62, 53, 0.3);
 }

@@ -9,21 +9,21 @@ export default function AdminPanelLayout({
   return (
     <div
       dir="rtl"
-      className="min-h-screen bg-[#FBFBF9] selection:bg-[#1e5d3f]/20 selection:text-[#0F1F18] relative"
+      className="min-h-screen bg-[#EAE0D5] selection:bg-[#2C3E35]/20 selection:text-[#2C3E35] relative"
     >
       {/* ===== Background Texture ===== */}
       <div
         className="fixed inset-0 pointer-events-none opacity-[0.012]"
         style={{
-          backgroundImage: `radial-gradient(circle at 25% 35%, #1e5d3f 1px, transparent 1px),
-                            radial-gradient(circle at 75% 65%, #2a7d57 1px, transparent 1px)`,
+          backgroundImage: `radial-gradient(circle at 25% 35%, #2C3E35 1px, transparent 1px),
+                            radial-gradient(circle at 75% 65%, #3D5147 1px, transparent 1px)`,
           backgroundSize: '64px 64px',
         }}
       />
 
       {/* ===== Background Blurs ===== */}
-      <div className="fixed top-0 right-0 w-[60%] h-[60%] bg-[#1e5d3f]/[0.04] rounded-full blur-[150px] pointer-events-none -translate-y-1/4 translate-x-1/4" />
-      <div className="fixed bottom-0 left-0 w-[50%] h-[50%] bg-[#e6b741]/[0.03] rounded-full blur-[130px] pointer-events-none translate-y-1/4 -translate-x-1/4" />
+      <div className="fixed top-0 right-0 w-[60%] h-[60%] bg-[#2C3E35]/[0.04] rounded-full blur-[150px] pointer-events-none -translate-y-1/4 translate-x-1/4" />
+      <div className="fixed bottom-0 left-0 w-[50%] h-[50%] bg-[#604B34]/[0.03] rounded-full blur-[130px] pointer-events-none translate-y-1/4 -translate-x-1/4" />
 
       {/* ===== Mobile Top Bar + Drawer ===== */}
       <MobileSidebar />

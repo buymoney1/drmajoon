@@ -31,9 +31,9 @@ export default async function OrdersPage() {
         <div className="flex items-center gap-3 mb-2">
           <div className="relative hidden sm:block">
             <div className="w-9 h-9 bg-emerald-50 rounded-xl flex items-center justify-center shadow-sm">
-              <ShoppingCart className="w-4 h-4 text-[#1e5d3f]" />
+              <ShoppingCart className="w-4 h-4 text-[#2C3E35]" />
             </div>
-            <DecorativeCircle size={18} className="absolute -top-1 -right-1.5 text-[#e6b741]/60" />
+            <DecorativeCircle size={18} className="absolute -top-1 -right-1.5 text-[#604B34]/60" />
           </div>
           <h1 className="text-2xl sm:text-3xl font-black text-stone-900">مدیریت سفارشات</h1>
         </div>
@@ -77,7 +77,7 @@ export default async function OrdersPage() {
                         href={`/admin/customers/${order.customerId}`}
                         className="block group/name"
                       >
-                        <p className="font-bold text-xs text-stone-800 mb-0.5 group-hover/name:text-[#1e5d3f] transition-colors">
+                        <p className="font-bold text-xs text-stone-800 mb-0.5 group-hover/name:text-[#2C3E35] transition-colors">
                           {order.customerName}
                         </p>
                         <p className="text-[10px] text-stone-400 font-medium">
@@ -105,7 +105,7 @@ export default async function OrdersPage() {
                     {/* Price */}
                     <td className="p-4">
                       <div className="flex items-baseline gap-1">
-                        <span className="font-black text-xs text-[#153f2b]">
+                        <span className="font-black text-xs text-[#22302A]">
                           {order.totalPrice.toLocaleString('fa-IR')}
                         </span>
                         <span className="text-[10px] text-stone-400 font-medium">تومان</span>
@@ -132,7 +132,7 @@ export default async function OrdersPage() {
                     <td className="p-4">
                       <Link
                         href={`/admin/orders/${order.id}`}
-                        className="group/btn inline-flex items-center gap-1.5 bg-stone-50 hover:bg-emerald-50 text-stone-500 hover:text-[#1e5d3f] px-3 py-2 rounded-full text-[10px] font-bold transition-all active:scale-95"
+                        className="group/btn inline-flex items-center gap-1.5 bg-stone-50 hover:bg-emerald-50 text-stone-500 hover:text-[#2C3E35] px-3 py-2 rounded-full text-[10px] font-bold transition-all active:scale-95"
                       >
                         جزئیات
                         <ChevronLeft className="w-3 h-3 group-hover/btn:-translate-x-0.5 transition-transform" />

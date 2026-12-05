@@ -111,11 +111,11 @@ export default function MediaPicker({
           <div className="flex items-center gap-3">
             <div className="relative">
               <div className="w-10 h-10 bg-emerald-50 rounded-2xl flex items-center justify-center shadow-sm">
-                <ImageIcon className="w-4 h-4 text-[#1e5d3f]" />
+                <ImageIcon className="w-4 h-4 text-[#2C3E35]" />
               </div>
               <DecorativeCircle
                 size={16}
-                className="absolute -top-1 -right-1.5 text-[#e6b741]/60"
+                className="absolute -top-1 -right-1.5 text-[#604B34]/60"
               />
             </div>
             <div>
@@ -194,8 +194,8 @@ export default function MediaPicker({
                     onClick={() => onSelect(item.url)}
                     className={`group relative aspect-square rounded-2xl overflow-hidden transition-all duration-300 ${
                       isSelected
-                        ? 'ring-2 ring-[#1e5d3f] ring-offset-2 shadow-[0_8px_20px_-8px_rgba(30,93,63,0.4)]'
-                        : 'hover:shadow-[0_8px_20px_-8px_rgba(30,93,63,0.2)]'
+                        ? 'ring-2 ring-[#2C3E35] ring-offset-2 shadow-[0_8px_20px_-8px_rgba(44,62,53,0.4)]'
+                        : 'hover:shadow-[0_8px_20px_-8px_rgba(44,62,53,0.2)]'
                     }`}
                   >
                     <Image
@@ -216,7 +216,7 @@ export default function MediaPicker({
                     />
 
                     {isSelected && (
-                      <div className="absolute top-2 right-2 w-6 h-6 bg-[#1e5d3f] rounded-full flex items-center justify-center shadow-lg shadow-emerald-900/40">
+                      <div className="absolute top-2 right-2 w-6 h-6 bg-[#2C3E35] rounded-full flex items-center justify-center shadow-lg shadow-emerald-900/40">
                         <Check
                           className="w-3.5 h-3.5 text-white"
                           strokeWidth={3}
@@ -239,11 +239,11 @@ export default function MediaPicker({
         {/* Footer */}
         <div className="p-4 border-t border-stone-100 bg-stone-50/50 flex items-center justify-between">
           <div className="flex items-center gap-2 text-[10px] text-stone-400 font-medium">
-            <Sparkles className="w-3 h-3 text-[#e6b741]" />
+            <Sparkles className="w-3 h-3 text-[#604B34]" />
             برای انتخاب، روی تصویر کلیک کنید
           </div>
           {selectedUrl && (
-            <div className="flex items-center gap-1.5 text-[10px] font-bold text-[#1e5d3f] bg-emerald-50 px-2.5 py-1 rounded-full">
+            <div className="flex items-center gap-1.5 text-[10px] font-bold text-[#2C3E35] bg-emerald-50 px-2.5 py-1 rounded-full">
               <Check className="w-3 h-3" strokeWidth={3} />
               تصویر انتخاب شده
             </div>

@@ -87,21 +87,21 @@ export default function ShopClient({
   return (
     <div
       dir="rtl"
-      className="min-h-screen bg-[#FBFBF9] selection:bg-[#1e5d3f]/20 selection:text-[#0F1F18] relative"
+      className="min-h-screen bg-[#EAE0D5] selection:bg-[#2C3E35]/20 selection:text-[#2C3E35] relative"
     >
       {/* ===== Background Texture ===== */}
       <div
         className="fixed inset-0 pointer-events-none opacity-[0.012]"
         style={{
-          backgroundImage: `radial-gradient(circle at 25% 35%, #1e5d3f 1px, transparent 1px),
-                            radial-gradient(circle at 75% 65%, #2a7d57 1px, transparent 1px)`,
+          backgroundImage: `radial-gradient(circle at 25% 35%, #2C3E35 1px, transparent 1px),
+                            radial-gradient(circle at 75% 65%, #3D5147 1px, transparent 1px)`,
           backgroundSize: '64px 64px',
         }}
       />
 
       {/* ===== Background Blurs ===== */}
-      <div className="fixed top-0 right-0 w-[60%] h-[60%] bg-[#1e5d3f]/[0.04] rounded-full blur-[150px] pointer-events-none -translate-y-1/4 translate-x-1/4" />
-      <div className="fixed bottom-0 left-0 w-[50%] h-[50%] bg-[#e6b741]/[0.03] rounded-full blur-[130px] pointer-events-none translate-y-1/4 -translate-x-1/4" />
+      <div className="fixed top-0 right-0 w-[60%] h-[60%] bg-[#2C3E35]/[0.04] rounded-full blur-[150px] pointer-events-none -translate-y-1/4 translate-x-1/4" />
+      <div className="fixed bottom-0 left-0 w-[50%] h-[50%] bg-[#604B34]/[0.03] rounded-full blur-[130px] pointer-events-none translate-y-1/4 -translate-x-1/4" />
 
       {/* ==================== Hero (Compact) ==================== */}
       <section className="pt-5 sm:pt-8 pb-3 sm:pb-5 px-4">
@@ -109,8 +109,8 @@ export default function ShopClient({
           <h1 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-stone-900 mb-2 sm:mb-3 leading-[1.15] tracking-tight">
             فروشگاه{' '}
             <span className="relative inline-block">
-              <span className="relative z-10 text-[#1e5d3f]">معجون دات ای ار</span>
-              <DecorativeLine className="absolute -bottom-1 sm:-bottom-2 right-0 text-[#1e5d3f] w-16 sm:w-20" />
+              <span className="relative z-10 text-[#2C3E35]">نووان</span>
+              <DecorativeLine className="absolute -bottom-1 sm:-bottom-2 right-0 text-[#2C3E35] w-16 sm:w-20" />
             </span>
           </h1>
 
@@ -173,8 +173,8 @@ export default function ShopClient({
               onClick={() => setSelectedCategory(null)}
               className={`flex-shrink-0 inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-[10px] sm:text-[11px] font-bold transition-all duration-300 whitespace-nowrap ${
                 !selectedCategory
-                  ? 'bg-[#1e5d3f] text-white shadow-[0_4px_12px_-4px_rgba(30,93,63,0.4)]'
-                  : 'bg-white/85 backdrop-blur-sm text-stone-500 hover:bg-white hover:text-[#1e5d3f] shadow-sm'
+                  ? 'bg-[#2C3E35] text-white shadow-[0_4px_12px_-4px_rgba(44,62,53,0.4)]'
+                  : 'bg-white/85 backdrop-blur-sm text-stone-500 hover:bg-white hover:text-[#2C3E35] shadow-sm'
               }`}
             >
               <Hash className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
@@ -200,8 +200,8 @@ export default function ShopClient({
                   onClick={() => setSelectedCategory(cat)}
                   className={`flex-shrink-0 inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-[10px] sm:text-[11px] font-bold transition-all duration-300 whitespace-nowrap ${
                     isActive
-                      ? 'bg-[#1e5d3f] text-white shadow-[0_4px_12px_-4px_rgba(30,93,63,0.4)]'
-                      : 'bg-white/85 backdrop-blur-sm text-stone-500 hover:bg-white hover:text-[#1e5d3f] shadow-sm'
+                      ? 'bg-[#2C3E35] text-white shadow-[0_4px_12px_-4px_rgba(44,62,53,0.4)]'
+                      : 'bg-white/85 backdrop-blur-sm text-stone-500 hover:bg-white hover:text-[#2C3E35] shadow-sm'
                   }`}
                 >
                   {cat}
@@ -252,7 +252,7 @@ export default function ShopClient({
                     setSearch('')
                     setSelectedCategory(null)
                   }}
-                  className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold text-[#1e5d3f] hover:text-[#153f2b] bg-emerald-50 hover:bg-emerald-100 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full transition-all"
+                  className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold text-[#2C3E35] hover:text-[#22302A] bg-emerald-50 hover:bg-emerald-100 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full transition-all"
                 >
                   <X className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                   پاک کردن فیلترها
@@ -274,7 +274,7 @@ export default function ShopClient({
                 {hasActiveFilter && (
                   <div className="flex items-center gap-1.5 flex-wrap justify-end">
                     {selectedCategory && (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#1e5d3f] bg-emerald-50 px-2 py-0.5 sm:py-1 rounded-full">
+                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#2C3E35] bg-emerald-50 px-2 py-0.5 sm:py-1 rounded-full">
                         <Hash className="w-2.5 h-2.5" />
                         {selectedCategory}
                         <button

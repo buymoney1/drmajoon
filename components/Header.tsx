@@ -36,7 +36,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 px-3 sm:px-4 py-3 sm:py-4">
-      <div className="max-w-6xl mx-auto bg-white/80 backdrop-blur-xl shadow-lg shadow-black/[0.03] rounded-[20px] sm:rounded-full border border-stone-200/50 overflow-hidden">
+      <div className="max-w-6xl mx-auto bg-white/80 backdrop-blur-xl shadow-lg shadow-[rgba(44,38,32,0.05)] rounded-[20px] sm:rounded-full border border-[#C2B8AE]/40 overflow-hidden">
         {/* ===== Main Bar ===== */}
         <div className="px-3 sm:px-4 py-2 sm:py-2.5">
           <div className="flex items-center justify-between gap-2 sm:gap-3 md:gap-4">
@@ -46,15 +46,15 @@ export default function Header() {
               className="flex items-center gap-2.5 sm:gap-3 flex-shrink-0 group min-w-0"
               onClick={() => setMobileOpen(false)}
             >
-              <div className="relative w-9 h-9 sm:w-10 sm:h-10 bg-gradient-to-br from-emerald-50 to-emerald-100/50 rounded-xl flex items-center justify-center border border-emerald-100 shadow-sm transition-transform group-hover:scale-105 flex-shrink-0">
-                <Leaf className="w-4 h-4 sm:w-5 sm:h-5 text-[#1e5d3f]" />
+              <div className="relative w-9 h-9 sm:w-10 sm:h-10 bg-[#2C3E35] rounded-xl flex items-center justify-center shadow-sm transition-transform group-hover:scale-105 flex-shrink-0">
+                <Leaf className="w-4 h-4 sm:w-5 sm:h-5 text-[#EAE0D5]" />
               </div>
               <div className="flex flex-col leading-tight min-w-0">
-                <span className="font-black text-xs sm:text-sm text-[#1e5d3f] whitespace-nowrap">
-                  معجون بایمانی
+                <span className="font-black text-sm sm:text-base text-[#2C3E35] tracking-tight whitespace-nowrap">
+                  نووان
                 </span>
-                <span className="hidden sm:block text-[9px] sm:text-[10px] text-stone-400 font-medium whitespace-nowrap">
-                  طبیعت، سلامت، زندگی
+                <span className="hidden sm:block text-[9px] sm:text-[10px] text-stone-400 font-medium tracking-[0.18em] whitespace-nowrap">
+                  NUVAN
                 </span>
               </div>
             </Link>
@@ -69,8 +69,8 @@ export default function Header() {
                     href={link.href}
                     className={`px-3.5 lg:px-4 py-1.5 rounded-full text-xs font-bold transition-all whitespace-nowrap ${
                       isActive
-                        ? 'bg-[#1e5d3f] text-white shadow-sm'
-                        : 'text-stone-600 hover:text-[#1e5d3f] hover:bg-white'
+                        ? 'bg-[#2C3E35] text-white shadow-sm'
+                        : 'text-stone-600 hover:text-[#2C3E35] hover:bg-white'
                     }`}
                   >
                     {link.label}
@@ -82,7 +82,7 @@ export default function Header() {
             {/* ===== Actions ===== */}
             <div className="flex items-center gap-0.5 sm:gap-1 flex-shrink-0">
               <button
-                className="hidden sm:flex items-center justify-center w-9 h-9 text-stone-500 hover:text-[#1e5d3f] hover:bg-emerald-50 rounded-full transition-colors"
+                className="hidden sm:flex items-center justify-center w-9 h-9 text-stone-500 hover:text-[#2C3E35] hover:bg-emerald-50 rounded-full transition-colors"
                 aria-label="جستجو"
               >
                 <Search className="w-4 h-4" />
@@ -90,12 +90,12 @@ export default function Header() {
 
               <Link
                 href="/cart"
-                className="relative flex items-center justify-center w-9 h-9 text-stone-500 hover:text-[#1e5d3f] hover:bg-emerald-50 rounded-full transition-colors"
+                className="relative flex items-center justify-center w-9 h-9 text-stone-500 hover:text-[#2C3E35] hover:bg-emerald-50 rounded-full transition-colors"
                 aria-label="سبد خرید"
               >
                 <ShoppingBag className="w-4 h-4" />
                 {totalCount > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 min-w-[1.1rem] h-[1.1rem] px-1 bg-[#e6b741] text-[#0F1F18] text-[9px] rounded-full flex items-center justify-center font-black shadow-sm">
+                  <span className="absolute -top-0.5 -right-0.5 min-w-[1.1rem] h-[1.1rem] px-1 bg-[#604B34] text-[#EAE0D5] text-[9px] rounded-full flex items-center justify-center font-black shadow-sm">
                     {totalCount.toLocaleString('fa-IR')}
                   </span>
                 )}
@@ -103,7 +103,7 @@ export default function Header() {
 
               <Link
                 href="/admin/login"
-                className="hidden sm:flex items-center justify-center w-9 h-9 text-stone-500 hover:text-[#1e5d3f] hover:bg-emerald-50 rounded-full transition-colors"
+                className="hidden sm:flex items-center justify-center w-9 h-9 text-stone-500 hover:text-[#2C3E35] hover:bg-emerald-50 rounded-full transition-colors"
                 aria-label="حساب کاربری"
               >
                 <User className="w-4 h-4" />
@@ -111,7 +111,7 @@ export default function Header() {
 
               <button
                 onClick={() => setMobileOpen((v) => !v)}
-                className="md:hidden flex items-center justify-center w-9 h-9 text-stone-500 hover:text-[#1e5d3f] hover:bg-emerald-50 rounded-full transition-colors"
+                className="md:hidden flex items-center justify-center w-9 h-9 text-stone-500 hover:text-[#2C3E35] hover:bg-emerald-50 rounded-full transition-colors"
                 aria-label={mobileOpen ? 'بستن منو' : 'باز کردن منو'}
                 aria-expanded={mobileOpen}
               >
@@ -137,13 +137,13 @@ export default function Header() {
                   onClick={() => setMobileOpen(false)}
                   className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold transition-colors ${
                     isActive
-                      ? 'bg-emerald-50 text-[#1e5d3f]'
-                      : 'text-stone-600 hover:text-[#1e5d3f] hover:bg-emerald-50'
+                      ? 'bg-emerald-50 text-[#2C3E35]'
+                      : 'text-stone-600 hover:text-[#2C3E35] hover:bg-emerald-50'
                   }`}
                 >
                   <span>{link.label}</span>
                   {isActive && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#1e5d3f]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#2C3E35]" />
                   )}
                 </Link>
               )
@@ -153,13 +153,13 @@ export default function Header() {
               <Link
                 href="/admin/login"
                 onClick={() => setMobileOpen(false)}
-                className="flex-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold text-stone-600 hover:text-[#1e5d3f] hover:bg-emerald-50 transition-colors"
+                className="flex-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold text-stone-600 hover:text-[#2C3E35] hover:bg-emerald-50 transition-colors"
               >
                 <User className="w-3.5 h-3.5" />
                 حساب کاربری
               </Link>
               <button
-                className="flex-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold text-stone-600 hover:text-[#1e5d3f] hover:bg-emerald-50 transition-colors"
+                className="flex-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold text-stone-600 hover:text-[#2C3E35] hover:bg-emerald-50 transition-colors"
                 aria-label="جستجو"
               >
                 <Search className="w-3.5 h-3.5" />

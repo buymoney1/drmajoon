@@ -73,7 +73,7 @@ function FeatureBadge({
   return (
     <div className="group text-center">
       <div className="w-11 h-11 bg-emerald-50 rounded-2xl flex items-center justify-center mx-auto mb-2 transition-transform group-hover:scale-105">
-        <Icon className="w-5 h-5 text-[#1e5d3f]" />
+        <Icon className="w-5 h-5 text-[#2C3E35]" />
       </div>
       <p className="text-[10px] sm:text-[11px] text-stone-500 font-bold">
         {label}
@@ -119,34 +119,34 @@ export default function ProductDetailClient({
   return (
     <div
       dir="rtl"
-      className="min-h-screen bg-[#FBFBF9] selection:bg-[#1e5d3f]/20 selection:text-[#0F1F18] relative"
+      className="min-h-screen bg-[#EAE0D5] selection:bg-[#2C3E35]/20 selection:text-[#2C3E35] relative"
     >
       {/* ===== Background Texture ===== */}
       <div
         className="fixed inset-0 pointer-events-none opacity-[0.012]"
         style={{
-          backgroundImage: `radial-gradient(circle at 25% 35%, #1e5d3f 1px, transparent 1px),
-                            radial-gradient(circle at 75% 65%, #2a7d57 1px, transparent 1px)`,
+          backgroundImage: `radial-gradient(circle at 25% 35%, #2C3E35 1px, transparent 1px),
+                            radial-gradient(circle at 75% 65%, #3D5147 1px, transparent 1px)`,
           backgroundSize: '64px 64px',
         }}
       />
 
       {/* ===== Background Blurs ===== */}
-      <div className="fixed top-0 right-0 w-[60%] h-[60%] bg-[#1e5d3f]/[0.04] rounded-full blur-[150px] pointer-events-none -translate-y-1/4 translate-x-1/4" />
-      <div className="fixed bottom-0 left-0 w-[50%] h-[50%] bg-[#e6b741]/[0.03] rounded-full blur-[130px] pointer-events-none translate-y-1/4 -translate-x-1/4" />
+      <div className="fixed top-0 right-0 w-[60%] h-[60%] bg-[#2C3E35]/[0.04] rounded-full blur-[150px] pointer-events-none -translate-y-1/4 translate-x-1/4" />
+      <div className="fixed bottom-0 left-0 w-[50%] h-[50%] bg-[#604B34]/[0.03] rounded-full blur-[130px] pointer-events-none translate-y-1/4 -translate-x-1/4" />
 
 
 
       <div className="max-w-6xl mx-auto px-4 pt-6 pb-12 relative z-10">
         {/* ==================== Breadcrumb ==================== */}
         <nav className="flex items-center gap-1.5 text-[11px] text-stone-400 mb-6 flex-wrap">
-          <Link href="/" className="hover:text-[#1e5d3f] transition-colors">
+          <Link href="/" className="hover:text-[#2C3E35] transition-colors">
             خانه
           </Link>
           <span className="text-stone-300">/</span>
           <Link
             href="/shop"
-            className="hover:text-[#1e5d3f] transition-colors"
+            className="hover:text-[#2C3E35] transition-colors"
           >
             فروشگاه
           </Link>
@@ -172,7 +172,7 @@ export default function ProductDetailClient({
               />
 
               {/* Category Badge */}
-              <span className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 bg-white/90 backdrop-blur-md px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold text-[#1e5d3f] flex items-center gap-1.5 shadow-sm">
+              <span className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 bg-white/90 backdrop-blur-md px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold text-[#2C3E35] flex items-center gap-1.5 shadow-sm">
                 <Leaf className="w-3.5 h-3.5" />
                 {product.category}
               </span>
@@ -198,7 +198,7 @@ export default function ProductDetailClient({
                 {[...Array(5)].map((_, i) => (
                   <Star
                     key={i}
-                    className="w-3.5 h-3.5 fill-[#e6b741] text-[#e6b741]"
+                    className="w-3.5 h-3.5 fill-[#604B34] text-[#604B34]"
                   />
                 ))}
               </div>
@@ -218,7 +218,7 @@ export default function ProductDetailClient({
                 قیمت محصول
               </p>
               <div className="flex items-end gap-2">
-                <p className="text-2xl sm:text-3xl font-black text-[#153f2b]">
+                <p className="text-2xl sm:text-3xl font-black text-[#22302A]">
                   {product.price.toLocaleString('fa-IR')}
                 </p>
                 <span className="text-xs text-stone-400 font-medium mb-1">
@@ -247,7 +247,7 @@ export default function ProductDetailClient({
                 <button
                   type="button"
                   onClick={() => setQuantity(quantity + 1)}
-                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-emerald-50 hover:bg-emerald-100 flex items-center justify-center text-[#1e5d3f] transition-all active:scale-95"
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-emerald-50 hover:bg-emerald-100 flex items-center justify-center text-[#2C3E35] transition-all active:scale-95"
                 >
                   <Plus className="w-4 h-4" />
                 </button>
@@ -260,7 +260,7 @@ export default function ProductDetailClient({
                 جمع این محصول:
               </span>
               <div className="flex items-baseline gap-1.5">
-                <span className="font-black text-[#153f2b] text-base">
+                <span className="font-black text-[#22302A] text-base">
                   {(product.price * quantity).toLocaleString('fa-IR')}
                 </span>
                 <span className="text-[10px] text-stone-400 font-medium">
@@ -273,7 +273,7 @@ export default function ProductDetailClient({
             <button
               type="button"
               onClick={handleAddToCart}
-              className="group relative w-full overflow-hidden text-white py-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-[0.98] bg-gradient-to-r from-[#2a7d57] to-[#1e5d3f] shadow-[0_8px_20px_-8px_rgba(30,93,63,0.6)] hover:shadow-[0_10px_25px_-8px_rgba(30,93,63,0.7)] mb-6"
+              className="group relative w-full overflow-hidden text-white py-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-[0.98] bg-gradient-to-r from-[#3D5147] to-[#2C3E35] shadow-[0_8px_20px_-8px_rgba(44,62,53,0.6)] hover:shadow-[0_10px_25px_-8px_rgba(44,62,53,0.7)] mb-6"
             >
               <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out" />
               <ShoppingCart className="w-4 h-4 relative z-10" />
@@ -296,7 +296,7 @@ export default function ProductDetailClient({
               <div className="flex items-center gap-3">
                 <DecorativeCircle
                   size={24}
-                  className="text-[#1e5d3f]/30 hidden sm:block"
+                  className="text-[#2C3E35]/30 hidden sm:block"
                 />
                 <h2 className="text-lg sm:text-xl font-black text-stone-900">
                   محصولات مرتبط
@@ -304,7 +304,7 @@ export default function ProductDetailClient({
               </div>
               <Link
                 href="/shop"
-                className="group inline-flex items-center gap-1.5 text-[11px] font-bold text-[#1e5d3f] hover:text-[#153f2b] bg-emerald-50 hover:bg-emerald-100 px-3.5 py-2 rounded-full transition-all"
+                className="group inline-flex items-center gap-1.5 text-[11px] font-bold text-[#2C3E35] hover:text-[#22302A] bg-emerald-50 hover:bg-emerald-100 px-3.5 py-2 rounded-full transition-all"
               >
                 مشاهده همه
                 <ChevronLeft className="w-3 h-3 group-hover:-translate-x-0.5 transition-transform" />

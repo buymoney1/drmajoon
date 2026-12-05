@@ -267,11 +267,11 @@ export default function MediaClient({
         <div className="flex items-center gap-3 mb-2">
           <div className="relative hidden sm:block">
             <div className="w-9 h-9 bg-emerald-50 rounded-xl flex items-center justify-center shadow-sm">
-              <ImageIcon className="w-4 h-4 text-[#1e5d3f]" />
+              <ImageIcon className="w-4 h-4 text-[#2C3E35]" />
             </div>
             <DecorativeCircle
               size={18}
-              className="absolute -top-1 -right-1.5 text-[#e6b741]/60"
+              className="absolute -top-1 -right-1.5 text-[#604B34]/60"
             />
           </div>
           <h1 className="text-2xl sm:text-3xl font-black text-stone-900">
@@ -291,8 +291,8 @@ export default function MediaClient({
         onClick={() => !isUploading && fileInputRef.current?.click()}
         className={`mb-5 sm:mb-6 bg-white/85 backdrop-blur-xl rounded-[24px] p-6 sm:p-8 text-center transition-all duration-300 cursor-pointer ${
           isDragOver
-            ? 'shadow-[0_12px_35px_-10px_rgba(30,93,63,0.25)] ring-2 ring-[#1e5d3f]/30 scale-[1.01]'
-            : 'shadow-[0_8px_30px_rgb(0,0,0,0.03)] hover:shadow-[0_12px_35px_-10px_rgba(30,93,63,0.15)]'
+            ? 'shadow-[0_12px_35px_-10px_rgba(44,62,53,0.25)] ring-2 ring-[#2C3E35]/30 scale-[1.01]'
+            : 'shadow-[0_8px_30px_rgb(0,0,0,0.03)] hover:shadow-[0_12px_35px_-10px_rgba(44,62,53,0.15)]'
         }`}
       >
         <input
@@ -306,13 +306,13 @@ export default function MediaClient({
 
         {isUploading ? (
           <div className="flex flex-col items-center gap-3">
-            <Loader2 className="w-10 h-10 text-[#1e5d3f] animate-spin" />
+            <Loader2 className="w-10 h-10 text-[#2C3E35] animate-spin" />
             <p className="font-black text-sm text-stone-800">
               در حال آپلود... ({uploadProgress.toLocaleString('fa-IR')}٪)
             </p>
             <div className="w-full max-w-xs bg-stone-100 rounded-full h-2 overflow-hidden">
               <div
-                className="bg-gradient-to-l from-[#2a7d57] to-[#1e5d3f] h-full transition-all duration-300"
+                className="bg-gradient-to-l from-[#3D5147] to-[#2C3E35] h-full transition-all duration-300"
                 style={{ width: `${uploadProgress}%` }}
               />
             </div>
@@ -322,19 +322,19 @@ export default function MediaClient({
             <div
               className={`relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center transition-all duration-300 ${
                 isDragOver
-                  ? 'bg-[#1e5d3f] scale-110 shadow-[0_8px_20px_-6px_rgba(30,93,63,0.5)]'
+                  ? 'bg-[#2C3E35] scale-110 shadow-[0_8px_20px_-6px_rgba(44,62,53,0.5)]'
                   : 'bg-gradient-to-br from-emerald-50 to-emerald-100/50'
               }`}
             >
               <Upload
                 className={`w-6 h-6 sm:w-7 sm:h-7 transition-colors ${
-                  isDragOver ? 'text-white' : 'text-[#1e5d3f]'
+                  isDragOver ? 'text-white' : 'text-[#2C3E35]'
                 }`}
               />
               {!isDragOver && (
                 <DecorativeCircle
                   size={18}
-                  className="absolute -top-1.5 -right-1.5 text-[#e6b741]/60"
+                  className="absolute -top-1.5 -right-1.5 text-[#604B34]/60"
                 />
               )}
             </div>
@@ -382,7 +382,7 @@ export default function MediaClient({
             onClick={() => setViewMode('grid')}
             className={`p-2 rounded-full transition-all ${
               viewMode === 'grid'
-                ? 'bg-white text-[#1e5d3f] shadow-sm'
+                ? 'bg-white text-[#2C3E35] shadow-sm'
                 : 'text-stone-500 hover:text-stone-700'
             }`}
             aria-label="نمایش شبکه‌ای"
@@ -394,7 +394,7 @@ export default function MediaClient({
             onClick={() => setViewMode('list')}
             className={`p-2 rounded-full transition-all ${
               viewMode === 'list'
-                ? 'bg-white text-[#1e5d3f] shadow-sm'
+                ? 'bg-white text-[#2C3E35] shadow-sm'
                 : 'text-stone-500 hover:text-stone-700'
             }`}
             aria-label="نمایش لیستی"
@@ -406,7 +406,7 @@ export default function MediaClient({
         {/* Bulk Actions */}
         {selectedIds.length > 0 && (
           <div className="flex items-center gap-2 flex-shrink-0">
-            <span className="text-[10px] font-bold text-[#1e5d3f] bg-emerald-50 px-2.5 py-1.5 rounded-full whitespace-nowrap">
+            <span className="text-[10px] font-bold text-[#2C3E35] bg-emerald-50 px-2.5 py-1.5 rounded-full whitespace-nowrap">
               {selectedIds.length.toLocaleString('fa-IR')} انتخاب
             </span>
             <button
@@ -425,7 +425,7 @@ export default function MediaClient({
           <button
             type="button"
             onClick={toggleSelectAll}
-            className="text-[10px] font-bold text-[#1e5d3f] hover:text-[#153f2b] bg-emerald-50 hover:bg-emerald-100 px-3 py-2 rounded-full transition-colors whitespace-nowrap self-end sm:self-auto flex-shrink-0"
+            className="text-[10px] font-bold text-[#2C3E35] hover:text-[#22302A] bg-emerald-50 hover:bg-emerald-100 px-3 py-2 rounded-full transition-colors whitespace-nowrap self-end sm:self-auto flex-shrink-0"
           >
             انتخاب همه
           </button>
@@ -452,7 +452,7 @@ export default function MediaClient({
             </div>
             <DecorativeCircle
               size={20}
-              className="absolute -top-1.5 -right-2 text-[#e6b741]/60"
+              className="absolute -top-1.5 -right-2 text-[#604B34]/60"
             />
           </div>
           <h2 className="text-base sm:text-lg font-black text-stone-800 mb-2">
@@ -474,8 +474,8 @@ export default function MediaClient({
                 key={item.id}
                 className={`group bg-white/85 backdrop-blur-xl rounded-[20px] overflow-hidden transition-all duration-300 ${
                   isSelected
-                    ? 'ring-2 ring-[#1e5d3f] ring-offset-2 shadow-[0_8px_25px_-8px_rgba(30,93,63,0.3)]'
-                    : 'shadow-[0_4px_20px_-8px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_35px_-10px_rgba(30,93,63,0.15)] hover:-translate-y-1'
+                    ? 'ring-2 ring-[#2C3E35] ring-offset-2 shadow-[0_8px_25px_-8px_rgba(44,62,53,0.3)]'
+                    : 'shadow-[0_4px_20px_-8px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_35px_-10px_rgba(44,62,53,0.15)] hover:-translate-y-1'
                 }`}
               >
                 {/* Image */}
@@ -501,7 +501,7 @@ export default function MediaClient({
                     }
                     className={`absolute top-2 right-2 w-6 h-6 rounded-full flex items-center justify-center transition-all duration-300 ${
                       isSelected
-                        ? 'bg-[#1e5d3f] shadow-lg shadow-emerald-900/30'
+                        ? 'bg-[#2C3E35] shadow-lg shadow-emerald-900/30'
                         : 'bg-white/80 backdrop-blur-md hover:bg-white shadow-sm'
                     }`}
                     aria-label="انتخاب"
@@ -519,7 +519,7 @@ export default function MediaClient({
                     <button
                       type="button"
                       onClick={() => copyLink(item)}
-                      className="w-9 h-9 rounded-full bg-white text-[#1e5d3f] flex items-center justify-center hover:scale-110 active:scale-95 transition-transform shadow-lg"
+                      className="w-9 h-9 rounded-full bg-white text-[#2C3E35] flex items-center justify-center hover:scale-110 active:scale-95 transition-transform shadow-lg"
                       title="کپی لینک"
                     >
                       {copiedId === item.id ? (
@@ -595,7 +595,7 @@ export default function MediaClient({
                           }
                           className={`w-5 h-5 rounded-full flex items-center justify-center transition-all ${
                             isSelected
-                              ? 'bg-[#1e5d3f]'
+                              ? 'bg-[#2C3E35]'
                               : 'bg-stone-100 hover:bg-stone-200'
                           }`}
                           aria-label="انتخاب"
@@ -652,7 +652,7 @@ export default function MediaClient({
                           <button
                             type="button"
                             onClick={() => copyLink(item)}
-                            className="w-8 h-8 rounded-xl bg-stone-50 hover:bg-emerald-50 flex items-center justify-center text-stone-500 hover:text-[#1e5d3f] transition-all active:scale-95"
+                            className="w-8 h-8 rounded-xl bg-stone-50 hover:bg-emerald-50 flex items-center justify-center text-stone-500 hover:text-[#2C3E35] transition-all active:scale-95"
                             title="کپی لینک"
                           >
                             {copiedId === item.id ? (
@@ -750,7 +750,7 @@ export default function MediaClient({
           >
             <div className="flex items-center gap-3 mb-5">
               <div className="w-11 h-11 bg-emerald-50 rounded-2xl flex items-center justify-center">
-                <Edit3 className="w-4 h-4 text-[#1e5d3f]" />
+                <Edit3 className="w-4 h-4 text-[#2C3E35]" />
               </div>
               <div>
                 <h3 className="font-black text-sm text-stone-900 mb-0.5">
@@ -775,7 +775,7 @@ export default function MediaClient({
               <button
                 type="button"
                 onClick={() => saveAlt(editingId)}
-                className="group relative flex-1 overflow-hidden text-white py-3 rounded-2xl text-xs font-bold transition-all active:scale-[0.98] bg-gradient-to-r from-[#2a7d57] to-[#1e5d3f] shadow-[0_8px_20px_-8px_rgba(30,93,63,0.6)] inline-flex items-center justify-center gap-2"
+                className="group relative flex-1 overflow-hidden text-white py-3 rounded-2xl text-xs font-bold transition-all active:scale-[0.98] bg-gradient-to-r from-[#3D5147] to-[#2C3E35] shadow-[0_8px_20px_-8px_rgba(44,62,53,0.6)] inline-flex items-center justify-center gap-2"
               >
                 <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out" />
                 <Save className="w-3.5 h-3.5 relative z-10" />

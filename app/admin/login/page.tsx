@@ -61,21 +61,21 @@ export default function AdminLogin() {
   return (
     <div
       dir="rtl"
-      className="min-h-screen flex items-center justify-center bg-[#FBFBF9] p-4 relative overflow-hidden selection:bg-[#1e5d3f]/20"
+      className="min-h-screen flex items-center justify-center bg-[#EAE0D5] p-4 relative overflow-hidden selection:bg-[#2C3E35]/20"
     >
       {/* ===== Background Texture ===== */}
       <div
         className="fixed inset-0 pointer-events-none opacity-[0.012]"
         style={{
-          backgroundImage: `radial-gradient(circle at 25% 35%, #1e5d3f 1px, transparent 1px),
-                            radial-gradient(circle at 75% 65%, #2a7d57 1px, transparent 1px)`,
+          backgroundImage: `radial-gradient(circle at 25% 35%, #2C3E35 1px, transparent 1px),
+                            radial-gradient(circle at 75% 65%, #3D5147 1px, transparent 1px)`,
           backgroundSize: '64px 64px',
         }}
       />
 
       {/* ===== Background Blurs ===== */}
-      <div className="fixed top-0 right-0 w-[60%] h-[60%] bg-[#1e5d3f]/[0.04] rounded-full blur-[150px] pointer-events-none -translate-y-1/4 translate-x-1/4" />
-      <div className="fixed bottom-0 left-0 w-[50%] h-[50%] bg-[#e6b741]/[0.03] rounded-full blur-[130px] pointer-events-none translate-y-1/4 -translate-x-1/4" />
+      <div className="fixed top-0 right-0 w-[60%] h-[60%] bg-[#2C3E35]/[0.04] rounded-full blur-[150px] pointer-events-none -translate-y-1/4 translate-x-1/4" />
+      <div className="fixed bottom-0 left-0 w-[50%] h-[50%] bg-[#604B34]/[0.03] rounded-full blur-[130px] pointer-events-none translate-y-1/4 -translate-x-1/4" />
 
       {/* ===== Card ===== */}
       <div className="relative bg-white/85 backdrop-blur-xl rounded-[28px] shadow-[0_8px_30px_rgb(0,0,0,0.04)] w-full max-w-md p-6 sm:p-8 z-10">
@@ -83,18 +83,18 @@ export default function AdminLogin() {
         <div className="text-center mb-7 relative">
           <div className="relative inline-block mb-4">
             <div className="w-16 h-16 bg-gradient-to-br from-emerald-50 to-emerald-100/50 rounded-2xl flex items-center justify-center mx-auto shadow-sm">
-              <Leaf className="w-7 h-7 text-[#1e5d3f]" />
+              <Leaf className="w-7 h-7 text-[#2C3E35]" />
             </div>
             <DecorativeCircle
               size={24}
-              className="absolute -top-2 -right-3 text-[#e6b741]/50"
+              className="absolute -top-2 -right-3 text-[#604B34]/50"
             />
           </div>
           <h1 className="text-xl sm:text-2xl font-black text-stone-900 mb-1">
             ورود به پنل مدیریت
           </h1>
           <p className="text-[11px] text-stone-400 font-medium">
-            معجون دات ای ار — پنل ادمین
+            نووان — پنل ادمین
           </p>
         </div>
 
@@ -146,7 +146,7 @@ export default function AdminLogin() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="group relative w-full overflow-hidden text-white py-3.5 rounded-2xl font-bold text-xs flex items-center justify-center gap-2 transition-all active:scale-[0.98] bg-gradient-to-r from-[#2a7d57] to-[#1e5d3f] shadow-[0_8px_20px_-8px_rgba(30,93,63,0.6)] hover:shadow-[0_10px_25px_-8px_rgba(30,93,63,0.7)] disabled:opacity-70 mt-2"
+            className="group relative w-full overflow-hidden text-white py-3.5 rounded-2xl font-bold text-xs flex items-center justify-center gap-2 transition-all active:scale-[0.98] bg-gradient-to-r from-[#3D5147] to-[#2C3E35] shadow-[0_8px_20px_-8px_rgba(44,62,53,0.6)] hover:shadow-[0_10px_25px_-8px_rgba(44,62,53,0.7)] disabled:opacity-70 mt-2"
           >
             {isSubmitting ? (
               <>

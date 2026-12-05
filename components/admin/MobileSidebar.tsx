@@ -65,12 +65,12 @@ export default function MobileSidebar() {
       className="flex items-center gap-2.5"
       onClick={() => setIsOpen(false)}
     >
-      <div className="w-9 h-9 bg-gradient-to-br from-[#1e5d3f] to-[#2a7d57] rounded-xl flex items-center justify-center shadow-sm">
+      <div className="w-9 h-9 bg-gradient-to-br from-[#2C3E35] to-[#3D5147] rounded-xl flex items-center justify-center shadow-sm">
         <Leaf className="w-4 h-4 text-white" />
       </div>
       <div className="flex flex-col leading-tight">
         <span className="font-black text-[11px] text-stone-900">
-          معجون دات ای ار
+          نووان
         </span>
         <span className="text-[9px] text-stone-400 font-medium">
           پنل مدیریت
@@ -81,7 +81,7 @@ export default function MobileSidebar() {
     {/* Menu Toggle */}
     <button
       onClick={() => setIsOpen(true)}
-      className="w-9 h-9 rounded-full bg-emerald-50 hover:bg-emerald-100 flex items-center justify-center text-[#1e5d3f] transition-colors active:scale-95"
+      className="w-9 h-9 rounded-full bg-emerald-50 hover:bg-emerald-100 flex items-center justify-center text-[#2C3E35] transition-colors active:scale-95"
       aria-label="منو"
     >
       <Menu className="w-4 h-4" />
@@ -112,12 +112,12 @@ export default function MobileSidebar() {
               className="flex items-center gap-3 flex-1"
               onClick={() => setIsOpen(false)}
             >
-              <div className="w-11 h-11 bg-gradient-to-br from-[#1e5d3f] to-[#2a7d57] rounded-2xl flex items-center justify-center shadow-sm">
+              <div className="w-11 h-11 bg-gradient-to-br from-[#2C3E35] to-[#3D5147] rounded-2xl flex items-center justify-center shadow-sm">
                 <Leaf className="w-5 h-5 text-white" />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="font-black text-sm text-stone-900 leading-tight">
-                  معجون دات ای ار
+                  نووان
                 </p>
                 <p className="text-[10px] text-stone-400 font-medium mt-0.5">
                   پنل مدیریت
@@ -154,12 +154,12 @@ export default function MobileSidebar() {
                     onClick={() => setIsOpen(false)}
                     className={`group relative flex items-center gap-3 px-3 py-2.5 rounded-2xl transition-all duration-300 ${
                       isActive
-                        ? 'bg-gradient-to-l from-emerald-50 to-emerald-50/30 shadow-[0_4px_16px_-6px_rgba(30,93,63,0.18)]'
+                        ? 'bg-gradient-to-l from-emerald-50 to-emerald-50/30 shadow-[0_4px_16px_-6px_rgba(44,62,53,0.18)]'
                         : 'hover:bg-stone-50/70'
                     }`}
                   >
                     <span
-                      className={`absolute right-0 top-1/2 -translate-y-1/2 h-5 w-[3px] rounded-l-full bg-[#1e5d3f] transition-all duration-300 ${
+                      className={`absolute right-0 top-1/2 -translate-y-1/2 h-5 w-[3px] rounded-l-full bg-[#2C3E35] transition-all duration-300 ${
                         isActive
                           ? 'opacity-100 scale-y-100'
                           : 'opacity-0 scale-y-0'
@@ -169,7 +169,7 @@ export default function MobileSidebar() {
                     <div
                       className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
                         isActive
-                          ? 'bg-[#1e5d3f] shadow-[0_4px_10px_-2px_rgba(30,93,63,0.45)]'
+                          ? 'bg-[#2C3E35] shadow-[0_4px_10px_-2px_rgba(44,62,53,0.45)]'
                           : 'bg-stone-50 group-hover:bg-white group-hover:shadow-sm'
                       }`}
                     >
@@ -177,7 +177,7 @@ export default function MobileSidebar() {
                         className={`w-[18px] h-[18px] transition-colors ${
                           isActive
                             ? 'text-white'
-                            : 'text-stone-500 group-hover:text-[#1e5d3f]'
+                            : 'text-stone-500 group-hover:text-[#2C3E35]'
                         }`}
                       />
                     </div>
@@ -185,15 +185,15 @@ export default function MobileSidebar() {
                     <span
                       className={`font-bold text-xs transition-colors ${
                         isActive
-                          ? 'text-[#153f2b]'
-                          : 'text-stone-600 group-hover:text-[#153f2b]'
+                          ? 'text-[#22302A]'
+                          : 'text-stone-600 group-hover:text-[#22302A]'
                       }`}
                     >
                       {item.label}
                     </span>
 
                     {isActive && (
-                      <ChevronLeft className="w-3.5 h-3.5 text-[#1e5d3f] mr-auto" />
+                      <ChevronLeft className="w-3.5 h-3.5 text-[#2C3E35] mr-auto" />
                     )}
                   </Link>
                 )

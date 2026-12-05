@@ -79,16 +79,16 @@ export default function Sidebar() {
           <Link href="/" className="flex items-center gap-3 group">
             <div className="relative">
               <div className="w-11 h-11 bg-gradient-to-br from-emerald-50 to-emerald-100/50 rounded-2xl flex items-center justify-center shadow-sm transition-transform group-hover:scale-105">
-                <Leaf className="w-5 h-5 text-[#1e5d3f]" />
+                <Leaf className="w-5 h-5 text-[#2C3E35]" />
               </div>
               <DecorativeCircle
                 size={18}
-                className="absolute -top-1.5 -right-2 text-[#e6b741]/60"
+                className="absolute -top-1.5 -right-2 text-[#604B34]/60"
               />
             </div>
             <div className="flex-1 min-w-0">
               <p className="font-black text-sm text-stone-900 leading-tight">
-                معجون دات ای ار
+                نووان
               </p>
               <p className="text-[10px] text-stone-400 font-medium mt-0.5">
                 پنل مدیریت
@@ -114,13 +114,13 @@ export default function Sidebar() {
                   href={item.href}
                   className={`group relative flex items-center gap-3 px-3.5 py-2.5 rounded-2xl transition-all duration-300 ${
                     isActive
-                      ? 'bg-gradient-to-l from-emerald-50 to-emerald-50/40 shadow-[0_4px_16px_-6px_rgba(30,93,63,0.2)]'
+                      ? 'bg-gradient-to-l from-emerald-50 to-emerald-50/40 shadow-[0_4px_16px_-6px_rgba(44,62,53,0.2)]'
                       : 'hover:bg-stone-50/80'
                   }`}
                 >
                   {/* Active accent bar */}
                   <span
-                    className={`absolute right-0 top-1/2 -translate-y-1/2 h-6 w-1 rounded-l-full bg-[#1e5d3f] transition-all duration-300 ${
+                    className={`absolute right-0 top-1/2 -translate-y-1/2 h-6 w-1 rounded-l-full bg-[#2C3E35] transition-all duration-300 ${
                       isActive
                         ? 'opacity-100 scale-y-100'
                         : 'opacity-0 scale-y-0'
@@ -130,7 +130,7 @@ export default function Sidebar() {
                   <div
                     className={`w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
                       isActive
-                        ? 'bg-[#1e5d3f] shadow-[0_4px_10px_-2px_rgba(30,93,63,0.4)]'
+                        ? 'bg-[#2C3E35] shadow-[0_4px_10px_-2px_rgba(44,62,53,0.4)]'
                         : 'bg-stone-50 group-hover:bg-white'
                     }`}
                   >
@@ -138,7 +138,7 @@ export default function Sidebar() {
                       className={`w-4 h-4 transition-colors ${
                         isActive
                           ? 'text-white'
-                          : 'text-stone-500 group-hover:text-[#1e5d3f]'
+                          : 'text-stone-500 group-hover:text-[#2C3E35]'
                       }`}
                     />
                   </div>
@@ -146,15 +146,15 @@ export default function Sidebar() {
                   <span
                     className={`font-bold text-xs transition-colors ${
                       isActive
-                        ? 'text-[#153f2b]'
-                        : 'text-stone-600 group-hover:text-[#153f2b]'
+                        ? 'text-[#22302A]'
+                        : 'text-stone-600 group-hover:text-[#22302A]'
                     }`}
                   >
                     {item.label}
                   </span>
 
                   {isActive && (
-                    <ChevronLeft className="w-3 h-3 text-[#1e5d3f] mr-auto" />
+                    <ChevronLeft className="w-3 h-3 text-[#2C3E35] mr-auto" />
                   )}
                 </Link>
               )

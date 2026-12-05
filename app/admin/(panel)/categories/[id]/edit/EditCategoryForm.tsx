@@ -17,7 +17,7 @@ import { updateCategory, deleteCategory } from '@/app/actions/category'
 
 // ==================== Constants ====================
 const colorOptions = [
-  { value: 'primary', label: 'سبز اصلی', color: '#1e5d3f' },
+  { value: 'primary', label: 'سبز اصلی', color: '#2C3E35' },
   { value: 'amber', label: 'کهربایی', color: '#d97706' },
   { value: 'red', label: 'قرمز', color: '#dc2626' },
   { value: 'blue', label: 'آبی', color: '#2563eb' },
@@ -83,7 +83,7 @@ function ColorPicker({
             onClick={() => onChange(color.value)}
             className={`group relative p-2.5 rounded-2xl transition-all duration-300 ${
               isActive
-                ? 'bg-emerald-50/60 shadow-[0_4px_16px_-6px_rgba(30,93,63,0.2)]'
+                ? 'bg-emerald-50/60 shadow-[0_4px_16px_-6px_rgba(44,62,53,0.2)]'
                 : 'hover:bg-stone-50/80'
             }`}
           >
@@ -112,7 +112,7 @@ function ColorPicker({
             </div>
             <p
               className={`text-[10px] font-bold text-center transition-colors ${
-                isActive ? 'text-[#153f2b]' : 'text-stone-500'
+                isActive ? 'text-[#22302A]' : 'text-stone-500'
               }`}
             >
               {color.label}
@@ -186,7 +186,7 @@ export default function EditCategoryForm({ category }: { category: any }) {
       <div className="flex items-center gap-3 mb-6 sm:mb-8">
         <Link
           href="/admin/categories"
-          className="w-9 h-9 rounded-full bg-white/70 backdrop-blur-sm flex items-center justify-center text-stone-500 hover:text-[#1e5d3f] hover:bg-white transition-all shadow-sm flex-shrink-0"
+          className="w-9 h-9 rounded-full bg-white/70 backdrop-blur-sm flex items-center justify-center text-stone-500 hover:text-[#2C3E35] hover:bg-white transition-all shadow-sm flex-shrink-0"
           title="بازگشت"
         >
           <ArrowRight className="w-4 h-4" />
@@ -195,11 +195,11 @@ export default function EditCategoryForm({ category }: { category: any }) {
         <div className="flex items-center gap-3 flex-1 min-w-0">
           <div className="relative flex-shrink-0">
             <div className="w-11 h-11 bg-emerald-50 rounded-2xl flex items-center justify-center shadow-sm">
-              <FolderTree className="w-5 h-5 text-[#1e5d3f]" />
+              <FolderTree className="w-5 h-5 text-[#2C3E35]" />
             </div>
             <DecorativeCircle
               size={20}
-              className="absolute -top-1.5 -right-2 text-[#e6b741]/60"
+              className="absolute -top-1.5 -right-2 text-[#604B34]/60"
             />
           </div>
           <div className="min-w-0">
@@ -230,7 +230,7 @@ export default function EditCategoryForm({ category }: { category: any }) {
         {/* ==================== Main Info ==================== */}
         <div className="bg-white/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 sm:p-6 space-y-5">
           <h2 className="font-black text-sm text-stone-800 pb-3 border-b border-stone-100 flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#e6b741]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#604B34]" />
             اطلاعات اصلی
           </h2>
 
@@ -294,7 +294,7 @@ export default function EditCategoryForm({ category }: { category: any }) {
         {/* ==================== Color Theme ==================== */}
         <div className="bg-white/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 sm:p-6">
           <h2 className="font-black text-sm text-stone-800 pb-3 border-b border-stone-100 mb-5 flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#e6b741]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#604B34]" />
             رنگ تم
           </h2>
 
@@ -305,7 +305,7 @@ export default function EditCategoryForm({ category }: { category: any }) {
         {/* ==================== Image ==================== */}
         <div className="bg-white/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 sm:p-6">
           <h2 className="font-black text-sm text-stone-800 pb-3 border-b border-stone-100 mb-5 flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#e6b741]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#604B34]" />
             تصویر دسته‌بندی
           </h2>
 
@@ -349,7 +349,7 @@ export default function EditCategoryForm({ category }: { category: any }) {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="group relative inline-flex items-center gap-2 overflow-hidden text-white px-6 py-3 rounded-full text-xs font-bold transition-all active:scale-[0.98] bg-gradient-to-r from-[#2a7d57] to-[#1e5d3f] shadow-[0_8px_20px_-8px_rgba(30,93,63,0.6)] hover:shadow-[0_10px_25px_-8px_rgba(30,93,63,0.7)] disabled:opacity-50"
+            className="group relative inline-flex items-center gap-2 overflow-hidden text-white px-6 py-3 rounded-full text-xs font-bold transition-all active:scale-[0.98] bg-gradient-to-r from-[#3D5147] to-[#2C3E35] shadow-[0_8px_20px_-8px_rgba(44,62,53,0.6)] hover:shadow-[0_10px_25px_-8px_rgba(44,62,53,0.7)] disabled:opacity-50"
           >
             {isSubmitting ? (
               <>

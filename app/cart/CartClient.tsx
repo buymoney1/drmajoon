@@ -90,7 +90,7 @@ function CartItem({
   const isMix = item.type === 'mix'
 
   return (
-    <div className="group bg-white rounded-[24px] p-3.5 sm:p-4 shadow-[0_4px_20px_-8px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_-10px_rgba(30,93,63,0.12)] transition-all duration-300">
+    <div className="group bg-white rounded-[24px] p-3.5 sm:p-4 shadow-[0_4px_20px_-8px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_-10px_rgba(44,62,53,0.12)] transition-all duration-300">
       <div className="flex gap-3 sm:gap-4">
         {/* Image */}
         <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden flex-shrink-0 bg-stone-50">
@@ -104,7 +104,7 @@ function CartItem({
           />
           <span
             className={`absolute top-1.5 right-1.5 sm:hidden text-[9px] font-black px-1.5 py-0.5 rounded-full ${
-              isMix ? 'bg-[#1e5d3f] text-white' : 'bg-[#e6b741] text-[#0F1F18]'
+              isMix ? 'bg-[#2C3E35] text-white' : 'bg-[#604B34] text-[#EAE0D5]'
             }`}
           >
             {isMix ? 'میکس' : 'محصول'}
@@ -119,7 +119,7 @@ function CartItem({
               <span
                 className={`hidden sm:inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full ${
                   isMix
-                    ? 'bg-emerald-50 text-[#1e5d3f]'
+                    ? 'bg-emerald-50 text-[#2C3E35]'
                     : 'bg-amber-50 text-[#b45309]'
                 }`}
               >
@@ -161,7 +161,7 @@ function CartItem({
           {/* Price change alert */}
           {priceChanged && (
             <div className="flex items-start gap-1.5 bg-amber-50/70 rounded-xl p-2 mb-2">
-              <AlertCircle className="w-3 h-3 text-[#e6b741] flex-shrink-0 mt-0.5" />
+              <AlertCircle className="w-3 h-3 text-[#604B34] flex-shrink-0 mt-0.5" />
               <p className="text-[10px] text-stone-600 font-medium leading-relaxed">
                 قیمت این محصول به‌روز شده است
               </p>
@@ -191,7 +191,7 @@ function CartItem({
               </span>
               <button
                 onClick={() => onUpdateQuantity(item.quantity + 1)}
-                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-emerald-50 hover:bg-emerald-100 flex items-center justify-center text-[#1e5d3f] transition-all active:scale-95"
+                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-emerald-50 hover:bg-emerald-100 flex items-center justify-center text-[#2C3E35] transition-all active:scale-95"
               >
                 <Plus className="w-3 h-3" />
               </button>
@@ -204,7 +204,7 @@ function CartItem({
                 {item.quantity.toLocaleString('fa-IR')}
               </p>
               <div className="flex items-baseline gap-1 justify-end">
-                <p className="font-black text-sm sm:text-base text-[#153f2b]">
+                <p className="font-black text-sm sm:text-base text-[#22302A]">
                   {(item.price * item.quantity).toLocaleString('fa-IR')}
                 </p>
                 <span className="text-[10px] text-stone-400 font-medium">
@@ -363,31 +363,31 @@ export default function CartClient({
     return (
       <div
         dir="rtl"
-        className="min-h-screen bg-[#FBFBF9] selection:bg-[#1e5d3f]/20 flex flex-col relative"
+        className="min-h-screen bg-[#EAE0D5] selection:bg-[#2C3E35]/20 flex flex-col relative"
       >
         <div
           className="fixed inset-0 pointer-events-none opacity-[0.012]"
           style={{
-            backgroundImage: `radial-gradient(circle at 25% 35%, #1e5d3f 1px, transparent 1px),
-                              radial-gradient(circle at 75% 65%, #2a7d57 1px, transparent 1px)`,
+            backgroundImage: `radial-gradient(circle at 25% 35%, #2C3E35 1px, transparent 1px),
+                              radial-gradient(circle at 75% 65%, #3D5147 1px, transparent 1px)`,
             backgroundSize: '64px 64px',
           }}
         />
-        <div className="fixed top-0 right-0 w-[60%] h-[60%] bg-[#1e5d3f]/[0.04] rounded-full blur-[150px] pointer-events-none -translate-y-1/4 translate-x-1/4" />
-        <div className="fixed bottom-0 left-0 w-[50%] h-[50%] bg-[#e6b741]/[0.03] rounded-full blur-[130px] pointer-events-none translate-y-1/4 -translate-x-1/4" />
+        <div className="fixed top-0 right-0 w-[60%] h-[60%] bg-[#2C3E35]/[0.04] rounded-full blur-[150px] pointer-events-none -translate-y-1/4 translate-x-1/4" />
+        <div className="fixed bottom-0 left-0 w-[50%] h-[50%] bg-[#604B34]/[0.03] rounded-full blur-[130px] pointer-events-none translate-y-1/4 -translate-x-1/4" />
 
         <div className="flex-1 flex items-center justify-center px-4 py-20 relative z-10">
           <div className="max-w-md w-full text-center bg-white/85 backdrop-blur-xl rounded-[32px] p-8 sm:p-10 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
             <div className="relative w-20 h-20 mx-auto mb-6">
               <div className="w-20 h-20 bg-gradient-to-br from-emerald-50 to-emerald-100/50 rounded-[24px] flex items-center justify-center">
                 <ShoppingBag
-                  className="w-9 h-9 text-[#1e5d3f]"
+                  className="w-9 h-9 text-[#2C3E35]"
                   strokeWidth={1.5}
                 />
               </div>
               <DecorativeCircle
                 size={28}
-                className="absolute -top-2 -right-2 text-[#e6b741]/50"
+                className="absolute -top-2 -right-2 text-[#604B34]/50"
               />
             </div>
 
@@ -401,14 +401,14 @@ export default function CartClient({
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link
                 href="/shop"
-                className="group inline-flex items-center justify-center gap-2 bg-[#1e5d3f] hover:bg-[#153f2b] text-white px-6 py-3.5 rounded-full text-xs font-bold transition-all shadow-[0_8px_20px_-6px_rgba(30,93,63,0.5)] hover:-translate-y-0.5 active:translate-y-0"
+                className="group inline-flex items-center justify-center gap-2 bg-[#2C3E35] hover:bg-[#22302A] text-white px-6 py-3.5 rounded-full text-xs font-bold transition-all shadow-[0_8px_20px_-6px_rgba(44,62,53,0.5)] hover:-translate-y-0.5 active:translate-y-0"
               >
                 <ShoppingCart className="w-4 h-4" />
                 مشاهده فروشگاه
               </Link>
               <Link
                 href="/custom-mix"
-                className="inline-flex items-center justify-center gap-2 bg-white text-stone-700 hover:text-[#1e5d3f] hover:bg-emerald-50/50 px-6 py-3.5 rounded-full text-xs font-bold transition-all"
+                className="inline-flex items-center justify-center gap-2 bg-white text-stone-700 hover:text-[#2C3E35] hover:bg-emerald-50/50 px-6 py-3.5 rounded-full text-xs font-bold transition-all"
               >
                 <Leaf className="w-4 h-4" />
                 ساخت معجون اختصاصی
@@ -424,18 +424,18 @@ export default function CartClient({
   return (
     <div
       dir="rtl"
-      className="min-h-screen bg-[#FBFBF9] selection:bg-[#1e5d3f]/20 selection:text-[#0F1F18] relative"
+      className="min-h-screen bg-[#EAE0D5] selection:bg-[#2C3E35]/20 selection:text-[#2C3E35] relative"
     >
       <div
         className="fixed inset-0 pointer-events-none opacity-[0.012]"
         style={{
-          backgroundImage: `radial-gradient(circle at 25% 35%, #1e5d3f 1px, transparent 1px),
-                            radial-gradient(circle at 75% 65%, #2a7d57 1px, transparent 1px)`,
+          backgroundImage: `radial-gradient(circle at 25% 35%, #2C3E35 1px, transparent 1px),
+                            radial-gradient(circle at 75% 65%, #3D5147 1px, transparent 1px)`,
           backgroundSize: '64px 64px',
         }}
       />
-      <div className="fixed top-0 right-0 w-[60%] h-[60%] bg-[#1e5d3f]/[0.04] rounded-full blur-[150px] pointer-events-none -translate-y-1/4 translate-x-1/4" />
-      <div className="fixed bottom-0 left-0 w-[50%] h-[50%] bg-[#e6b741]/[0.03] rounded-full blur-[130px] pointer-events-none translate-y-1/4 -translate-x-1/4" />
+      <div className="fixed top-0 right-0 w-[60%] h-[60%] bg-[#2C3E35]/[0.04] rounded-full blur-[150px] pointer-events-none -translate-y-1/4 translate-x-1/4" />
+      <div className="fixed bottom-0 left-0 w-[50%] h-[50%] bg-[#604B34]/[0.03] rounded-full blur-[130px] pointer-events-none translate-y-1/4 -translate-x-1/4" />
 
       <div className="max-w-6xl mx-auto px-4 pt-6 pb-12 relative z-10">
         {/* Header */}
@@ -443,7 +443,7 @@ export default function CartClient({
           <div>
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-stone-500 hover:text-[#1e5d3f] text-[11px] font-bold mb-3 transition-colors group bg-white/70 backdrop-blur-sm px-3 py-1.5 rounded-full shadow-sm"
+              className="inline-flex items-center gap-2 text-stone-500 hover:text-[#2C3E35] text-[11px] font-bold mb-3 transition-colors group bg-white/70 backdrop-blur-sm px-3 py-1.5 rounded-full shadow-sm"
             >
               <ArrowLeft className="w-3.5 h-3.5 rotate-180 group-hover:-translate-x-1 transition-transform" />
               ادامه خرید
@@ -485,7 +485,7 @@ export default function CartClient({
               <div className="p-5 border-b border-stone-100">
                 <h2 className="font-black text-sm sm:text-base text-stone-800 flex items-center gap-2.5">
                   <div className="w-9 h-9 bg-emerald-50 rounded-xl flex items-center justify-center">
-                    <ShoppingCart className="w-4 h-4 text-[#1e5d3f]" />
+                    <ShoppingCart className="w-4 h-4 text-[#2C3E35]" />
                   </div>
                   خلاصه سفارش
                 </h2>
@@ -521,7 +521,7 @@ export default function CartClient({
                       مبلغ قابل پرداخت
                     </span>
                     <div className="flex items-baseline gap-1.5">
-                      <span className="font-black text-lg sm:text-xl text-[#153f2b]">
+                      <span className="font-black text-lg sm:text-xl text-[#22302A]">
                         {totalPrice.toLocaleString('fa-IR')}
                       </span>
                       <span className="text-[10px] text-stone-400 font-medium">
@@ -533,7 +533,7 @@ export default function CartClient({
 
                 <button
                   onClick={handleCheckout}
-                  className="group relative w-full overflow-hidden text-white py-3.5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-[0.98] bg-gradient-to-r from-[#2a7d57] to-[#1e5d3f] shadow-[0_8px_20px_-8px_rgba(30,93,63,0.6)] hover:shadow-[0_10px_25px_-8px_rgba(30,93,63,0.7)] mt-2"
+                  className="group relative w-full overflow-hidden text-white py-3.5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-[0.98] bg-gradient-to-r from-[#3D5147] to-[#2C3E35] shadow-[0_8px_20px_-8px_rgba(44,62,53,0.6)] hover:shadow-[0_10px_25px_-8px_rgba(44,62,53,0.7)] mt-2"
                 >
                   <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out" />
                   <ArrowRight className="w-4 h-4 rotate-180 relative z-10" />
@@ -541,7 +541,7 @@ export default function CartClient({
                 </button>
 
                 <div className="flex items-start gap-2.5 bg-emerald-50/60 rounded-2xl p-3.5">
-                  <ShieldCheck className="w-4 h-4 text-[#1e5d3f] flex-shrink-0 mt-0.5" />
+                  <ShieldCheck className="w-4 h-4 text-[#2C3E35] flex-shrink-0 mt-0.5" />
                   <p className="text-[11px] text-stone-500 leading-relaxed font-medium">
                     قیمت‌ها به‌صورت لحظه‌ای از فروشگاه به‌روز می‌شوند. سفارش
                     شما پس از تایید ارسال می‌شود.

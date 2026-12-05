@@ -17,7 +17,7 @@ type Product = {
 // ==================== Component ====================
 export default function ProductCard({ product }: { product: Product }) {
   return (
-    <div className="group bg-white/85 backdrop-blur-xl rounded-[24px] shadow-[0_4px_20px_-8px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_35px_-10px_rgba(30,93,63,0.18)] transition-all duration-300 hover:-translate-y-1 overflow-hidden">
+    <div className="group bg-white/85 backdrop-blur-xl rounded-[24px] shadow-[0_4px_20px_-8px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_35px_-10px_rgba(44,62,53,0.18)] transition-all duration-300 hover:-translate-y-1 overflow-hidden">
       {/* ==================== Image ==================== */}
       <Link href={`/shop/${product.id}`} className="block">
         <div className="relative aspect-[4/3] bg-stone-50 overflow-hidden">
@@ -31,7 +31,7 @@ export default function ProductCard({ product }: { product: Product }) {
           />
 
           {/* Category Badge */}
-          <span className="absolute top-3 right-3 inline-flex items-center gap-1 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-bold text-[#1e5d3f] shadow-sm">
+          <span className="absolute top-3 right-3 inline-flex items-center gap-1 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-bold text-[#2C3E35] shadow-sm">
             <Leaf className="w-2.5 h-2.5" />
             {product.category}
           </span>
@@ -45,7 +45,7 @@ export default function ProductCard({ product }: { product: Product }) {
       <div className="p-4 sm:p-5">
         {/* Title */}
         <Link href={`/shop/${product.id}`}>
-          <h3 className="font-bold text-xs sm:text-sm mb-2 text-stone-800 group-hover:text-[#1e5d3f] transition-colors line-clamp-1 leading-relaxed">
+          <h3 className="font-bold text-xs sm:text-sm mb-2 text-stone-800 group-hover:text-[#2C3E35] transition-colors line-clamp-1 leading-relaxed">
             {product.name}
           </h3>
         </Link>
@@ -63,7 +63,7 @@ export default function ProductCard({ product }: { product: Product }) {
               قیمت
             </p>
             <div className="flex items-baseline gap-1">
-              <p className="font-black text-xs sm:text-sm text-[#153f2b] truncate">
+              <p className="font-black text-xs sm:text-sm text-[#22302A] truncate">
                 {product.price.toLocaleString('fa-IR')}
               </p>
               <span className="text-[10px] text-stone-400 font-medium flex-shrink-0">
@@ -75,7 +75,7 @@ export default function ProductCard({ product }: { product: Product }) {
           {/* CTA Button */}
           <Link
             href={`/shop/${product.id}`}
-            className="group/btn relative flex items-center justify-center gap-1.5 bg-[#1e5d3f] hover:bg-[#153f2b] text-white h-9 sm:h-10 px-3 sm:px-3.5 rounded-full text-[10px] sm:text-[11px] font-bold transition-all duration-300 shadow-[0_4px_12px_-4px_rgba(30,93,63,0.4)] hover:shadow-[0_6px_16px_-4px_rgba(30,93,63,0.5)] active:scale-95 overflow-hidden flex-shrink-0"
+            className="group/btn relative flex items-center justify-center gap-1.5 bg-[#2C3E35] hover:bg-[#22302A] text-white h-9 sm:h-10 px-3 sm:px-3.5 rounded-full text-[10px] sm:text-[11px] font-bold transition-all duration-300 shadow-[0_4px_12px_-4px_rgba(44,62,53,0.4)] hover:shadow-[0_6px_16px_-4px_rgba(44,62,53,0.5)] active:scale-95 overflow-hidden flex-shrink-0"
             title="مشاهده و خرید"
           >
             {/* Shine effect */}

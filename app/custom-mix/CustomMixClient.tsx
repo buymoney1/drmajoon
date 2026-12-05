@@ -90,7 +90,7 @@ function WeightSelector({
             compact ? 'py-1.5' : 'py-2 sm:py-2.5'
           } rounded-xl text-[10px] sm:text-xs font-bold transition-all duration-300 ${
             weight === w
-              ? 'bg-white text-[#1e5d3f] shadow-sm'
+              ? 'bg-white text-[#2C3E35] shadow-sm'
               : 'text-stone-500 hover:text-stone-700'
           }`}
         >
@@ -121,10 +121,10 @@ function MobileItemCard({
       onClick={onClick}
       className={`group relative flex-shrink-0 w-[90px] rounded-2xl overflow-hidden transition-all duration-300 ${
         isSelected
-          ? 'bg-gradient-to-br from-emerald-50 to-emerald-100/60 shadow-[0_6px_18px_-6px_rgba(30,93,63,0.35)] ring-2 ring-[#1e5d3f]'
+          ? 'bg-gradient-to-br from-emerald-50 to-emerald-100/60 shadow-[0_6px_18px_-6px_rgba(44,62,53,0.35)] ring-2 ring-[#2C3E35]'
           : isActive
-          ? 'bg-white shadow-[0_4px_12px_-4px_rgba(30,93,63,0.15)] ring-2 ring-[#1e5d3f]/25'
-          : 'bg-white shadow-[0_2px_10px_-4px_rgba(0,0,0,0.08)] hover:shadow-[0_4px_14px_-4px_rgba(30,93,63,0.15)]'
+          ? 'bg-white shadow-[0_4px_12px_-4px_rgba(44,62,53,0.15)] ring-2 ring-[#2C3E35]/25'
+          : 'bg-white shadow-[0_2px_10px_-4px_rgba(0,0,0,0.08)] hover:shadow-[0_4px_14px_-4px_rgba(44,62,53,0.15)]'
       }`}
     >
       {/* Image */}
@@ -141,11 +141,11 @@ function MobileItemCard({
         />
 
         {/* Selected overlay */}
-        {isSelected && <div className="absolute inset-0 bg-[#1e5d3f]/10" />}
+        {isSelected && <div className="absolute inset-0 bg-[#2C3E35]/10" />}
 
         {/* Check badge */}
         {isSelected && (
-          <div className="absolute top-1.5 right-1.5 w-5 h-5 bg-[#1e5d3f] rounded-full flex items-center justify-center shadow-md shadow-emerald-900/30 animate-in fade-in zoom-in duration-200">
+          <div className="absolute top-1.5 right-1.5 w-5 h-5 bg-[#2C3E35] rounded-full flex items-center justify-center shadow-md shadow-emerald-900/30 animate-in fade-in zoom-in duration-200">
             <Check className="w-3 h-3 text-white" strokeWidth={3} />
           </div>
         )}
@@ -155,14 +155,14 @@ function MobileItemCard({
       <div className="p-2">
         <p
           className={`font-bold text-[10px] line-clamp-1 leading-tight mb-0.5 ${
-            isSelected ? 'text-[#153f2b]' : 'text-stone-700'
+            isSelected ? 'text-[#22302A]' : 'text-stone-700'
           }`}
         >
           {item.name}
         </p>
         <p
           className={`text-[9px] font-bold leading-tight ${
-            isSelected ? 'text-[#1e5d3f]' : 'text-stone-400'
+            isSelected ? 'text-[#2C3E35]' : 'text-stone-400'
           }`}
         >
           {price.toLocaleString('fa-IR')} ت
@@ -192,12 +192,12 @@ function ItemRow({
       onClick={onClick}
       className={`group relative w-full flex items-center gap-3 p-2.5 rounded-2xl text-right transition-all duration-300 overflow-hidden ${
         isSelected
-          ? 'bg-gradient-to-l from-emerald-50 to-emerald-50/40 shadow-[0_4px_20px_-8px_rgba(30,93,63,0.25)]'
+          ? 'bg-gradient-to-l from-emerald-50 to-emerald-50/40 shadow-[0_4px_20px_-8px_rgba(44,62,53,0.25)]'
           : 'bg-white hover:bg-stone-50/80'
       } ${isActive && !isSelected ? 'bg-stone-50/60' : ''}`}
     >
       <span
-        className={`absolute right-0 top-1/2 -translate-y-1/2 h-8 w-1 rounded-l-full bg-[#1e5d3f] transition-all duration-300 ${
+        className={`absolute right-0 top-1/2 -translate-y-1/2 h-8 w-1 rounded-l-full bg-[#2C3E35] transition-all duration-300 ${
           isSelected ? 'opacity-100 scale-y-100' : 'opacity-0 scale-y-0'
         }`}
       />
@@ -205,7 +205,7 @@ function ItemRow({
       <div
         className={`relative w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 bg-stone-100 transition-all duration-300 ${
           isSelected
-            ? 'ring-2 ring-[#1e5d3f]/30 ring-offset-1'
+            ? 'ring-2 ring-[#2C3E35]/30 ring-offset-1'
             : 'ring-1 ring-stone-100/60'
         }`}
       >
@@ -225,15 +225,15 @@ function ItemRow({
         <p
           className={`font-bold text-xs truncate transition-colors ${
             isSelected
-              ? 'text-[#153f2b]'
-              : 'text-stone-700 group-hover:text-[#153f2b]'
+              ? 'text-[#22302A]'
+              : 'text-stone-700 group-hover:text-[#22302A]'
           }`}
         >
           {item.name}
         </p>
         <p
           className={`text-[10px] mt-0.5 font-bold transition-colors ${
-            isSelected ? 'text-[#1e5d3f]' : 'text-stone-400'
+            isSelected ? 'text-[#2C3E35]' : 'text-stone-400'
           }`}
         >
           {price.toLocaleString('fa-IR')} تومان
@@ -243,7 +243,7 @@ function ItemRow({
       <span
         className={`relative flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center transition-all duration-300 ${
           isSelected
-            ? 'bg-[#1e5d3f] shadow-[0_4px_10px_-2px_rgba(30,93,63,0.5)] scale-100'
+            ? 'bg-[#2C3E35] shadow-[0_4px_10px_-2px_rgba(44,62,53,0.5)] scale-100'
             : 'bg-stone-100 scale-90 group-hover:bg-stone-200/80 group-hover:scale-100'
         }`}
       >
@@ -278,9 +278,9 @@ function Thumbnail({
       onClick={onClick}
       className={`relative w-[60px] h-[60px] sm:w-[68px] sm:h-[68px] rounded-2xl overflow-hidden flex-shrink-0 transition-all duration-300 ${
         isActive
-          ? 'ring-2 ring-[#1e5d3f] ring-offset-2 opacity-100 shadow-md'
+          ? 'ring-2 ring-[#2C3E35] ring-offset-2 opacity-100 shadow-md'
           : isSelected
-          ? 'ring-2 ring-[#1e5d3f]/40 ring-offset-1 opacity-100'
+          ? 'ring-2 ring-[#2C3E35]/40 ring-offset-1 opacity-100'
           : 'opacity-60 hover:opacity-100'
       }`}
     >
@@ -293,7 +293,7 @@ function Thumbnail({
         unoptimized
       />
       {isSelected && (
-        <div className="absolute top-1 right-1 w-5 h-5 bg-[#1e5d3f] rounded-full flex items-center justify-center shadow-md">
+        <div className="absolute top-1 right-1 w-5 h-5 bg-[#2C3E35] rounded-full flex items-center justify-center shadow-md">
           <Check className="w-3 h-3 text-white" strokeWidth={3} />
         </div>
       )}
@@ -314,7 +314,7 @@ export default function CustomMixClient({ items }: { items: any[] }) {
     return (
       <div
         dir="rtl"
-        className="min-h-screen bg-[#FBFBF9] flex flex-col selection:bg-[#1e5d3f]/20"
+        className="min-h-screen bg-[#EAE0D5] flex flex-col selection:bg-[#2C3E35]/20"
       >
       
         <div className="flex-1 flex flex-col items-center justify-center p-6 text-center">
@@ -405,21 +405,21 @@ export default function CustomMixClient({ items }: { items: any[] }) {
   return (
     <div
       dir="rtl"
-      className="min-h-screen bg-[#FBFBF9] selection:bg-[#1e5d3f]/20 selection:text-[#0F1F18] relative overflow-hidden"
+      className="min-h-screen bg-[#EAE0D5] selection:bg-[#2C3E35]/20 selection:text-[#2C3E35] relative overflow-hidden"
     >
       {/* ===== Background Texture ===== */}
       <div
         className="fixed inset-0 pointer-events-none opacity-[0.012]"
         style={{
-          backgroundImage: `radial-gradient(circle at 25% 35%, #1e5d3f 1px, transparent 1px),
-                            radial-gradient(circle at 75% 65%, #2a7d57 1px, transparent 1px)`,
+          backgroundImage: `radial-gradient(circle at 25% 35%, #2C3E35 1px, transparent 1px),
+                            radial-gradient(circle at 75% 65%, #3D5147 1px, transparent 1px)`,
           backgroundSize: '64px 64px',
         }}
       />
 
       {/* ===== Background Blurs ===== */}
-      <div className="fixed top-0 right-0 w-[60%] h-[60%] bg-[#1e5d3f]/[0.04] rounded-full blur-[150px] pointer-events-none -translate-y-1/4 translate-x-1/4" />
-      <div className="fixed bottom-0 left-0 w-[50%] h-[50%] bg-[#e6b741]/[0.03] rounded-full blur-[130px] pointer-events-none translate-y-1/4 -translate-x-1/4" />
+      <div className="fixed top-0 right-0 w-[60%] h-[60%] bg-[#2C3E35]/[0.04] rounded-full blur-[150px] pointer-events-none -translate-y-1/4 translate-x-1/4" />
+      <div className="fixed bottom-0 left-0 w-[50%] h-[50%] bg-[#604B34]/[0.03] rounded-full blur-[130px] pointer-events-none translate-y-1/4 -translate-x-1/4" />
 
 
 
@@ -428,7 +428,7 @@ export default function CustomMixClient({ items }: { items: any[] }) {
         <div className="max-w-6xl mx-auto">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-stone-500 hover:text-[#1e5d3f] text-[10px] sm:text-[11px] font-bold mb-3 transition-colors group bg-white/70 backdrop-blur-sm px-2.5 py-1.5 rounded-full shadow-sm"
+            className="inline-flex items-center gap-1.5 text-stone-500 hover:text-[#2C3E35] text-[10px] sm:text-[11px] font-bold mb-3 transition-colors group bg-white/70 backdrop-blur-sm px-2.5 py-1.5 rounded-full shadow-sm"
           >
             <ArrowLeft className="w-3 h-3 rotate-180 group-hover:-translate-x-1 transition-transform" />
             بازگشت
@@ -437,10 +437,10 @@ export default function CustomMixClient({ items }: { items: any[] }) {
           <h1 className="text-lg sm:text-2xl md:text-4xl font-black text-stone-900 tracking-tight mb-1.5 sm:mb-2 leading-[1.2]">
             معجون اختصاصی{' '}
             <span className="relative inline-block">
-              <span className="relative z-10 text-[#1e5d3f]">خودت</span>
+              <span className="relative z-10 text-[#2C3E35]">خودت</span>
               <DecorativeCircle
                 size={60}
-                className="absolute -top-2 -right-4 text-[#e6b741]/50 hidden sm:block"
+                className="absolute -top-2 -right-4 text-[#604B34]/50 hidden sm:block"
               />
             </span>{' '}
             رو بساز
@@ -460,13 +460,13 @@ export default function CustomMixClient({ items }: { items: any[] }) {
           <div className="bg-white/90 backdrop-blur-xl rounded-[18px] shadow-[0_8px_30px_rgb(0,0,0,0.04)] p-2.5">
             <div className="flex items-center justify-between mb-2 px-0.5">
               <div className="flex items-center gap-1.5 text-[10px] font-bold text-stone-700">
-                <Scale className="w-3 h-3 text-[#1e5d3f]" />
+                <Scale className="w-3 h-3 text-[#2C3E35]" />
                 وزن نهایی
               </div>
               <span
                 className={`text-[9px] font-bold px-2 py-0.5 rounded-full transition-colors ${
                   selectedItems.length > 0
-                    ? 'bg-emerald-50 text-[#1e5d3f]'
+                    ? 'bg-emerald-50 text-[#2C3E35]'
                     : 'bg-stone-100 text-stone-500'
                 }`}
               >
@@ -481,7 +481,7 @@ export default function CustomMixClient({ items }: { items: any[] }) {
             {/* Header */}
             <div className="flex items-center justify-between mb-2 px-0.5">
               <div className="flex items-center gap-1.5">
-                <FlaskConical className="w-3 h-3 text-[#1e5d3f]" />
+                <FlaskConical className="w-3 h-3 text-[#2C3E35]" />
                 <p className="text-[10px] font-black text-stone-700">
                   ترکیبات رو انتخاب کن
                 </p>
@@ -519,12 +519,12 @@ export default function CustomMixClient({ items }: { items: any[] }) {
                 <div className="absolute inset-0 bg-gradient-to-t from-stone-900/60 via-transparent to-transparent z-10" />
 
                 <span className="absolute top-3 right-3 sm:top-4 sm:right-4 bg-white/90 backdrop-blur-md px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-[10px] sm:text-[11px] font-bold text-stone-800 z-20 flex items-center gap-1.5 shadow-sm">
-                  <Leaf className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#1e5d3f]" />
+                  <Leaf className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#2C3E35]" />
                   {activeItem.name}
                 </span>
 
                 {selectedItems.includes(activeItem.id) && (
-                  <span className="absolute top-3 left-3 sm:top-4 sm:left-4 bg-[#1e5d3f] text-white px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-[10px] sm:text-[11px] font-bold z-20 flex items-center gap-1 sm:gap-1.5 shadow-lg shadow-emerald-900/30 animate-in fade-in zoom-in duration-300">
+                  <span className="absolute top-3 left-3 sm:top-4 sm:left-4 bg-[#2C3E35] text-white px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-[10px] sm:text-[11px] font-bold z-20 flex items-center gap-1 sm:gap-1.5 shadow-lg shadow-emerald-900/30 animate-in fade-in zoom-in duration-300">
                     <Check
                       className="w-3 h-3 sm:w-3.5 sm:h-3.5"
                       strokeWidth={3}
@@ -562,8 +562,8 @@ export default function CustomMixClient({ items }: { items: any[] }) {
                   onClick={() => toggleItem(activeItem.id)}
                   className={`w-full flex items-center justify-between gap-3 p-3 rounded-2xl transition-all active:scale-[0.98] ${
                     selectedItems.includes(activeItem.id)
-                      ? 'bg-[#1e5d3f] text-white shadow-[0_8px_20px_-6px_rgba(30,93,63,0.5)]'
-                      : 'bg-gradient-to-r from-emerald-50 to-emerald-100/60 text-[#1e5d3f] hover:shadow-[0_8px_20px_-8px_rgba(30,93,63,0.3)]'
+                      ? 'bg-[#2C3E35] text-white shadow-[0_8px_20px_-6px_rgba(44,62,53,0.5)]'
+                      : 'bg-gradient-to-r from-emerald-50 to-emerald-100/60 text-[#2C3E35] hover:shadow-[0_8px_20px_-8px_rgba(44,62,53,0.3)]'
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
@@ -580,7 +580,7 @@ export default function CustomMixClient({ items }: { items: any[] }) {
                           strokeWidth={3}
                         />
                       ) : (
-                        <Plus className="w-4 h-4 text-[#1e5d3f]" />
+                        <Plus className="w-4 h-4 text-[#2C3E35]" />
                       )}
                     </div>
                     <div className="text-right">
@@ -593,7 +593,7 @@ export default function CustomMixClient({ items }: { items: any[] }) {
                         className={`text-[10px] font-medium ${
                           selectedItems.includes(activeItem.id)
                             ? 'text-white/70'
-                            : 'text-[#1e5d3f]/70'
+                            : 'text-[#2C3E35]/70'
                         }`}
                       >
                         {activeItemPrice.toLocaleString('fa-IR')} تومان
@@ -604,7 +604,7 @@ export default function CustomMixClient({ items }: { items: any[] }) {
                     className={`text-[10px] font-bold px-2.5 py-1 rounded-full ${
                       selectedItems.includes(activeItem.id)
                         ? 'bg-white/20 text-white'
-                        : 'bg-white text-[#1e5d3f]'
+                        : 'bg-white text-[#2C3E35]'
                     }`}
                   >
                     {selectedItems.includes(activeItem.id) ? 'حذف' : 'افزودن'}
@@ -621,7 +621,7 @@ export default function CustomMixClient({ items }: { items: any[] }) {
                       (prev) => (prev - 1 + items.length) % items.length
                     )
                   }
-                  className="w-9 h-9 rounded-xl bg-white shadow-sm flex items-center justify-center text-stone-500 hover:text-[#1e5d3f] transition-all flex-shrink-0"
+                  className="w-9 h-9 rounded-xl bg-white shadow-sm flex items-center justify-center text-stone-500 hover:text-[#2C3E35] transition-all flex-shrink-0"
                   aria-label="قبلی"
                 >
                   <ChevronRight className="w-4 h-4" />
@@ -644,7 +644,7 @@ export default function CustomMixClient({ items }: { items: any[] }) {
                   onClick={() =>
                     setActiveIndex((prev) => (prev + 1) % items.length)
                   }
-                  className="w-9 h-9 rounded-xl bg-white shadow-sm flex items-center justify-center text-stone-500 hover:text-[#1e5d3f] transition-all flex-shrink-0"
+                  className="w-9 h-9 rounded-xl bg-white shadow-sm flex items-center justify-center text-stone-500 hover:text-[#2C3E35] transition-all flex-shrink-0"
                   aria-label="بعدی"
                 >
                   <ChevronLeft className="w-4 h-4" />
@@ -655,7 +655,7 @@ export default function CustomMixClient({ items }: { items: any[] }) {
               <div className="mb-5 sm:mb-7">
                 <h3 className="text-sm sm:text-base font-black text-stone-900 mb-3 flex items-center gap-2">
                   <div className="w-7 h-7 sm:w-8 sm:h-8 bg-emerald-50 rounded-lg flex items-center justify-center">
-                    <Info className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#1e5d3f]" />
+                    <Info className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#2C3E35]" />
                   </div>
                   درباره این ترکیب
                 </h3>
@@ -668,10 +668,10 @@ export default function CustomMixClient({ items }: { items: any[] }) {
               <div className="bg-gradient-to-br from-emerald-50/80 to-emerald-50/30 rounded-2xl sm:rounded-[20px] p-4 sm:p-5 mb-5 sm:mb-7">
                 <div className="flex items-center gap-2.5 sm:gap-3 mb-4 sm:mb-5">
                   <div className="w-9 h-9 sm:w-10 sm:h-10 bg-white rounded-xl flex items-center justify-center shadow-sm">
-                    <TrendingUp className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#1e5d3f]" />
+                    <TrendingUp className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#2C3E35]" />
                   </div>
                   <div>
-                    <p className="font-black text-[#153f2b] text-xs sm:text-sm">
+                    <p className="font-black text-[#22302A] text-xs sm:text-sm">
                       قیمت این آیتم
                     </p>
                     <p className="text-[10px] sm:text-[11px] text-stone-400 font-medium">
@@ -693,7 +693,7 @@ export default function CustomMixClient({ items }: { items: any[] }) {
                     <span className="text-stone-500 font-medium">
                       وزن انتخابی
                     </span>
-                    <span className="font-bold text-[#1e5d3f]">
+                    <span className="font-bold text-[#2C3E35]">
                       {weight.toLocaleString('fa-IR')} گرم
                     </span>
                   </div>
@@ -702,7 +702,7 @@ export default function CustomMixClient({ items }: { items: any[] }) {
                       قیمت نهایی
                     </span>
                     <div className="flex items-center gap-1.5">
-                      <span className="font-black text-lg sm:text-xl text-[#153f2b]">
+                      <span className="font-black text-lg sm:text-xl text-[#22302A]">
                         {activeItemPrice.toLocaleString('fa-IR')}
                       </span>
                       <span className="text-[10px] font-medium text-stone-400">
@@ -722,9 +722,9 @@ export default function CustomMixClient({ items }: { items: any[] }) {
               {/* Benefits */}
               {activeItem.benefits && activeItem.benefits.length > 0 && (
                 <div className="bg-emerald-50/40 rounded-2xl sm:rounded-[20px] p-4 sm:p-5 lg:p-6">
-                  <h3 className="flex items-center gap-2.5 font-black text-xs sm:text-sm text-[#153f2b] mb-4 sm:mb-5">
+                  <h3 className="flex items-center gap-2.5 font-black text-xs sm:text-sm text-[#22302A] mb-4 sm:mb-5">
                     <div className="w-8 h-8 sm:w-9 sm:h-9 bg-white rounded-xl flex items-center justify-center shadow-sm">
-                      <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#e6b741]" />
+                      <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#604B34]" />
                     </div>
                     خواص و فواید شگفت‌انگیز
                   </h3>
@@ -734,7 +734,7 @@ export default function CustomMixClient({ items }: { items: any[] }) {
                         key={benefit}
                         className="flex items-start gap-2.5 sm:gap-3 bg-white p-3 sm:p-3.5 rounded-2xl shadow-sm transition-all hover:-translate-y-0.5"
                       >
-                        <div className="w-5 h-5 bg-gradient-to-br from-[#2a7d57] to-[#1e5d3f] rounded-full flex items-center justify-center flex-shrink-0 shadow-sm mt-0.5">
+                        <div className="w-5 h-5 bg-gradient-to-br from-[#3D5147] to-[#2C3E35] rounded-full flex items-center justify-center flex-shrink-0 shadow-sm mt-0.5">
                           <Check
                             className="w-3 h-3 text-white"
                             strokeWidth={3}
@@ -758,14 +758,14 @@ export default function CustomMixClient({ items }: { items: any[] }) {
                 <div className="flex items-center justify-between mb-5">
                   <h3 className="flex items-center gap-2.5 font-black text-base text-stone-800">
                     <div className="w-9 h-9 bg-emerald-50 rounded-xl flex items-center justify-center">
-                      <ShoppingCart className="w-4 h-4 text-[#1e5d3f]" />
+                      <ShoppingCart className="w-4 h-4 text-[#2C3E35]" />
                     </div>
                     سبد معجون
                   </h3>
                   <span
                     className={`text-[10px] font-bold px-2.5 py-1 rounded-full transition-colors ${
                       selectedItems.length > 0
-                        ? 'bg-emerald-50 text-[#1e5d3f]'
+                        ? 'bg-emerald-50 text-[#2C3E35]'
                         : 'bg-stone-100 text-stone-500'
                     }`}
                   >
@@ -799,13 +799,13 @@ export default function CustomMixClient({ items }: { items: any[] }) {
                 <div className="bg-white rounded-2xl p-4 mb-4 shadow-sm">
                   <div className="flex items-center justify-between text-[11px] text-stone-500 mb-2 font-medium">
                     <span>تعداد آیتم‌ها</span>
-                    <span className="font-bold text-[#153f2b]">
+                    <span className="font-bold text-[#22302A]">
                       {selectedItems.length.toLocaleString('fa-IR')} عدد
                     </span>
                   </div>
                   <div className="flex items-center justify-between text-[11px] text-stone-500 mb-3 pb-3 border-b border-stone-100/80 font-medium">
                     <span>وزن نهایی</span>
-                    <span className="font-bold text-[#153f2b]">
+                    <span className="font-bold text-[#22302A]">
                       {weight.toLocaleString('fa-IR')} گرم
                     </span>
                   </div>
@@ -814,7 +814,7 @@ export default function CustomMixClient({ items }: { items: any[] }) {
                       مبلغ قابل پرداخت
                     </span>
                     <div className="flex items-center gap-1.5">
-                      <span className="font-black text-lg text-[#153f2b]">
+                      <span className="font-black text-lg text-[#22302A]">
                         {totalPrice.toLocaleString('fa-IR')}
                       </span>
                       <span className="text-stone-400 text-[10px] font-medium">
@@ -831,7 +831,7 @@ export default function CustomMixClient({ items }: { items: any[] }) {
                   className={`w-full relative group overflow-hidden text-white py-3.5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-[0.98] ${
                     selectedItems.length === 0
                       ? 'bg-stone-300 cursor-not-allowed'
-                      : 'bg-gradient-to-r from-[#2a7d57] to-[#1e5d3f] shadow-[0_8px_20px_-8px_rgba(30,93,63,0.6)] hover:shadow-[0_10px_25px_-8px_rgba(30,93,63,0.7)]'
+                      : 'bg-gradient-to-r from-[#3D5147] to-[#2C3E35] shadow-[0_8px_20px_-8px_rgba(44,62,53,0.6)] hover:shadow-[0_10px_25px_-8px_rgba(44,62,53,0.7)]'
                   }`}
                 >
                   {selectedItems.length > 0 && (
@@ -858,9 +858,9 @@ export default function CustomMixClient({ items }: { items: any[] }) {
               {/* Summary */}
               <div className="flex items-center gap-2.5 flex-1 min-w-0">
                 <div className="w-10 h-10 bg-emerald-50 rounded-xl flex items-center justify-center flex-shrink-0 relative">
-                  <ShoppingCart className="w-4.5 h-4.5 text-[#1e5d3f]" />
+                  <ShoppingCart className="w-4.5 h-4.5 text-[#2C3E35]" />
                   {selectedItems.length > 0 && (
-                    <span className="absolute -top-1 -right-1 min-w-[1.1rem] h-[1.1rem] px-1 bg-[#e6b741] text-[#0F1F18] text-[9px] rounded-full flex items-center justify-center font-black shadow-sm">
+                    <span className="absolute -top-1 -right-1 min-w-[1.1rem] h-[1.1rem] px-1 bg-[#604B34] text-[#EAE0D5] text-[9px] rounded-full flex items-center justify-center font-black shadow-sm">
                       {selectedItems.length.toLocaleString('fa-IR')}
                     </span>
                   )}
@@ -872,7 +872,7 @@ export default function CustomMixClient({ items }: { items: any[] }) {
                       : 'هنوز آیتمی انتخاب نشده'}
                   </p>
                   <div className="flex items-baseline gap-1">
-                    <p className="font-black text-sm text-[#153f2b]">
+                    <p className="font-black text-sm text-[#22302A]">
                       {totalPrice.toLocaleString('fa-IR')}
                     </p>
                     <span className="text-[9px] text-stone-400 font-medium">
@@ -890,7 +890,7 @@ export default function CustomMixClient({ items }: { items: any[] }) {
                 className={`group relative overflow-hidden flex-shrink-0 text-white px-4 h-10 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] ${
                   selectedItems.length === 0
                     ? 'bg-stone-300 cursor-not-allowed'
-                    : 'bg-gradient-to-r from-[#2a7d57] to-[#1e5d3f] shadow-[0_8px_20px_-8px_rgba(30,93,63,0.6)]'
+                    : 'bg-gradient-to-r from-[#3D5147] to-[#2C3E35] shadow-[0_8px_20px_-8px_rgba(44,62,53,0.6)]'
                 }`}
               >
                 {selectedItems.length > 0 && (

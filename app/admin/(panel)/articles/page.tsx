@@ -67,11 +67,11 @@ export default async function ArticlesPage() {
           <div className="flex items-center gap-3 mb-2">
             <div className="relative hidden sm:block">
               <div className="w-9 h-9 bg-emerald-50 rounded-xl flex items-center justify-center shadow-sm">
-                <FileText className="w-4 h-4 text-[#1e5d3f]" />
+                <FileText className="w-4 h-4 text-[#2C3E35]" />
               </div>
               <DecorativeCircle
                 size={18}
-                className="absolute -top-1 -right-1.5 text-[#e6b741]/60"
+                className="absolute -top-1 -right-1.5 text-[#604B34]/60"
               />
             </div>
             <h1 className="text-2xl sm:text-3xl font-black text-stone-900">
@@ -85,7 +85,7 @@ export default async function ArticlesPage() {
 
         <Link
           href="/admin/articles/new"
-          className="group inline-flex items-center gap-2 bg-[#1e5d3f] hover:bg-[#153f2b] text-white px-5 py-3 rounded-full text-xs font-bold transition-all shadow-[0_8px_20px_-6px_rgba(30,93,63,0.5)] hover:-translate-y-0.5 active:translate-y-0 self-start sm:self-center"
+          className="group inline-flex items-center gap-2 bg-[#2C3E35] hover:bg-[#22302A] text-white px-5 py-3 rounded-full text-xs font-bold transition-all shadow-[0_8px_20px_-6px_rgba(44,62,53,0.5)] hover:-translate-y-0.5 active:translate-y-0 self-start sm:self-center"
         >
           <Plus className="w-4 h-4" />
           افزودن مقاله
@@ -101,7 +101,7 @@ export default async function ArticlesPage() {
             </div>
             <DecorativeCircle
               size={20}
-              className="absolute -top-1.5 -right-2 text-[#e6b741]/60"
+              className="absolute -top-1.5 -right-2 text-[#604B34]/60"
             />
           </div>
           <h2 className="text-base sm:text-lg font-black text-stone-800 mb-2">
@@ -112,7 +112,7 @@ export default async function ArticlesPage() {
           </p>
           <Link
             href="/admin/articles/new"
-            className="group inline-flex items-center gap-2 bg-[#1e5d3f] hover:bg-[#153f2b] text-white px-5 py-3 rounded-full text-xs font-bold transition-all shadow-[0_8px_20px_-6px_rgba(30,93,63,0.5)] hover:-translate-y-0.5"
+            className="group inline-flex items-center gap-2 bg-[#2C3E35] hover:bg-[#22302A] text-white px-5 py-3 rounded-full text-xs font-bold transition-all shadow-[0_8px_20px_-6px_rgba(44,62,53,0.5)] hover:-translate-y-0.5"
           >
             <Plus className="w-4 h-4" />
             افزودن اولین مقاله
@@ -124,7 +124,7 @@ export default async function ArticlesPage() {
           {articles.map((article) => (
             <div
               key={article.id}
-              className="group bg-white/85 backdrop-blur-xl rounded-[24px] shadow-[0_4px_20px_-8px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_35px_-10px_rgba(30,93,63,0.15)] transition-all duration-300 hover:-translate-y-1 overflow-hidden flex flex-col"
+              className="group bg-white/85 backdrop-blur-xl rounded-[24px] shadow-[0_4px_20px_-8px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_35px_-10px_rgba(44,62,53,0.15)] transition-all duration-300 hover:-translate-y-1 overflow-hidden flex flex-col"
             >
               {/* ===== Image ===== */}
               <div className="relative aspect-[16/10] bg-stone-50 overflow-hidden">
@@ -148,7 +148,7 @@ export default async function ArticlesPage() {
 
                 {/* Badge */}
                 <div className="absolute top-3 right-3">
-                  <span className="inline-flex items-center gap-1 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-bold text-[#1e5d3f] shadow-sm">
+                  <span className="inline-flex items-center gap-1 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-bold text-[#2C3E35] shadow-sm">
                     <Sparkles className="w-2.5 h-2.5" />
                     مقاله
                   </span>
@@ -168,7 +168,7 @@ export default async function ArticlesPage() {
                 </div>
 
                 {/* Title */}
-                <h3 className="font-bold text-sm text-stone-800 mb-2 line-clamp-2 leading-relaxed group-hover:text-[#1e5d3f] transition-colors">
+                <h3 className="font-bold text-sm text-stone-800 mb-2 line-clamp-2 leading-relaxed group-hover:text-[#2C3E35] transition-colors">
                   {article.title}
                 </h3>
 
@@ -181,7 +181,7 @@ export default async function ArticlesPage() {
                 <div className="flex items-center justify-between pt-3 border-t border-stone-100 mt-auto">
                   <Link
                     href={`/admin/articles/${article.id}/edit`}
-                    className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#1e5d3f] hover:text-[#153f2b] bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-full transition-all active:scale-95"
+                    className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#2C3E35] hover:text-[#22302A] bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-full transition-all active:scale-95"
                   >
                     <Edit className="w-3 h-3" />
                     ویرایش

@@ -64,9 +64,9 @@ function StatusCard({
   value: number
 }) {
   return (
-    <div className="bg-white/85 backdrop-blur-xl rounded-[20px] shadow-[0_4px_20px_-8px_rgba(0,0,0,0.05)] p-4 flex items-center gap-3.5 transition-all hover:-translate-y-0.5 hover:shadow-[0_8px_30px_-10px_rgba(30,93,63,0.12)]">
+    <div className="bg-white/85 backdrop-blur-xl rounded-[20px] shadow-[0_4px_20px_-8px_rgba(0,0,0,0.05)] p-4 flex items-center gap-3.5 transition-all hover:-translate-y-0.5 hover:shadow-[0_8px_30px_-10px_rgba(44,62,53,0.12)]">
       <div className="w-11 h-11 bg-emerald-50 rounded-2xl flex items-center justify-center flex-shrink-0">
-        <Icon className="w-5 h-5 text-[#1e5d3f]" />
+        <Icon className="w-5 h-5 text-[#2C3E35]" />
       </div>
       <div className="flex-1 min-w-0">
         <p className="text-[11px] text-stone-400 font-medium mb-0.5">
@@ -89,7 +89,7 @@ function OrderStatusBadge({ status }: { status: string }) {
     },
     PAID: {
       label: 'پرداخت شده',
-      className: 'bg-emerald-50 text-[#1e5d3f]',
+      className: 'bg-emerald-50 text-[#2C3E35]',
     },
     SHIPPED: {
       label: 'ارسال شده',
@@ -182,7 +182,7 @@ export default async function AdminDashboard() {
         <div className="flex items-center gap-3 mb-2">
           <DecorativeCircle
             size={22}
-            className="text-[#e6b741]/60 hidden sm:block"
+            className="text-[#604B34]/60 hidden sm:block"
           />
           <h1 className="text-2xl sm:text-3xl font-black text-stone-900">
             داشبورد مدیریت
@@ -201,7 +201,7 @@ export default async function AdminDashboard() {
             <Link
               key={stat.label}
               href={stat.href}
-              className="group relative bg-white/85 backdrop-blur-xl rounded-[20px] shadow-[0_4px_20px_-8px_rgba(0,0,0,0.05)] p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_30px_-10px_rgba(30,93,63,0.15)] overflow-hidden"
+              className="group relative bg-white/85 backdrop-blur-xl rounded-[20px] shadow-[0_4px_20px_-8px_rgba(0,0,0,0.05)] p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_30px_-10px_rgba(44,62,53,0.15)] overflow-hidden"
             >
               {/* Hover gradient */}
               <div className="absolute inset-0 bg-gradient-to-br from-emerald-50/0 to-emerald-50/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -209,9 +209,9 @@ export default async function AdminDashboard() {
               <div className="relative">
                 <div className="flex items-start justify-between mb-3.5">
                   <div className="w-10 h-10 sm:w-11 sm:h-11 bg-emerald-50 rounded-2xl flex items-center justify-center transition-transform group-hover:scale-105">
-                    <Icon className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-[#1e5d3f]" />
+                    <Icon className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-[#2C3E35]" />
                   </div>
-                  <ArrowUpRight className="w-4 h-4 text-stone-300 group-hover:text-[#1e5d3f] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all" />
+                  <ArrowUpRight className="w-4 h-4 text-stone-300 group-hover:text-[#2C3E35] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all" />
                 </div>
                 <p className="text-[10px] sm:text-[11px] text-stone-400 font-medium mb-1">
                   {stat.label}
@@ -228,9 +228,9 @@ export default async function AdminDashboard() {
       {/* ===== Revenue & Status ===== */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5 mb-6 sm:mb-8">
         {/* Revenue Card */}
-        <div className="lg:col-span-2 relative bg-gradient-to-br from-[#1e5d3f] to-[#153f2b] text-white rounded-[24px] p-6 sm:p-8 overflow-hidden shadow-[0_8px_30px_-8px_rgba(30,93,63,0.4)]">
+        <div className="lg:col-span-2 relative bg-gradient-to-br from-[#2C3E35] to-[#22302A] text-white rounded-[24px] p-6 sm:p-8 overflow-hidden shadow-[0_8px_30px_-8px_rgba(44,62,53,0.4)]">
           {/* Decorative */}
-          <div className="absolute top-0 right-0 w-56 h-56 bg-[#e6b741]/10 rounded-full blur-3xl" />
+          <div className="absolute top-0 right-0 w-56 h-56 bg-[#604B34]/10 rounded-full blur-3xl" />
           <div className="absolute bottom-0 left-0 w-64 h-64 bg-white/5 rounded-full blur-3xl" />
 
           <div className="relative">
@@ -313,7 +313,7 @@ export default async function AdminDashboard() {
           </div>
           <Link
             href="/admin/orders"
-            className="group inline-flex items-center gap-1.5 text-[11px] font-bold text-[#1e5d3f] hover:text-[#153f2b] bg-emerald-50 hover:bg-emerald-100 px-3.5 py-2 rounded-full transition-all"
+            className="group inline-flex items-center gap-1.5 text-[11px] font-bold text-[#2C3E35] hover:text-[#22302A] bg-emerald-50 hover:bg-emerald-100 px-3.5 py-2 rounded-full transition-all"
           >
             مشاهده همه
             <ArrowUpRight className="w-3 h-3 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform" />
@@ -359,7 +359,7 @@ export default async function AdminDashboard() {
                     </td>
                     <td className="py-3.5 px-5">
                       <div className="flex items-baseline gap-1">
-                        <span className="font-black text-xs text-[#153f2b]">
+                        <span className="font-black text-xs text-[#22302A]">
                           {order.totalPrice.toLocaleString('fa-IR')}
                         </span>
                         <span className="text-[10px] text-stone-400">

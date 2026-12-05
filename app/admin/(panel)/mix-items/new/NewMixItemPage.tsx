@@ -97,7 +97,7 @@ function BenefitsEditor({
         {benefits.map((benefit, idx) => (
           <div key={idx} className="group flex items-center gap-2">
             <div className="w-7 h-7 rounded-xl bg-emerald-50 flex items-center justify-center flex-shrink-0">
-              <span className="text-[10px] font-black text-[#1e5d3f]">
+              <span className="text-[10px] font-black text-[#2C3E35]">
                 {(idx + 1).toLocaleString('fa-IR')}
               </span>
             </div>
@@ -127,7 +127,7 @@ function BenefitsEditor({
       <button
         type="button"
         onClick={addBenefit}
-        className="group inline-flex items-center gap-2 bg-emerald-50 hover:bg-emerald-100 text-[#1e5d3f] px-4 py-2.5 rounded-full text-[11px] font-bold transition-all active:scale-[0.98]"
+        className="group inline-flex items-center gap-2 bg-emerald-50 hover:bg-emerald-100 text-[#2C3E35] px-4 py-2.5 rounded-full text-[11px] font-bold transition-all active:scale-[0.98]"
       >
         <Plus className="w-3.5 h-3.5" />
         افزودن خاصیت جدید
@@ -163,7 +163,7 @@ function ImageField({
             onClick={() => setMode('picker')}
             className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[10px] font-bold transition-all ${
               mode === 'picker'
-                ? 'bg-white text-[#1e5d3f] shadow-sm'
+                ? 'bg-white text-[#2C3E35] shadow-sm'
                 : 'text-stone-500 hover:text-stone-700'
             }`}
           >
@@ -175,7 +175,7 @@ function ImageField({
             onClick={() => setMode('url')}
             className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[10px] font-bold transition-all ${
               mode === 'url'
-                ? 'bg-white text-[#1e5d3f] shadow-sm'
+                ? 'bg-white text-[#2C3E35] shadow-sm'
                 : 'text-stone-500 hover:text-stone-700'
             }`}
           >
@@ -193,10 +193,10 @@ function ImageField({
           className="group w-full flex items-center gap-3 p-3.5 bg-stone-50/70 hover:bg-emerald-50/60 rounded-2xl transition-all active:scale-[0.99] text-right"
         >
           <div className="w-11 h-11 bg-gradient-to-br from-emerald-50 to-emerald-100/50 rounded-2xl flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-105 shadow-sm">
-            <FolderOpen className="w-5 h-5 text-[#1e5d3f]" />
+            <FolderOpen className="w-5 h-5 text-[#2C3E35]" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="font-bold text-xs text-stone-800 mb-0.5 group-hover:text-[#1e5d3f] transition-colors">
+            <p className="font-bold text-xs text-stone-800 mb-0.5 group-hover:text-[#2C3E35] transition-colors">
               انتخاب از کتابخانه رسانه
             </p>
             <p className="text-[10px] text-stone-400 font-medium">
@@ -206,7 +206,7 @@ function ImageField({
             </p>
           </div>
           {value && (
-            <div className="flex items-center gap-1 text-[10px] font-bold text-[#1e5d3f] bg-white px-2.5 py-1.5 rounded-full shadow-sm flex-shrink-0">
+            <div className="flex items-center gap-1 text-[10px] font-bold text-[#2C3E35] bg-white px-2.5 py-1.5 rounded-full shadow-sm flex-shrink-0">
               <Check className="w-3 h-3" strokeWidth={3} />
               انتخاب شده
             </div>
@@ -266,7 +266,7 @@ function ImageField({
       )}
 
       <div className="flex items-center gap-2 mt-3 text-[10px] text-stone-400 font-medium">
-        <Sparkles className="w-3 h-3 text-[#e6b741]" />
+        <Sparkles className="w-3 h-3 text-[#604B34]" />
         <span>
           {mode === 'picker'
             ? 'برای انتخاب تصویر، دکمه بالا را بزنید'
@@ -331,7 +331,7 @@ export default function NewMixItemPage({
       <div className="flex items-center gap-3 mb-6 sm:mb-8">
         <Link
           href="/admin/mix-items"
-          className="w-9 h-9 rounded-full bg-white/70 backdrop-blur-sm flex items-center justify-center text-stone-500 hover:text-[#1e5d3f] hover:bg-white transition-all shadow-sm"
+          className="w-9 h-9 rounded-full bg-white/70 backdrop-blur-sm flex items-center justify-center text-stone-500 hover:text-[#2C3E35] hover:bg-white transition-all shadow-sm"
           title="بازگشت"
         >
           <ArrowRight className="w-4 h-4" />
@@ -340,11 +340,11 @@ export default function NewMixItemPage({
         <div className="flex items-center gap-3 flex-1">
           <div className="relative">
             <div className="w-11 h-11 bg-emerald-50 rounded-2xl flex items-center justify-center shadow-sm">
-              <FlaskConical className="w-5 h-5 text-[#1e5d3f]" />
+              <FlaskConical className="w-5 h-5 text-[#2C3E35]" />
             </div>
             <DecorativeCircle
               size={20}
-              className="absolute -top-1.5 -right-2 text-[#e6b741]/60"
+              className="absolute -top-1.5 -right-2 text-[#604B34]/60"
             />
           </div>
           <div>
@@ -362,7 +362,7 @@ export default function NewMixItemPage({
         {/* Basic Info */}
         <div className="bg-white/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 sm:p-6 space-y-5">
           <h2 className="font-black text-sm text-stone-800 pb-3 border-b border-stone-100 flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#e6b741]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#604B34]" />
             اطلاعات اصلی
           </h2>
 
@@ -407,7 +407,7 @@ export default function NewMixItemPage({
                 dir="ltr"
               />
               <p className="text-[10px] text-amber-600 mt-2 font-medium flex items-center gap-1">
-                <Sparkles className="w-3 h-3 text-[#e6b741]" />
+                <Sparkles className="w-3 h-3 text-[#604B34]" />
                 قیمت را برای ۱ کیلوگرم وارد کنید
               </p>
             </div>
@@ -436,7 +436,7 @@ export default function NewMixItemPage({
         {/* Benefits */}
         <div className="bg-white/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 sm:p-6">
           <h2 className="font-black text-sm text-stone-800 pb-3 border-b border-stone-100 mb-5 flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#e6b741]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#604B34]" />
             خواص و فواید
           </h2>
           <BenefitsEditor benefits={benefits} setBenefits={setBenefits} />
@@ -445,7 +445,7 @@ export default function NewMixItemPage({
         {/* Image */}
         <div className="bg-white/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 sm:p-6">
           <h2 className="font-black text-sm text-stone-800 pb-3 border-b border-stone-100 mb-5 flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#e6b741]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#604B34]" />
             تصویر
           </h2>
           <ImageField value={imageUrl} onChange={setImageUrl} media={media} />
@@ -456,7 +456,7 @@ export default function NewMixItemPage({
           <button
             type="submit"
             disabled={isSubmitting || !imageUrl}
-            className="group relative inline-flex items-center gap-2 overflow-hidden text-white px-6 py-3 rounded-full text-xs font-bold transition-all active:scale-[0.98] bg-gradient-to-r from-[#2a7d57] to-[#1e5d3f] shadow-[0_8px_20px_-8px_rgba(30,93,63,0.6)] hover:shadow-[0_10px_25px_-8px_rgba(30,93,63,0.7)] disabled:opacity-50 disabled:cursor-not-allowed"
+            className="group relative inline-flex items-center gap-2 overflow-hidden text-white px-6 py-3 rounded-full text-xs font-bold transition-all active:scale-[0.98] bg-gradient-to-r from-[#3D5147] to-[#2C3E35] shadow-[0_8px_20px_-8px_rgba(44,62,53,0.6)] hover:shadow-[0_10px_25px_-8px_rgba(44,62,53,0.7)] disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isSubmitting ? (
               <>

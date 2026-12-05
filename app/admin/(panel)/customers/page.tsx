@@ -35,9 +35,9 @@ export default async function CustomersPage() {
         <div className="flex items-center gap-3 mb-2">
           <div className="relative hidden sm:block">
             <div className="w-9 h-9 bg-emerald-50 rounded-xl flex items-center justify-center shadow-sm">
-              <Users className="w-4 h-4 text-[#1e5d3f]" />
+              <Users className="w-4 h-4 text-[#2C3E35]" />
             </div>
-            <DecorativeCircle size={18} className="absolute -top-1 -right-1.5 text-[#e6b741]/60" />
+            <DecorativeCircle size={18} className="absolute -top-1 -right-1.5 text-[#604B34]/60" />
           </div>
           <h1 className="text-2xl sm:text-3xl font-black text-stone-900">مشتریان (CRM)</h1>
         </div>
@@ -50,7 +50,7 @@ export default async function CustomersPage() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-5">
         <div className="bg-white/85 backdrop-blur-xl rounded-[20px] shadow-[0_4px_20px_-8px_rgba(0,0,0,0.06)] p-4 flex items-center gap-3">
           <div className="w-11 h-11 bg-emerald-50 rounded-2xl flex items-center justify-center flex-shrink-0">
-            <Users className="w-5 h-5 text-[#1e5d3f]" />
+            <Users className="w-5 h-5 text-[#2C3E35]" />
           </div>
           <div>
             <p className="text-[11px] text-stone-400 font-medium mb-0.5">کل مشتریان</p>
@@ -60,7 +60,7 @@ export default async function CustomersPage() {
 
         <div className="bg-white/85 backdrop-blur-xl rounded-[20px] shadow-[0_4px_20px_-8px_rgba(0,0,0,0.06)] p-4 flex items-center gap-3">
           <div className="w-11 h-11 bg-emerald-50 rounded-2xl flex items-center justify-center flex-shrink-0">
-            <TrendingUp className="w-5 h-5 text-[#1e5d3f]" />
+            <TrendingUp className="w-5 h-5 text-[#2C3E35]" />
           </div>
           <div>
             <p className="text-[11px] text-stone-400 font-medium mb-0.5">کل فروش</p>
@@ -72,7 +72,7 @@ export default async function CustomersPage() {
 
         <div className="bg-white/85 backdrop-blur-xl rounded-[20px] shadow-[0_4px_20px_-8px_rgba(0,0,0,0.06)] p-4 flex items-center gap-3">
           <div className="w-11 h-11 bg-emerald-50 rounded-2xl flex items-center justify-center flex-shrink-0">
-            <Sparkles className="w-5 h-5 text-[#1e5d3f]" />
+            <Sparkles className="w-5 h-5 text-[#2C3E35]" />
           </div>
           <div>
             <p className="text-[11px] text-stone-400 font-medium mb-0.5">مشتریان وفادار</p>
@@ -115,14 +115,14 @@ export default async function CustomersPage() {
                     <td className="p-4">
                       <div className="flex items-center gap-2.5">
                         <div className="w-9 h-9 rounded-full bg-gradient-to-br from-emerald-100 to-emerald-200 flex items-center justify-center flex-shrink-0">
-                          <span className="font-black text-xs text-[#1e5d3f]">{customer.name[0]}</span>
+                          <span className="font-black text-xs text-[#2C3E35]">{customer.name[0]}</span>
                         </div>
                         <div className="min-w-0">
                           <p className="font-bold text-xs text-stone-800 line-clamp-1">{customer.name}</p>
                           {customer.tags.length > 0 && (
                             <div className="flex gap-1 mt-0.5">
                               {customer.tags.slice(0, 2).map((tag) => (
-                                <span key={tag} className="text-[9px] font-bold text-[#1e5d3f] bg-emerald-50 px-1.5 py-0.5 rounded-full">
+                                <span key={tag} className="text-[9px] font-bold text-[#2C3E35] bg-emerald-50 px-1.5 py-0.5 rounded-full">
                                   {tag}
                                 </span>
                               ))}
@@ -147,14 +147,14 @@ export default async function CustomersPage() {
                     </td>
 
                     <td className="p-4">
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#1e5d3f] bg-emerald-50 px-2.5 py-1 rounded-full">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#2C3E35] bg-emerald-50 px-2.5 py-1 rounded-full">
                         {customer.totalOrders.toLocaleString('fa-IR')} سفارش
                       </span>
                     </td>
 
                     <td className="p-4">
                       <div className="flex items-baseline gap-1">
-                        <span className="font-black text-xs text-[#153f2b]">
+                        <span className="font-black text-xs text-[#22302A]">
                           {customer.totalSpent.toLocaleString('fa-IR')}
                         </span>
                         <span className="text-[10px] text-stone-400 font-medium">تومان</span>
@@ -177,7 +177,7 @@ export default async function CustomersPage() {
                     <td className="p-4">
                       <Link
                         href={`/admin/customers/${customer.id}`}
-                        className="group/btn inline-flex items-center gap-1.5 bg-stone-50 hover:bg-emerald-50 text-stone-500 hover:text-[#1e5d3f] px-3 py-2 rounded-full text-[10px] font-bold transition-all active:scale-95"
+                        className="group/btn inline-flex items-center gap-1.5 bg-stone-50 hover:bg-emerald-50 text-stone-500 hover:text-[#2C3E35] px-3 py-2 rounded-full text-[10px] font-bold transition-all active:scale-95"
                       >
                         پروفایل
                         <ChevronLeft className="w-3 h-3 group-hover/btn:-translate-x-0.5 transition-transform" />

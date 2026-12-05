@@ -43,7 +43,7 @@ const PROVINCES = [
 const CARD_INFO = {
   number: '6037 9975 1234 5678',
   rawNumber: '6037997512345678',
-  holder: 'معجون دات ای ار (شرکت گیاهان دارویی)',
+  holder: 'نووان (شرکت گیاهان دارویی)',
   bank: 'بانک ملی ایران',
 }
 
@@ -89,11 +89,11 @@ function CopyButton({ text, label }: { text: string; label: string }) {
     <button
       type="button"
       onClick={handleCopy}
-      className="p-2 rounded-lg bg-white/60 hover:bg-white text-stone-500 hover:text-[#1e5d3f] transition-all active:scale-95"
+      className="p-2 rounded-lg bg-white/60 hover:bg-white text-stone-500 hover:text-[#2C3E35] transition-all active:scale-95"
       title="کپی"
     >
       {copied ? (
-        <Check className="w-3.5 h-3.5 text-[#1e5d3f]" strokeWidth={3} />
+        <Check className="w-3.5 h-3.5 text-[#2C3E35]" strokeWidth={3} />
       ) : (
         <Copy className="w-3.5 h-3.5" />
       )}
@@ -112,14 +112,14 @@ function SummaryItem({ item }: { item: any }) {
       <div className="flex-1 min-w-0">
         <p className="font-bold text-[11px] sm:text-xs text-stone-700 line-clamp-1">{item.name}</p>
         <div className="flex items-center gap-1.5 mt-1">
-          <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full ${isMix ? 'bg-emerald-50 text-[#1e5d3f]' : 'bg-amber-50 text-[#b45309]'}`}>
+          <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full ${isMix ? 'bg-emerald-50 text-[#2C3E35]' : 'bg-amber-50 text-[#b45309]'}`}>
             {isMix ? 'میکس' : 'محصول'}
           </span>
           <span className="text-[10px] text-stone-400 font-medium">{item.quantity.toLocaleString('fa-IR')} عدد</span>
         </div>
       </div>
       <div className="text-left flex-shrink-0">
-        <p className="font-black text-xs text-[#153f2b]">{(item.price * item.quantity).toLocaleString('fa-IR')}</p>
+        <p className="font-black text-xs text-[#22302A]">{(item.price * item.quantity).toLocaleString('fa-IR')}</p>
         <p className="text-[9px] text-stone-400 font-medium">تومان</p>
       </div>
     </div>
@@ -131,7 +131,7 @@ function TrustBadge({ icon: Icon, title }: any) {
   return (
     <div className="flex flex-col items-center gap-1.5">
       <div className="w-11 h-11 bg-white rounded-2xl flex items-center justify-center shadow-sm">
-        <Icon className="w-5 h-5 text-[#1e5d3f]" />
+        <Icon className="w-5 h-5 text-[#2C3E35]" />
       </div>
       <span className="text-[9px] sm:text-[10px] font-bold text-stone-500 text-center leading-tight">{title}</span>
     </div>
@@ -227,16 +227,16 @@ export default function CheckoutClient() {
   if (cart.length === 0) return null
 
   return (
-    <div dir="rtl" className="min-h-screen bg-[#FBFBF9] relative">
+    <div dir="rtl" className="min-h-screen bg-[#EAE0D5] relative">
       {/* Background */}
-      <div className="fixed inset-0 pointer-events-none opacity-[0.012]" style={{ backgroundImage: `radial-gradient(circle at 25% 35%, #1e5d3f 1px, transparent 1px), radial-gradient(circle at 75% 65%, #2a7d57 1px, transparent 1px)`, backgroundSize: '64px 64px' }} />
-      <div className="fixed top-0 right-0 w-[60%] h-[60%] bg-[#1e5d3f]/[0.04] rounded-full blur-[150px] pointer-events-none -translate-y-1/4 translate-x-1/4" />
-      <div className="fixed bottom-0 left-0 w-[50%] h-[50%] bg-[#e6b741]/[0.03] rounded-full blur-[130px] pointer-events-none translate-y-1/4 -translate-x-1/4" />
+      <div className="fixed inset-0 pointer-events-none opacity-[0.012]" style={{ backgroundImage: `radial-gradient(circle at 25% 35%, #2C3E35 1px, transparent 1px), radial-gradient(circle at 75% 65%, #3D5147 1px, transparent 1px)`, backgroundSize: '64px 64px' }} />
+      <div className="fixed top-0 right-0 w-[60%] h-[60%] bg-[#2C3E35]/[0.04] rounded-full blur-[150px] pointer-events-none -translate-y-1/4 translate-x-1/4" />
+      <div className="fixed bottom-0 left-0 w-[50%] h-[50%] bg-[#604B34]/[0.03] rounded-full blur-[130px] pointer-events-none translate-y-1/4 -translate-x-1/4" />
 
       <form onSubmit={handleSubmit} className="max-w-6xl mx-auto px-4 pt-6 pb-12 relative z-10">
         {/* Header */}
         <div className="mb-6">
-          <Link href="/cart" className="inline-flex items-center gap-2 text-stone-500 hover:text-[#1e5d3f] text-[11px] font-bold mb-3 bg-white/70 backdrop-blur-sm px-3 py-1.5 rounded-full shadow-sm">
+          <Link href="/cart" className="inline-flex items-center gap-2 text-stone-500 hover:text-[#2C3E35] text-[11px] font-bold mb-3 bg-white/70 backdrop-blur-sm px-3 py-1.5 rounded-full shadow-sm">
             <ArrowLeft className="w-3.5 h-3.5 rotate-180" />
             بازگشت به سبد خرید
           </Link>
@@ -251,7 +251,7 @@ export default function CheckoutClient() {
             <div className="bg-white/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 sm:p-6">
               <h2 className="flex items-center gap-2.5 font-black text-sm text-stone-800 mb-5">
                 <div className="w-9 h-9 bg-emerald-50 rounded-xl flex items-center justify-center">
-                  <User className="w-4 h-4 text-[#1e5d3f]" />
+                  <User className="w-4 h-4 text-[#2C3E35]" />
                 </div>
                 اطلاعات خریدار
               </h2>
@@ -383,16 +383,16 @@ export default function CheckoutClient() {
             <div className="bg-white/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 sm:p-6">
               <h2 className="flex items-center gap-2.5 font-black text-sm text-stone-800 mb-5">
                 <div className="w-9 h-9 bg-emerald-50 rounded-xl flex items-center justify-center">
-                  <CreditCard className="w-4 h-4 text-[#1e5d3f]" />
+                  <CreditCard className="w-4 h-4 text-[#2C3E35]" />
                 </div>
                 روش پرداخت
               </h2>
 
               {/* Info Alert */}
               <div className="flex items-start gap-2.5 bg-emerald-50/60 rounded-2xl p-3.5 mb-4">
-                <Info className="w-4 h-4 text-[#1e5d3f] flex-shrink-0 mt-0.5" />
+                <Info className="w-4 h-4 text-[#2C3E35] flex-shrink-0 mt-0.5" />
                 <div className="flex-1">
-                  <p className="font-black text-[11px] text-[#153f2b] mb-1">
+                  <p className="font-black text-[11px] text-[#22302A] mb-1">
                     پرداخت فقط از طریق کارت به کارت
                   </p>
                   <p className="text-[10px] text-stone-500 font-medium leading-relaxed">
@@ -405,14 +405,14 @@ export default function CheckoutClient() {
               <div className="bg-gradient-to-br from-emerald-50/80 to-emerald-50/40 rounded-[20px] p-4 sm:p-5 space-y-4">
                 {/* Bank + Holder */}
                 <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 bg-gradient-to-br from-[#1e5d3f] to-[#2a7d57] rounded-2xl flex items-center justify-center flex-shrink-0 shadow-md shadow-emerald-900/20">
+                  <div className="w-11 h-11 bg-gradient-to-br from-[#2C3E35] to-[#3D5147] rounded-2xl flex items-center justify-center flex-shrink-0 shadow-md shadow-emerald-900/20">
                     <Building2 className="w-5 h-5 text-white" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-[10px] text-stone-400 font-medium mb-0.5">
                       {CARD_INFO.bank}
                     </p>
-                    <p className="font-black text-xs text-[#153f2b] line-clamp-1">
+                    <p className="font-black text-xs text-[#22302A] line-clamp-1">
                       {CARD_INFO.holder}
                     </p>
                   </div>
@@ -425,7 +425,7 @@ export default function CheckoutClient() {
                   </p>
                   <div className="flex items-center justify-between gap-2">
                     <p
-                      className="font-mono font-black text-base sm:text-lg text-[#153f2b] tracking-wider"
+                      className="font-mono font-black text-base sm:text-lg text-[#22302A] tracking-wider"
                       dir="ltr"
                     >
                       {CARD_INFO.number}
@@ -440,7 +440,7 @@ export default function CheckoutClient() {
                     مبلغ قابل واریز
                   </p>
                   <div className="flex items-baseline gap-2">
-                    <span className="font-black text-xl text-[#153f2b]">
+                    <span className="font-black text-xl text-[#22302A]">
                       {total.toLocaleString('fa-IR')}
                     </span>
                     <span className="text-xs text-stone-400 font-medium">تومان</span>
@@ -452,7 +452,7 @@ export default function CheckoutClient() {
               <div className="mt-5 pt-5 border-t border-stone-100">
                 <div className="flex items-start gap-2.5 mb-4">
                   <div className="w-9 h-9 bg-amber-50 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <Send className="w-4 h-4 text-[#e6b741]" />
+                    <Send className="w-4 h-4 text-[#604B34]" />
                   </div>
                   <div className="flex-1">
                     <p className="font-black text-xs text-stone-800 mb-1">
@@ -472,7 +472,7 @@ export default function CheckoutClient() {
                     className="group flex items-center gap-3 p-3.5 rounded-2xl bg-stone-50/70 hover:bg-emerald-50/60 transition-all active:scale-[0.98]"
                   >
                     <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-sm flex-shrink-0 group-hover:scale-105 transition-transform">
-                      <Headphones className="w-4 h-4 text-[#1e5d3f]" />
+                      <Headphones className="w-4 h-4 text-[#2C3E35]" />
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-[10px] text-stone-400 font-medium mb-0.5">
@@ -518,7 +518,7 @@ export default function CheckoutClient() {
 
                 {/* Reminder */}
                 <div className="flex items-start gap-2 bg-amber-50/70 rounded-xl p-3 mt-3">
-                  <Sparkles className="w-3.5 h-3.5 text-[#e6b741] flex-shrink-0 mt-0.5" />
+                  <Sparkles className="w-3.5 h-3.5 text-[#604B34] flex-shrink-0 mt-0.5" />
                   <p className="text-[10px] text-stone-600 font-medium leading-relaxed">
                     پس از ارسال فیش، کارشناسان ما با شما تماس می‌گیرند تا سفارش شما را تایید کنند.
                   </p>
@@ -529,10 +529,10 @@ export default function CheckoutClient() {
             {/* ===== Trust ===== */}
             <div className="bg-white/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 sm:p-6">
               <div className="flex items-center gap-2.5 mb-5">
-                <DecorativeCircle size={22} className="text-[#e6b741]/60 hidden sm:block" />
+                <DecorativeCircle size={22} className="text-[#604B34]/60 hidden sm:block" />
                 <h2 className="flex items-center gap-2.5 font-black text-sm text-stone-800">
                   <div className="w-9 h-9 bg-emerald-50 rounded-xl flex items-center justify-center">
-                    <ShieldCheck className="w-4 h-4 text-[#1e5d3f]" />
+                    <ShieldCheck className="w-4 h-4 text-[#2C3E35]" />
                   </div>
                   تضمین خرید امن
                 </h2>
@@ -547,10 +547,10 @@ export default function CheckoutClient() {
 
               <div className="flex items-center gap-3 bg-emerald-50/50 rounded-2xl p-4">
                 <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-sm flex-shrink-0">
-                  <Lock className="w-5 h-5 text-[#1e5d3f]" />
+                  <Lock className="w-5 h-5 text-[#2C3E35]" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="font-black text-xs text-[#153f2b] mb-0.5">نماد اعتماد الکترونیکی</p>
+                  <p className="font-black text-xs text-[#22302A] mb-0.5">نماد اعتماد الکترونیکی</p>
                   <p className="text-[10px] text-stone-500 font-medium leading-relaxed">
                     دارای مجوز رسمی از وزارت صنعت، معدن و تجارت
                   </p>
@@ -566,11 +566,11 @@ export default function CheckoutClient() {
                 <div className="p-5 border-b border-stone-100 flex items-center justify-between">
                   <h2 className="flex items-center gap-2.5 font-black text-sm text-stone-800">
                     <div className="w-8 h-8 bg-emerald-50 rounded-xl flex items-center justify-center">
-                      <ShoppingCart className="w-3.5 h-3.5 text-[#1e5d3f]" />
+                      <ShoppingCart className="w-3.5 h-3.5 text-[#2C3E35]" />
                     </div>
                     سفارش شما
                   </h2>
-                  <span className="text-[10px] font-bold text-[#1e5d3f] bg-emerald-50 px-2.5 py-1 rounded-full">
+                  <span className="text-[10px] font-bold text-[#2C3E35] bg-emerald-50 px-2.5 py-1 rounded-full">
                     {totalItems.toLocaleString('fa-IR')} آیتم
                   </span>
                 </div>
@@ -593,7 +593,7 @@ export default function CheckoutClient() {
                   <div className="pt-3 border-t border-emerald-100/60 flex items-center justify-between">
                     <span className="text-xs font-black text-stone-700">مبلغ قابل پرداخت</span>
                     <div className="flex items-baseline gap-1.5">
-                      <span className="font-black text-lg text-[#153f2b]">{total.toLocaleString('fa-IR')}</span>
+                      <span className="font-black text-lg text-[#22302A]">{total.toLocaleString('fa-IR')}</span>
                       <span className="text-[10px] text-stone-400 font-medium">تومان</span>
                     </div>
                   </div>
@@ -603,7 +603,7 @@ export default function CheckoutClient() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="group relative w-full overflow-hidden text-white py-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-[0.98] bg-gradient-to-r from-[#2a7d57] to-[#1e5d3f] shadow-[0_8px_20px_-8px_rgba(30,93,63,0.6)] disabled:opacity-70"
+                className="group relative w-full overflow-hidden text-white py-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-[0.98] bg-gradient-to-r from-[#3D5147] to-[#2C3E35] shadow-[0_8px_20px_-8px_rgba(44,62,53,0.6)] disabled:opacity-70"
               >
                 {isSubmitting ? (
                   <>
@@ -621,7 +621,7 @@ export default function CheckoutClient() {
 
               {/* Reminder box */}
               <div className="flex items-start gap-2.5 bg-emerald-50/60 rounded-2xl p-3.5">
-                <Sparkles className="w-4 h-4 text-[#e6b741] flex-shrink-0 mt-0.5" />
+                <Sparkles className="w-4 h-4 text-[#604B34] flex-shrink-0 mt-0.5" />
                 <p className="text-[11px] text-stone-500 leading-relaxed font-medium">
                   بعد از ثبت سفارش، فیش واریزی را به پشتیبانی ارسال کنید. کارشناسان ما با شما تماس می‌گیرند. 🌿
                 </p>

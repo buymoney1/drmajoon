@@ -27,7 +27,7 @@ function DecorativeCircle({ className = '', size = 24 }: any) {
 function OrderStatusBadge({ status }: { status: string }) {
   const map: Record<string, { label: string; className: string }> = {
     PENDING: { label: 'در انتظار', className: 'bg-amber-50 text-amber-700' },
-    PAID: { label: 'پرداخت شده', className: 'bg-emerald-50 text-[#1e5d3f]' },
+    PAID: { label: 'پرداخت شده', className: 'bg-emerald-50 text-[#2C3E35]' },
     SHIPPED: { label: 'ارسال شده', className: 'bg-sky-50 text-sky-700' },
     DELIVERED: { label: 'تحویل داده شده', className: 'bg-stone-100 text-stone-600' },
   }
@@ -86,7 +86,7 @@ export default async function CustomerDetailPage({
       <div className="flex items-center gap-3 mb-6 sm:mb-8">
         <Link
           href="/admin/customers"
-          className="w-9 h-9 rounded-full bg-white/70 backdrop-blur-sm flex items-center justify-center text-stone-500 hover:text-[#1e5d3f] hover:bg-white transition-all shadow-sm flex-shrink-0"
+          className="w-9 h-9 rounded-full bg-white/70 backdrop-blur-sm flex items-center justify-center text-stone-500 hover:text-[#2C3E35] hover:bg-white transition-all shadow-sm flex-shrink-0"
         >
           <ArrowRight className="w-4 h-4" />
         </Link>
@@ -94,9 +94,9 @@ export default async function CustomerDetailPage({
         <div className="flex items-center gap-3 flex-1 min-w-0">
           <div className="relative flex-shrink-0">
             <div className="w-11 h-11 bg-gradient-to-br from-emerald-100 to-emerald-200 rounded-full flex items-center justify-center shadow-sm">
-              <span className="font-black text-base text-[#1e5d3f]">{customer.name[0]}</span>
+              <span className="font-black text-base text-[#2C3E35]">{customer.name[0]}</span>
             </div>
-            <DecorativeCircle size={18} className="absolute -top-1 -right-1 text-[#e6b741]/60" />
+            <DecorativeCircle size={18} className="absolute -top-1 -right-1 text-[#604B34]/60" />
           </div>
           <div className="min-w-0">
             <h1 className="text-xl sm:text-2xl font-black text-stone-900 line-clamp-1">{customer.name}</h1>
@@ -113,7 +113,7 @@ export default async function CustomerDetailPage({
         <div className="bg-white/85 backdrop-blur-xl rounded-[20px] shadow-[0_4px_20px_-8px_rgba(0,0,0,0.06)] p-4">
           <div className="flex items-center gap-2 mb-2">
             <div className="w-7 h-7 bg-emerald-50 rounded-lg flex items-center justify-center">
-              <ShoppingCart className="w-3.5 h-3.5 text-[#1e5d3f]" />
+              <ShoppingCart className="w-3.5 h-3.5 text-[#2C3E35]" />
             </div>
             <p className="text-[10px] text-stone-400 font-medium">سفارشات</p>
           </div>
@@ -123,7 +123,7 @@ export default async function CustomerDetailPage({
         <div className="bg-white/85 backdrop-blur-xl rounded-[20px] shadow-[0_4px_20px_-8px_rgba(0,0,0,0.06)] p-4">
           <div className="flex items-center gap-2 mb-2">
             <div className="w-7 h-7 bg-emerald-50 rounded-lg flex items-center justify-center">
-              <TrendingUp className="w-3.5 h-3.5 text-[#1e5d3f]" />
+              <TrendingUp className="w-3.5 h-3.5 text-[#2C3E35]" />
             </div>
             <p className="text-[10px] text-stone-400 font-medium">خرید کل</p>
           </div>
@@ -135,7 +135,7 @@ export default async function CustomerDetailPage({
         <div className="bg-white/85 backdrop-blur-xl rounded-[20px] shadow-[0_4px_20px_-8px_rgba(0,0,0,0.06)] p-4">
           <div className="flex items-center gap-2 mb-2">
             <div className="w-7 h-7 bg-emerald-50 rounded-lg flex items-center justify-center">
-              <Sparkles className="w-3.5 h-3.5 text-[#1e5d3f]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#2C3E35]" />
             </div>
             <p className="text-[10px] text-stone-400 font-medium">میانگین سفارش</p>
           </div>
@@ -147,7 +147,7 @@ export default async function CustomerDetailPage({
         <div className="bg-white/85 backdrop-blur-xl rounded-[20px] shadow-[0_4px_20px_-8px_rgba(0,0,0,0.06)] p-4">
           <div className="flex items-center gap-2 mb-2">
             <div className="w-7 h-7 bg-emerald-50 rounded-lg flex items-center justify-center">
-              <Calendar className="w-3.5 h-3.5 text-[#1e5d3f]" />
+              <Calendar className="w-3.5 h-3.5 text-[#2C3E35]" />
             </div>
             <p className="text-[10px] text-stone-400 font-medium">آخرین خرید</p>
           </div>
@@ -165,7 +165,7 @@ export default async function CustomerDetailPage({
       {/* Info */}
       <div className="bg-white/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 mb-5">
         <h2 className="font-black text-sm text-stone-800 pb-3 border-b border-stone-100 mb-3 flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#e6b741]" />
+          <span className="w-1.5 h-1.5 rounded-full bg-[#604B34]" />
           اطلاعات تماس
         </h2>
         <InfoRow icon={Phone} label="شماره تماس" value={customer.phone} mono dir="ltr" />
@@ -188,10 +188,10 @@ export default async function CustomerDetailPage({
       <div className="bg-white/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5">
         <div className="flex items-center justify-between pb-3 border-b border-stone-100 mb-4">
           <h2 className="font-black text-sm text-stone-800 flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#e6b741]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#604B34]" />
             تاریخچه سفارشات
           </h2>
-          <span className="text-[10px] font-bold text-[#1e5d3f] bg-emerald-50 px-2.5 py-1 rounded-full">
+          <span className="text-[10px] font-bold text-[#2C3E35] bg-emerald-50 px-2.5 py-1 rounded-full">
             {customer.orders.length.toLocaleString('fa-IR')} سفارش
           </span>
         </div>
@@ -208,7 +208,7 @@ export default async function CustomerDetailPage({
               >
                 <div className="flex items-center gap-3 flex-1 min-w-0">
                   <div className="w-9 h-9 bg-white rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm">
-                    <ShoppingCart className="w-4 h-4 text-[#1e5d3f]" />
+                    <ShoppingCart className="w-4 h-4 text-[#2C3E35]" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-xs font-bold text-stone-800 mb-0.5">
@@ -227,7 +227,7 @@ export default async function CustomerDetailPage({
 
                 <div className="flex items-center gap-2 flex-shrink-0">
                   <OrderStatusBadge status={order.status} />
-                  <ChevronLeft className="w-3.5 h-3.5 text-stone-400 group-hover:text-[#1e5d3f] group-hover:-translate-x-0.5 transition-all" />
+                  <ChevronLeft className="w-3.5 h-3.5 text-stone-400 group-hover:text-[#2C3E35] group-hover:-translate-x-0.5 transition-all" />
                 </div>
               </Link>
             ))}
