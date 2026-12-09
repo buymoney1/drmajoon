@@ -9,7 +9,7 @@ export type CartItem = {
   image: string
   price: number
   quantity: number
-  type: 'product' | 'mix'
+  type: 'product'
   productId?: string | null
   weight?: string | null
   items?: any[]
@@ -51,7 +51,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
       if (stored) {
         const parsed = JSON.parse(stored)
         if (Array.isArray(parsed)) {
-          setCart(parsed)
+          // حذف آیتم‌های قدیمی غیرمحصول از سبد
+          setCart(parsed.filter((i: any) => i && i.type !== 'mix'))
         }
       }
     } catch (error) {
@@ -81,13 +82,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
       const quantity = item.quantity ?? 1
 
       // بررسی: آیا محصولی با همین مشخصات قبلاً اضافه شده؟
-      const existingIndex = prev.findIndex((i) => {
-        if (item.type === 'product') {
-          return i.type === 'product' && i.productId === item.productId
-        }
-        // برای mix: مقایسه بر اساس نام (چون هر میکس یهتا نیست)
-        return i.type === 'mix' && i.name === item.name && i.weight === item.weight
-      })
+      const existingIndex = prev.findIndex(
+        (i) => i.productId === item.productId
+      )
 
       if (existingIndex !== -1) {
         // افزایش تعداد

@@ -2,76 +2,118 @@
 @import "tailwindcss";
 
 /* ============================================================
-   NUVAN — Premium Light Theme
-   Palette remaps the neutral / green / accent scales so every
-   existing utility class (stone-*, emerald-*, amber-*) resolves
-   to a cohesive, warm, premium palette.
+   NUVAN — Premium Beauty & Wellness Identity
+   Palette
+   ------------------------------------------------------------
+   Deep Burgundy / Plum   #563D48
+   Dark Forest Green      #263F37
+   Warm Ivory             #F8F5F0
+   Soft Cream             #EAE1D9
+   Charcoal               #292727
+   Muted Gold             #B69A70
    ============================================================ */
 @theme {
-  /* Warm taupe neutrals (surfaces, borders, text) */
-  --color-stone-50:  #F7F2EC;
-  --color-stone-100: #EFE7DC;
-  --color-stone-200: #E4DACE;
-  --color-stone-300: #D2C6B7;
-  --color-stone-400: #9E8F7D;
-  --color-stone-500: #8A7B6B;
-  --color-stone-600: #6E6152;
-  --color-stone-700: #574C40;
-  --color-stone-800: #423A31;
-  --color-stone-900: #2C2620;
+  /* Vazir — self-hosted via next/font/local (font-sans utility) */
+  --font-sans: var(--font-vazir), system-ui, -apple-system, sans-serif;
 
-  /* Soft sage — primary brand green */
-  --color-emerald-50:  #EDF1ED;
-  --color-emerald-100: #DEE7E0;
-  --color-emerald-200: #C8D5CA;
-  --color-emerald-300: #A9BCAD;
-  --color-emerald-400: #7E9784;
-  --color-emerald-500: #5C7A64;
-  --color-emerald-600: #47614F;
-  --color-emerald-700: #3A5042;
-  --color-emerald-800: #2F4236;
-  --color-emerald-900: #28382F;
+  /* Warm ivory → charcoal neutrals */
+  --color-stone-50:  #FBF8F3;
+  --color-stone-100: #F4EEE6;
+  --color-stone-200: #EAE1D9;
+  --color-stone-300: #D9CDBE;
+  --color-stone-400: #B9A996;
+  --color-stone-500: #968575;
+  --color-stone-600: #77685A;
+  --color-stone-700: #5B4F43;
+  --color-stone-800: #403933;
+  --color-stone-900: #292727;
+  --color-stone-950: #1C1B1B;
 
-  /* Warm brown / caramel — secondary accents & highlights */
-  --color-amber-50:  #F2ECE3;
-  --color-amber-100: #E7DCCB;
-  --color-amber-200: #D6C4AC;
-  --color-amber-300: #C0A98C;
-  --color-amber-400: #A6886A;
-  --color-amber-500: #8A6A4A;
-  --color-amber-600: #604B34;
-  --color-amber-700: #4E3C29;
-  --color-amber-800: #3E3021;
-  --color-amber-900: #2F241A;
+  /* Dark Forest Green — primary brand scale */
+  --color-emerald-50:  #EEF3F0;
+  --color-emerald-100: #DEE8E2;
+  --color-emerald-200: #C3D5CB;
+  --color-emerald-300: #9FB9AD;
+  --color-emerald-400: #719383;
+  --color-emerald-500: #4C7462;
+  --color-emerald-600: #385A4B;
+  --color-emerald-700: #2D4A3E;
+  --color-emerald-800: #263F37;
+  --color-emerald-900: #1E332C;
+  --color-emerald-950: #14231E;
 
-  /* Named brand tokens (optional use) */
-  --color-brand: #2C3E35;
-  --color-brand-dark: #22302A;
-  --color-accent: #4D3541;
-  --color-highlight: #604B34;
-  --color-contrast: #413D51;
-  --color-sand: #EAE0D5;
-  --color-border-soft: #C2B8AE;
+  /* Muted Gold scale — reserved for fine accents */
+  --color-amber-50:  #FAF6EF;
+  --color-amber-100: #F3EBDD;
+  --color-amber-200: #E8D9C0;
+  --color-amber-300: #D8C09C;
+  --color-amber-400: #C6A97F;
+  --color-amber-500: #B69A70;
+  --color-amber-600: #9B8059;
+  --color-amber-700: #7E6747;
+  --color-amber-800: #64523A;
+  --color-amber-900: #4C3E2D;
 
-  --shadow-soft: 0 2px 14px rgba(44, 38, 32, 0.05);
-  --shadow-card: 0 10px 34px -12px rgba(44, 38, 32, 0.14);
+  /* Deep Burgundy / Plum — secondary brand scale */
+  --color-plum-50:  #F6F0F2;
+  --color-plum-100: #EDE1E5;
+  --color-plum-200: #DCC7CE;
+  --color-plum-300: #C4A5B0;
+  --color-plum-400: #A37D8B;
+  --color-plum-500: #855E6E;
+  --color-plum-600: #6D4A58;
+  --color-plum-700: #563D48;
+  --color-plum-800: #48333C;
+  --color-plum-900: #3A2A31;
+
+  /* Named brand tokens */
+  --color-forest: #263F37;
+  --color-forest-dark: #1B2E28;
+  --color-forest-soft: #35584B;
+  --color-burgundy: #563D48;
+  --color-burgundy-dark: #452F39;
+  --color-burgundy-soft: #6E5060;
+  --color-ivory: #F8F5F0;
+  --color-ivory-soft: #FBF8F3;
+  --color-cream: #EAE1D9;
+  --color-cream-dark: #E0D5CA;
+  --color-charcoal: #292727;
+  --color-gold: #B69A70;
+  --color-gold-dark: #8F7752;
+  --color-gold-soft: #D8C09C;
+  --color-sand: #EAE1D9;
+  --color-border-soft: #DCD2C6;
+
+  --shadow-soft: 0 2px 16px rgba(41, 39, 39, 0.045);
+  --shadow-card: 0 14px 40px -18px rgba(41, 39, 39, 0.18);
+  --shadow-lift: 0 24px 60px -28px rgba(38, 63, 55, 0.32);
+
+  --radius-4xl: 2rem;
+  --radius-5xl: 2.5rem;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
 
-body {
-  background-color: #EAE0D5;
-  color: #2C3E35;
-  font-family: var(--font-vazirmatn), system-ui, -apple-system, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
+  body {
+    background-color: #f8f5f0;
+    color: #292727;
+    font-family: var(--font-vazir), system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
 
-::selection {
-  background-color: rgba(77, 53, 65, 0.18);
-  color: #2C3E35;
+  ::selection {
+    background-color: rgba(86, 61, 72, 0.18);
+    color: #292727;
+  }
+
+  * {
+    border-color: var(--color-border-soft);
+  }
 }
 
 /* ===== Container با پدینگ ===== */
@@ -114,13 +156,56 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #C2B8AE;
+  background: #d8c09c;
   border-radius: 999px;
-  border: 2px solid #EAE0D5;
+  border: 2px solid #f8f5f0;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #A79B8E;
+  background: #b69a70;
+}
+
+/* ===== Typography helpers ===== */
+.font-display {
+  letter-spacing: -0.02em;
+}
+
+.eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-pretty {
+  text-wrap: pretty;
+}
+
+/* ===== Surfaces ===== */
+.surface-card {
+  background-color: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(220, 210, 198, 0.65);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(18px);
+}
+
+.surface-dark {
+  background-color: #263f37;
+  color: #f8f5f0;
+}
+
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(
+    to left,
+    transparent,
+    rgba(182, 154, 112, 0.55),
+    transparent
+  );
 }
 
 /* ===== انیمیشن‌ها ===== */
@@ -129,14 +214,53 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
 .animate-fadeIn {
-  animation: fadeIn 0.5s ease-out;
+  animation: fadeIn 0.5s ease-out both;
+}
+
+.animate-fadeUp {
+  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-float {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-fadeIn,
+  .animate-fadeUp,
+  .animate-float {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
 
 /* ==================== Slim Scrollbar for Horizontal Lists ==================== */
 .slim-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: rgba(44, 62, 53, 0.2) transparent;
+  scrollbar-color: rgba(86, 61, 72, 0.22) transparent;
 }
 
 .slim-scrollbar::-webkit-scrollbar {
@@ -149,11 +273,11 @@ body {
 }
 
 .slim-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(44, 62, 53, 0.15);
+  background: rgba(86, 61, 72, 0.2);
   border-radius: 999px;
   transition: background 0.2s;
 }
 
 .slim-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(44, 62, 53, 0.3);
+  background: rgba(86, 61, 72, 0.38);
 }

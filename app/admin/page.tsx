@@ -65,7 +65,7 @@ function StatCard({
   return (
     <Link
       href={href}
-      className="group relative bg-white/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_35px_-10px_rgba(44,62,53,0.15)] overflow-hidden"
+      className="group relative bg-ivory-soft/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_35px_-10px_rgba(38,63,55,0.15)] overflow-hidden"
     >
       {/* Hover gradient */}
       <div className="absolute inset-0 bg-gradient-to-br from-emerald-50/0 to-emerald-50/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -73,15 +73,15 @@ function StatCard({
       <div className="relative">
         <div className="flex items-start justify-between mb-4">
           <div className="w-12 h-12 bg-emerald-50 rounded-2xl flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-            <Icon className="w-5 h-5 text-[#2C3E35]" />
+            <Icon className="w-5 h-5 text-forest" />
           </div>
-          <ArrowUpRight className="w-4 h-4 text-stone-300 group-hover:text-[#2C3E35] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all duration-300" />
+          <ArrowUpRight className="w-4 h-4 text-stone-300 group-hover:text-forest group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all duration-300" />
         </div>
 
         <p className="text-[11px] text-stone-400 font-medium mb-1.5">
           {label}
         </p>
-        <p className="text-2xl sm:text-3xl font-black text-stone-800">
+        <p className="text-2xl sm:text-3xl font-black text-charcoal">
           {value.toLocaleString('fa-IR')}
         </p>
       </div>
@@ -102,21 +102,21 @@ function NavCard({
   return (
     <Link
       href={href}
-      className="group relative bg-white/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 sm:p-6 flex items-center justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_35px_-10px_rgba(44,62,53,0.15)] overflow-hidden"
+      className="group relative bg-ivory-soft/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 sm:p-6 flex items-center justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_35px_-10px_rgba(38,63,55,0.15)] overflow-hidden"
     >
       {/* Hover gradient */}
       <div className="absolute inset-0 bg-gradient-to-l from-emerald-50/0 to-emerald-50/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
       <div className="relative flex items-center gap-3.5">
         <div className="w-11 h-11 bg-emerald-50 rounded-2xl flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-105">
-          <Icon className="w-5 h-5 text-[#2C3E35]" />
+          <Icon className="w-5 h-5 text-forest" />
         </div>
-        <span className="font-black text-sm text-stone-800 group-hover:text-[#22302A] transition-colors">
+        <span className="font-black text-sm text-charcoal group-hover:text-forest transition-colors">
           {title}
         </span>
       </div>
 
-      <ChevronLeft className="w-4 h-4 text-stone-300 group-hover:text-[#2C3E35] group-hover:-translate-x-0.5 transition-all relative" />
+      <ChevronLeft className="w-4 h-4 text-stone-300 group-hover:text-forest group-hover:-translate-x-0.5 transition-all relative" />
     </Link>
   )
 }
@@ -175,14 +175,14 @@ export default async function AdminDashboard() {
         <div className="flex items-center gap-3 mb-2">
           <div className="relative hidden sm:block">
             <div className="w-9 h-9 bg-emerald-50 rounded-xl flex items-center justify-center shadow-sm">
-              <LayoutDashboard className="w-4 h-4 text-[#2C3E35]" />
+              <LayoutDashboard className="w-4 h-4 text-forest" />
             </div>
             <DecorativeCircle
               size={18}
-              className="absolute -top-1 -right-1.5 text-[#604B34]/60"
+              className="absolute -top-1 -right-1.5 text-[#B69A70]/60"
             />
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-stone-900">
+          <h1 className="text-2xl sm:text-3xl font-black text-charcoal">
             داشبورد مدیریت
           </h1>
         </div>

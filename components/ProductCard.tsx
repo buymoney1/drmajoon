@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { ShoppingCart, Leaf, ArrowLeft } from 'lucide-react'
+import { ShoppingCart, Sparkles, ArrowLeft } from 'lucide-react'
 
 // ==================== Types ====================
 type Product = {
@@ -17,27 +17,34 @@ type Product = {
 // ==================== Component ====================
 export default function ProductCard({ product }: { product: Product }) {
   return (
-    <div className="group bg-white/85 backdrop-blur-xl rounded-[24px] shadow-[0_4px_20px_-8px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_35px_-10px_rgba(44,62,53,0.18)] transition-all duration-300 hover:-translate-y-1 overflow-hidden">
+    <div className="group bg-ivory-soft/80 backdrop-blur-xl rounded-[22px] border border-border-soft/70 shadow-[0_6px_24px_-16px_rgba(41,39,39,0.18)] hover:shadow-[0_22px_50px_-24px_rgba(38,63,55,0.38)] hover:border-gold/40 transition-all duration-500 hover:-translate-y-1 overflow-hidden">
       {/* ==================== Image ==================== */}
       <Link href={`/shop/${product.id}`} className="block">
-        <div className="relative aspect-[4/3] bg-stone-50 overflow-hidden">
-          <Image
-            src={product.image}
-            alt={product.name}
-            fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-            unoptimized
-          />
+        <div className="relative aspect-[4/3] bg-cream/70 overflow-hidden">
+          {product.image ? (
+            <Image
+              src={product.image}
+              alt={product.name}
+              fill
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-105"
+              unoptimized
+            />
+          ) : (
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 text-stone-300">
+              <Sparkles className="w-6 h-6" />
+              <span className="text-[10px] font-medium">بدون تصویر</span>
+            </div>
+          )}
 
           {/* Category Badge */}
-          <span className="absolute top-3 right-3 inline-flex items-center gap-1 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-bold text-[#2C3E35] shadow-sm">
-            <Leaf className="w-2.5 h-2.5" />
+          <span className="absolute top-3 right-3 inline-flex items-center gap-1 bg-ivory/92 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-bold text-burgundy shadow-sm border border-white/60">
+            <Sparkles className="w-2.5 h-2.5 text-gold-dark" />
             {product.category}
           </span>
 
           {/* Hover Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-stone-900/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+          <div className="absolute inset-0 bg-gradient-to-t from-burgundy/30 via-burgundy/0 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
         </div>
       </Link>
 
@@ -45,25 +52,25 @@ export default function ProductCard({ product }: { product: Product }) {
       <div className="p-4 sm:p-5">
         {/* Title */}
         <Link href={`/shop/${product.id}`}>
-          <h3 className="font-bold text-xs sm:text-sm mb-2 text-stone-800 group-hover:text-[#2C3E35] transition-colors line-clamp-1 leading-relaxed">
+          <h3 className="font-bold text-xs sm:text-sm mb-2 text-charcoal group-hover:text-forest transition-colors line-clamp-1 leading-relaxed">
             {product.name}
           </h3>
         </Link>
 
         {/* Description */}
-        <p className="text-[10px] sm:text-[11px] text-stone-400 line-clamp-2 mb-4 min-h-[2.4rem] leading-relaxed font-medium">
+        <p className="text-[10px] sm:text-[11px] text-stone-500 line-clamp-2 mb-4 min-h-[2.4rem] leading-relaxed font-medium">
           {product.description}
         </p>
 
         {/* ==================== Footer ==================== */}
-        <div className="flex items-center justify-between pt-3.5 border-t border-stone-100">
+        <div className="flex items-center justify-between pt-3.5 border-t border-border-soft/60">
           {/* Price */}
           <div className="min-w-0">
             <p className="text-[10px] text-stone-400 font-medium mb-0.5">
               قیمت
             </p>
             <div className="flex items-baseline gap-1">
-              <p className="font-black text-xs sm:text-sm text-[#22302A] truncate">
+              <p className="font-black text-xs sm:text-sm text-forest truncate">
                 {product.price.toLocaleString('fa-IR')}
               </p>
               <span className="text-[10px] text-stone-400 font-medium flex-shrink-0">
@@ -75,13 +82,14 @@ export default function ProductCard({ product }: { product: Product }) {
           {/* CTA Button */}
           <Link
             href={`/shop/${product.id}`}
-            className="group/btn relative flex items-center justify-center gap-1.5 bg-[#2C3E35] hover:bg-[#22302A] text-white h-9 sm:h-10 px-3 sm:px-3.5 rounded-full text-[10px] sm:text-[11px] font-bold transition-all duration-300 shadow-[0_4px_12px_-4px_rgba(44,62,53,0.4)] hover:shadow-[0_6px_16px_-4px_rgba(44,62,53,0.5)] active:scale-95 overflow-hidden flex-shrink-0"
+            className="group/btn relative flex items-center justify-center gap-1.5 bg-forest hover:bg-burgundy text-ivory h-9 sm:h-10 px-3 sm:px-3.5 rounded-full text-[10px] sm:text-[11px] font-bold transition-all duration-500 shadow-[0_6px_16px_-8px_rgba(38,63,55,0.7)] hover:shadow-[0_8px_20px_-8px_rgba(86,61,72,0.6)] active:scale-95 overflow-hidden flex-shrink-0"
             title="مشاهده و خرید"
           >
             {/* Shine effect */}
             <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover/btn:translate-x-full transition-transform duration-700 ease-out" />
             <ShoppingCart className="w-3.5 h-3.5 relative z-10" />
             <span className="hidden sm:inline relative z-10">خرید</span>
+            <ArrowLeft className="w-3 h-3 relative z-10 opacity-0 -mr-1 group-hover/btn:opacity-100 group-hover/btn:mr-0 transition-all duration-300" />
           </Link>
         </div>
       </div>

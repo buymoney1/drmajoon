@@ -36,7 +36,7 @@ export default function OrderStatusSelect({
       value={currentStatus}
       onChange={handleChange}
       disabled={isPending}
-      className="text-xs border border-gray-300 rounded-lg px-2 py-1 focus:border-primary focus:outline-none disabled:opacity-50"
+      className="text-xs border border-border-soft/70 rounded-lg px-2 py-1 focus:border-forest focus:outline-none disabled:opacity-50"
     >
       {statuses.map((s) => (
         <option key={s.value} value={s.value}>

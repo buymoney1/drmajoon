@@ -17,12 +17,12 @@ import { updateCategory, deleteCategory } from '@/app/actions/category'
 
 // ==================== Constants ====================
 const colorOptions = [
-  { value: 'primary', label: 'سبز اصلی', color: '#2C3E35' },
-  { value: 'amber', label: 'کهربایی', color: '#d97706' },
-  { value: 'red', label: 'قرمز', color: '#dc2626' },
-  { value: 'blue', label: 'آبی', color: '#2563eb' },
-  { value: 'purple', label: 'بنفش', color: '#9333ea' },
-  { value: 'pink', label: 'صورتی', color: '#db2777' },
+  { value: 'primary', label: 'جنگلی', color: '#263F37' },
+  { value: 'amber', label: 'طلایی', color: '#B69A70' },
+  { value: 'red', label: 'زرشکی', color: '#563D48' },
+  { value: 'blue', label: 'ذغالی', color: '#292727' },
+  { value: 'purple', label: 'آلوئی', color: '#6E5060' },
+  { value: 'pink', label: 'شنی', color: '#C0A98C' },
 ]
 
 // ==================== Decorative SVG ====================
@@ -83,8 +83,8 @@ function ColorPicker({
             onClick={() => onChange(color.value)}
             className={`group relative p-2.5 rounded-2xl transition-all duration-300 ${
               isActive
-                ? 'bg-emerald-50/60 shadow-[0_4px_16px_-6px_rgba(44,62,53,0.2)]'
-                : 'hover:bg-stone-50/80'
+                ? 'bg-emerald-50/60 shadow-[0_4px_16px_-6px_rgba(38,63,55,0.2)]'
+                : 'hover:bg-cream/60'
             }`}
           >
             <div
@@ -100,7 +100,7 @@ function ColorPicker({
             >
               {isActive && (
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-5 h-5 rounded-full bg-white/95 backdrop-blur flex items-center justify-center shadow-sm">
+                  <div className="w-5 h-5 rounded-full bg-ivory-soft/95 backdrop-blur flex items-center justify-center shadow-sm">
                     <Check
                       className="w-3 h-3"
                       strokeWidth={4}
@@ -112,7 +112,7 @@ function ColorPicker({
             </div>
             <p
               className={`text-[10px] font-bold text-center transition-colors ${
-                isActive ? 'text-[#22302A]' : 'text-stone-500'
+                isActive ? 'text-forest' : 'text-stone-500'
               }`}
             >
               {color.label}
@@ -186,7 +186,7 @@ export default function EditCategoryForm({ category }: { category: any }) {
       <div className="flex items-center gap-3 mb-6 sm:mb-8">
         <Link
           href="/admin/categories"
-          className="w-9 h-9 rounded-full bg-white/70 backdrop-blur-sm flex items-center justify-center text-stone-500 hover:text-[#2C3E35] hover:bg-white transition-all shadow-sm flex-shrink-0"
+          className="w-9 h-9 rounded-full bg-ivory-soft/70 backdrop-blur-sm flex items-center justify-center text-stone-500 hover:text-forest hover:bg-ivory-soft transition-all shadow-sm flex-shrink-0"
           title="بازگشت"
         >
           <ArrowRight className="w-4 h-4" />
@@ -195,15 +195,15 @@ export default function EditCategoryForm({ category }: { category: any }) {
         <div className="flex items-center gap-3 flex-1 min-w-0">
           <div className="relative flex-shrink-0">
             <div className="w-11 h-11 bg-emerald-50 rounded-2xl flex items-center justify-center shadow-sm">
-              <FolderTree className="w-5 h-5 text-[#2C3E35]" />
+              <FolderTree className="w-5 h-5 text-forest" />
             </div>
             <DecorativeCircle
               size={20}
-              className="absolute -top-1.5 -right-2 text-[#604B34]/60"
+              className="absolute -top-1.5 -right-2 text-[#B69A70]/60"
             />
           </div>
           <div className="min-w-0">
-            <h1 className="text-xl sm:text-2xl font-black text-stone-900">
+            <h1 className="text-xl sm:text-2xl font-black text-charcoal">
               ویرایش دسته‌بندی
             </h1>
             <p className="text-[11px] sm:text-xs text-stone-400 font-medium line-clamp-1">
@@ -215,7 +215,7 @@ export default function EditCategoryForm({ category }: { category: any }) {
         <button
           onClick={handleDelete}
           disabled={isDeleting}
-          className="flex-shrink-0 inline-flex items-center gap-2 text-red-500 hover:bg-red-50 px-3.5 py-2.5 rounded-full transition-all disabled:opacity-50 text-xs font-bold"
+          className="flex-shrink-0 inline-flex items-center gap-2 text-burgundy hover:bg-plum-50 px-3.5 py-2.5 rounded-full transition-all disabled:opacity-50 text-xs font-bold"
         >
           {isDeleting ? (
             <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -228,22 +228,22 @@ export default function EditCategoryForm({ category }: { category: any }) {
 
       <form action={handleSubmit} className="space-y-4 sm:space-y-5">
         {/* ==================== Main Info ==================== */}
-        <div className="bg-white/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 sm:p-6 space-y-5">
-          <h2 className="font-black text-sm text-stone-800 pb-3 border-b border-stone-100 flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#604B34]" />
+        <div className="bg-ivory-soft/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 sm:p-6 space-y-5">
+          <h2 className="font-black text-sm text-charcoal pb-3 border-b border-border-soft/60 flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#B69A70]" />
             اطلاعات اصلی
           </h2>
 
           <div>
             <label className="block text-[11px] font-bold text-stone-600 mb-2">
-              نام دسته‌بندی <span className="text-red-500">*</span>
+              نام دسته‌بندی <span className="text-burgundy">*</span>
             </label>
             <input
               name="name"
               type="text"
               required
               defaultValue={category.name}
-              className="w-full h-11 px-4 bg-stone-50/70 rounded-2xl text-xs outline-none text-stone-700 transition-all focus:bg-white focus:shadow-sm"
+              className="w-full h-11 px-4 bg-cream/45 rounded-2xl text-xs outline-none text-stone-700 transition-all focus:bg-ivory-soft focus:shadow-sm"
             />
           </div>
 
@@ -255,7 +255,7 @@ export default function EditCategoryForm({ category }: { category: any }) {
               name="description"
               rows={3}
               defaultValue={category.description || ''}
-              className="w-full px-4 py-3 bg-stone-50/70 rounded-2xl text-xs outline-none text-stone-700 transition-all focus:bg-white focus:shadow-sm resize-none leading-relaxed"
+              className="w-full px-4 py-3 bg-cream/45 rounded-2xl text-xs outline-none text-stone-700 transition-all focus:bg-ivory-soft focus:shadow-sm resize-none leading-relaxed"
             />
           </div>
 
@@ -269,7 +269,7 @@ export default function EditCategoryForm({ category }: { category: any }) {
                 type="number"
                 defaultValue={category.order}
                 min={0}
-                className="w-full h-11 px-4 bg-stone-50/70 rounded-2xl text-xs outline-none text-stone-700 transition-all focus:bg-white focus:shadow-sm font-mono"
+                className="w-full h-11 px-4 bg-cream/45 rounded-2xl text-xs outline-none text-stone-700 transition-all focus:bg-ivory-soft focus:shadow-sm font-mono"
                 dir="ltr"
               />
             </div>
@@ -284,7 +284,7 @@ export default function EditCategoryForm({ category }: { category: any }) {
                 type="text"
                 defaultValue={category.icon || ''}
                 placeholder="مثلاً: Leaf"
-                className="w-full h-11 px-4 bg-stone-50/70 rounded-2xl text-xs outline-none placeholder:text-stone-300 text-stone-700 transition-all focus:bg-white focus:shadow-sm font-mono"
+                className="w-full h-11 px-4 bg-cream/45 rounded-2xl text-xs outline-none placeholder:text-stone-300 text-stone-700 transition-all focus:bg-ivory-soft focus:shadow-sm font-mono"
                 dir="ltr"
               />
             </div>
@@ -292,9 +292,9 @@ export default function EditCategoryForm({ category }: { category: any }) {
         </div>
 
         {/* ==================== Color Theme ==================== */}
-        <div className="bg-white/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 sm:p-6">
-          <h2 className="font-black text-sm text-stone-800 pb-3 border-b border-stone-100 mb-5 flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#604B34]" />
+        <div className="bg-ivory-soft/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 sm:p-6">
+          <h2 className="font-black text-sm text-charcoal pb-3 border-b border-border-soft/60 mb-5 flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#B69A70]" />
             رنگ تم
           </h2>
 
@@ -303,9 +303,9 @@ export default function EditCategoryForm({ category }: { category: any }) {
         </div>
 
         {/* ==================== Image ==================== */}
-        <div className="bg-white/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 sm:p-6">
-          <h2 className="font-black text-sm text-stone-800 pb-3 border-b border-stone-100 mb-5 flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#604B34]" />
+        <div className="bg-ivory-soft/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 sm:p-6">
+          <h2 className="font-black text-sm text-charcoal pb-3 border-b border-border-soft/60 mb-5 flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#B69A70]" />
             تصویر دسته‌بندی
           </h2>
 
@@ -319,12 +319,12 @@ export default function EditCategoryForm({ category }: { category: any }) {
               value={imageUrl}
               onChange={(e) => setImageUrl(e.target.value)}
               placeholder="https://example.com/image.jpg"
-              className="w-full h-11 px-4 bg-stone-50/70 rounded-2xl text-xs outline-none placeholder:text-stone-300 text-stone-700 transition-all focus:bg-white focus:shadow-sm font-mono"
+              className="w-full h-11 px-4 bg-cream/45 rounded-2xl text-xs outline-none placeholder:text-stone-300 text-stone-700 transition-all focus:bg-ivory-soft focus:shadow-sm font-mono"
               dir="ltr"
             />
 
             {imageUrl && (
-              <div className="mt-4 relative w-full h-48 sm:h-56 rounded-[20px] overflow-hidden bg-stone-100 shadow-sm">
+              <div className="mt-4 relative w-full h-48 sm:h-56 rounded-[20px] overflow-hidden bg-cream/70 shadow-sm">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={imageUrl}
@@ -349,7 +349,7 @@ export default function EditCategoryForm({ category }: { category: any }) {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="group relative inline-flex items-center gap-2 overflow-hidden text-white px-6 py-3 rounded-full text-xs font-bold transition-all active:scale-[0.98] bg-gradient-to-r from-[#3D5147] to-[#2C3E35] shadow-[0_8px_20px_-8px_rgba(44,62,53,0.6)] hover:shadow-[0_10px_25px_-8px_rgba(44,62,53,0.7)] disabled:opacity-50"
+            className="group relative inline-flex items-center gap-2 overflow-hidden text-ivory px-6 py-3 rounded-full text-xs font-bold transition-all active:scale-[0.98] bg-forest hover:bg-burgundy shadow-[0_8px_20px_-8px_rgba(38,63,55,0.6)] hover:shadow-[0_10px_25px_-8px_rgba(38,63,55,0.7)] disabled:opacity-50"
           >
             {isSubmitting ? (
               <>
@@ -367,7 +367,7 @@ export default function EditCategoryForm({ category }: { category: any }) {
 
           <Link
             href="/admin/categories"
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-bold text-stone-500 hover:text-stone-700 hover:bg-stone-100 transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-bold text-stone-500 hover:text-stone-700 hover:bg-cream/70 transition-colors"
           >
             انصراف
           </Link>

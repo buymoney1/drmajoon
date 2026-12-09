@@ -84,20 +84,6 @@ model OrderItem {
   order     Order    @relation(fields: [orderId], references: [id])
 }
 
-// ==================== MixItem ====================
-model MixItem {
-  id          String   @id @default(auto()) @map("_id") @db.ObjectId
-  name        String
-  description String
-  price       Int
-  image       String
-  category    String   @default("عمومی")
-  benefits    String[]
-  isActive    Boolean  @default(true)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-}
-
 // ==================== Problem ====================
 model Problem {
   id          String   @id @default(auto()) @map("_id") @db.ObjectId

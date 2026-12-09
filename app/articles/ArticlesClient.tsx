@@ -119,21 +119,21 @@ export default function ArticlesClient({ articles }: { articles: Article[] }) {
   return (
     <div
       dir="rtl"
-      className="min-h-screen bg-[#EAE0D5] selection:bg-[#2C3E35]/20 selection:text-[#2C3E35] relative"
+      className="min-h-screen bg-ivory selection:bg-burgundy/20 selection:text-charcoal relative"
     >
       {/* ===== Background Texture ===== */}
       <div
-        className="fixed inset-0 pointer-events-none opacity-[0.012]"
+        className="fixed inset-0 pointer-events-none opacity-[0.014]"
         style={{
-          backgroundImage: `radial-gradient(circle at 25% 35%, #2C3E35 1px, transparent 1px),
-                            radial-gradient(circle at 75% 65%, #166534 1px, transparent 1px)`,
+          backgroundImage: `radial-gradient(circle at 25% 35%, #263F37 1px, transparent 1px),
+                            radial-gradient(circle at 75% 65%, #263F37 1px, transparent 1px)`,
           backgroundSize: '64px 64px',
         }}
       />
 
       {/* ===== Background Blurs ===== */}
-      <div className="fixed top-0 right-0 w-[60%] h-[60%] bg-[#2C3E35]/[0.04] rounded-full blur-[150px] pointer-events-none -translate-y-1/4 translate-x-1/4" />
-      <div className="fixed bottom-0 left-0 w-[50%] h-[50%] bg-[#604B34]/[0.03] rounded-full blur-[130px] pointer-events-none translate-y-1/4 -translate-x-1/4" />
+      <div className="fixed top-0 right-0 w-[60%] h-[60%] bg-forest/[0.045] rounded-full blur-[150px] pointer-events-none -translate-y-1/4 translate-x-1/4" />
+      <div className="fixed bottom-0 left-0 w-[50%] h-[50%] bg-burgundy/[0.035] rounded-full blur-[130px] pointer-events-none translate-y-1/4 -translate-x-1/4" />
 
    
 
@@ -142,11 +142,11 @@ export default function ArticlesClient({ articles }: { articles: Article[] }) {
         <div className="max-w-4xl mx-auto text-center">
  
 
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-black text-stone-900 mb-4 leading-[1.15] tracking-tight">
+          <h1 className="text-3xl md:text-4xl lg:text-5xl font-black text-charcoal mb-4 leading-[1.15] tracking-tight">
             مقالات{' '}
             <span className="relative inline-block">
-              <span className="relative z-10 text-[#2C3E35]">نووان</span>
-              <DecorativeLine className="absolute -bottom-2 right-0 text-[#2C3E35]" />
+              <span className="relative z-10 text-burgundy">نووان</span>
+              <DecorativeLine className="absolute -bottom-2 right-0 text-forest" />
             </span>
           </h1>
 
@@ -162,7 +162,7 @@ export default function ArticlesClient({ articles }: { articles: Article[] }) {
         <div className="max-w-lg mx-auto">
           <form
             onSubmit={(e) => e.preventDefault()}
-            className="relative flex items-center bg-white border border-stone-200/80 rounded-full overflow-hidden shadow-sm shadow-black/[0.02] transition-all focus-within:border-[#2C3E35]/40 focus-within:shadow-md focus-within:shadow-emerald-100/30"
+            className="relative flex items-center bg-ivory-soft border border-border-soft/80 rounded-full overflow-hidden shadow-sm shadow-black/[0.02] transition-all focus-within:border-gold/50 focus-within:shadow-md focus-within:shadow-[0_10px_30px_-20px_rgba(182,154,112,0.5)]"
           >
             <Search className="absolute right-4 w-4 h-4 text-stone-400 flex-shrink-0" />
             <input
@@ -176,7 +176,7 @@ export default function ArticlesClient({ articles }: { articles: Article[] }) {
               <button
                 type="button"
                 onClick={() => setSearch('')}
-                className="absolute left-3 p-1.5 text-stone-400 hover:text-red-400 hover:bg-red-50 rounded-full transition-colors"
+                className="absolute left-3 p-1.5 text-stone-400 hover:text-burgundy hover:bg-plum-50 rounded-full transition-colors"
                 aria-label="پاک کردن"
               >
                 <X className="w-3.5 h-3.5" />
@@ -192,10 +192,10 @@ export default function ArticlesClient({ articles }: { articles: Article[] }) {
           {filtered.length === 0 ? (
             // Empty State
             <div className="text-center py-20">
-              <div className="w-16 h-16 bg-stone-100 rounded-2xl flex items-center justify-center mx-auto mb-5">
+              <div className="w-16 h-16 bg-cream/70 rounded-2xl flex items-center justify-center mx-auto mb-5">
                 <FileText className="w-6 h-6 text-stone-300" />
               </div>
-              <h2 className="text-lg font-bold text-stone-800 mb-2">
+              <h2 className="text-lg font-bold text-charcoal mb-2">
                 مقاله‌ای یافت نشد
               </h2>
               <p className="text-stone-400 text-xs mb-6">
@@ -206,7 +206,7 @@ export default function ArticlesClient({ articles }: { articles: Article[] }) {
               {search && (
                 <button
                   onClick={() => setSearch('')}
-                  className="inline-flex items-center gap-2 text-xs font-bold text-[#2C3E35] hover:text-[#26362E] bg-emerald-50 hover:bg-emerald-100 px-4 py-2.5 rounded-full transition-all"
+                  className="inline-flex items-center gap-2 text-xs font-bold text-forest hover:text-[#1B2E28] bg-emerald-50 hover:bg-emerald-100 px-4 py-2.5 rounded-full transition-all"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   نمایش همه مقالات
@@ -219,11 +219,11 @@ export default function ArticlesClient({ articles }: { articles: Article[] }) {
               {featured && (
                 <Link
                   href={`/articles/${featured.id}`}
-                  className="group block bg-white rounded-[28px] border border-stone-200/80 overflow-hidden hover:border-[#2C3E35]/30 hover:shadow-xl hover:shadow-emerald-100/30 transition-all duration-300 mb-8"
+                  className="group block bg-ivory-soft rounded-[28px] border border-border-soft/70 overflow-hidden hover:border-gold/45 hover:shadow-xl hover:shadow-[0_24px_50px_-30px_rgba(38,63,55,0.35)] transition-all duration-300 mb-8"
                 >
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
                     {featured.image && (
-                      <div className="relative h-64 md:h-auto min-h-[280px] bg-stone-50 overflow-hidden">
+                      <div className="relative h-64 md:h-auto min-h-[280px] bg-cream/70 overflow-hidden">
                         <Image
                           src={featured.image}
                           alt={featured.title}
@@ -233,12 +233,12 @@ export default function ArticlesClient({ articles }: { articles: Article[] }) {
                           unoptimized
                         />
                         {/* Featured Badge */}
-                        <span className="absolute top-4 right-4 inline-flex items-center gap-1.5 bg-[#2C3E35] text-white px-3 py-1.5 rounded-full text-[10px] font-bold shadow-lg shadow-emerald-900/20">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#604B34] animate-pulse" />
+                        <span className="absolute top-4 right-4 inline-flex items-center gap-1.5 bg-forest text-ivory px-3 py-1.5 rounded-full text-[10px] font-bold shadow-lg shadow-emerald-900/20">
+                          <span className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse" />
                           مقاله ویژه
                         </span>
                         {/* Overlay */}
-                        <div className="absolute inset-0 bg-gradient-to-t from-stone-900/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-burgundy/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                       </div>
                     )}
 
@@ -257,7 +257,7 @@ export default function ArticlesClient({ articles }: { articles: Article[] }) {
                       </div>
 
                       {/* Title */}
-                      <h2 className="text-xl md:text-2xl lg:text-3xl font-black text-stone-900 mb-4 leading-tight group-hover:text-[#2C3E35] transition-colors">
+                      <h2 className="text-xl md:text-2xl lg:text-3xl font-black text-charcoal mb-4 leading-tight group-hover:text-forest transition-colors">
                         {featured.title}
                       </h2>
 
@@ -267,7 +267,7 @@ export default function ArticlesClient({ articles }: { articles: Article[] }) {
                       </p>
 
                       {/* CTA */}
-                      <span className="inline-flex items-center gap-2 text-[#2C3E35] font-bold text-xs self-start bg-emerald-50 group-hover:bg-[#2C3E35] group-hover:text-white px-4 py-2.5 rounded-full transition-all duration-300">
+                      <span className="inline-flex items-center gap-2 text-forest font-bold text-xs self-start bg-emerald-50 group-hover:bg-forest group-hover:text-ivory px-4 py-2.5 rounded-full transition-all duration-300">
                         ادامه مطلب
                         <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
                       </span>
@@ -299,10 +299,10 @@ function ArticleCard({ article }: { article: Article }) {
   return (
     <Link
       href={`/articles/${article.id}`}
-      className="group block bg-white rounded-[24px] border border-stone-200/80 overflow-hidden hover:border-[#2C3E35]/30 hover:shadow-xl hover:shadow-emerald-100/20 transition-all duration-300 hover:-translate-y-1"
+      className="group block bg-ivory-soft/85 rounded-[24px] border border-border-soft/70 overflow-hidden hover:border-gold/45 hover:shadow-xl hover:shadow-[0_24px_50px_-30px_rgba(38,63,55,0.35)] transition-all duration-300 hover:-translate-y-1"
     >
       {/* Cover Image */}
-      <div className="relative aspect-[16/10] bg-stone-50 overflow-hidden">
+      <div className="relative aspect-[16/10] bg-cream/70 overflow-hidden">
         {article.image ? (
           <Image
             src={article.image}
@@ -313,21 +313,21 @@ function ArticleCard({ article }: { article: Article }) {
             unoptimized
           />
         ) : (
-          <div className="w-full h-full bg-gradient-to-br from-emerald-50 via-emerald-100/30 to-amber-50/50 flex items-center justify-center">
-            <BookOpen className="w-8 h-8 text-emerald-300/50 group-hover:scale-110 transition-transform duration-500" />
+          <div className="w-full h-full bg-gradient-to-br from-cream via-ivory to-plum-50 flex items-center justify-center">
+            <BookOpen className="w-8 h-8 text-gold/70 group-hover:scale-110 transition-transform duration-500" />
           </div>
         )}
 
         {/* Reading time badge */}
         <div className="absolute top-2.5 right-2.5">
-          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-stone-600 bg-white/90 backdrop-blur-sm px-2 py-0.5 rounded-full shadow-sm border border-stone-100">
+          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-stone-600 bg-ivory/92 backdrop-blur-sm px-2 py-0.5 rounded-full shadow-sm border border-stone-100">
             <Clock className="w-2.5 h-2.5" />
             {estimateReadingTime(article.content)} دقیقه
           </span>
         </div>
 
         {/* Hover overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-stone-900/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+        <div className="absolute inset-0 bg-gradient-to-t from-burgundy/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
       </div>
 
       {/* Content */}
@@ -339,7 +339,7 @@ function ArticleCard({ article }: { article: Article }) {
         </div>
 
         {/* Title */}
-        <h3 className="text-sm font-bold text-stone-800 mb-2 line-clamp-2 leading-relaxed group-hover:text-[#2C3E35] transition-colors">
+        <h3 className="text-sm font-bold text-charcoal mb-2 line-clamp-2 leading-relaxed group-hover:text-forest transition-colors">
           {article.title}
         </h3>
 
@@ -349,12 +349,12 @@ function ArticleCard({ article }: { article: Article }) {
         </p>
 
         {/* Footer */}
-        <div className="flex items-center justify-between pt-3 border-t border-stone-100">
+        <div className="flex items-center justify-between pt-3 border-t border-border-soft/60">
           <span className="text-[10px] text-stone-400 flex items-center gap-1">
-            <Hash className="w-3 h-3 text-[#2C3E35]/60" />
+            <Hash className="w-3 h-3 text-forest/60" />
             مقاله
           </span>
-          <span className="text-[11px] text-[#2C3E35] font-bold flex items-center gap-1 group-hover:gap-1.5 transition-all">
+          <span className="text-[11px] text-forest font-bold flex items-center gap-1 group-hover:gap-1.5 transition-all">
             مطالعه
             <ArrowLeft className="w-3 h-3 group-hover:-translate-x-0.5 transition-transform" />
           </span>

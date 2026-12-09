@@ -31,11 +31,11 @@ export default async function OrdersPage() {
         <div className="flex items-center gap-3 mb-2">
           <div className="relative hidden sm:block">
             <div className="w-9 h-9 bg-emerald-50 rounded-xl flex items-center justify-center shadow-sm">
-              <ShoppingCart className="w-4 h-4 text-[#2C3E35]" />
+              <ShoppingCart className="w-4 h-4 text-forest" />
             </div>
-            <DecorativeCircle size={18} className="absolute -top-1 -right-1.5 text-[#604B34]/60" />
+            <DecorativeCircle size={18} className="absolute -top-1 -right-1.5 text-[#B69A70]/60" />
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-stone-900">مدیریت سفارشات</h1>
+          <h1 className="text-2xl sm:text-3xl font-black text-charcoal">مدیریت سفارشات</h1>
         </div>
         <p className="text-xs sm:text-sm text-stone-400 font-medium">
           {orders.length.toLocaleString('fa-IR')} سفارش ثبت شده
@@ -43,19 +43,19 @@ export default async function OrdersPage() {
       </div>
 
       {orders.length === 0 ? (
-        <div className="bg-white/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-12 text-center">
-          <div className="w-16 h-16 bg-stone-100 rounded-2xl flex items-center justify-center mx-auto mb-5">
+        <div className="bg-ivory-soft/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-12 text-center">
+          <div className="w-16 h-16 bg-cream/70 rounded-2xl flex items-center justify-center mx-auto mb-5">
             <ShoppingCart className="w-6 h-6 text-stone-300" />
           </div>
-          <h2 className="text-base font-black text-stone-800 mb-2">هنوز سفارشی ثبت نشده</h2>
+          <h2 className="text-base font-black text-charcoal mb-2">هنوز سفارشی ثبت نشده</h2>
           <p className="text-xs text-stone-400 font-medium">به‌محض ثبت اولین سفارش، اینجا نمایش داده می‌شود</p>
         </div>
       ) : (
-        <div className="bg-white/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] overflow-hidden">
+        <div className="bg-ivory-soft/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] overflow-hidden">
           <div className="overflow-x-auto slim-scrollbar">
             <table className="w-full text-right min-w-[900px]">
               <thead>
-                <tr className="text-[10px] text-stone-400 font-bold bg-stone-50/50">
+                <tr className="text-[10px] text-stone-400 font-bold bg-cream/50/50">
                   <th className="p-4 font-bold">مشتری</th>
                   <th className="p-4 font-bold">تماس</th>
                   <th className="p-4 font-bold">موقعیت</th>
@@ -69,7 +69,7 @@ export default async function OrdersPage() {
                 {orders.map((order) => (
                   <tr
                     key={order.id}
-                    className="border-t border-stone-100/80 hover:bg-emerald-50/30 transition-colors group"
+                    className="border-t border-border-soft/60 hover:bg-emerald-50/30 transition-colors group"
                   >
                     {/* Customer */}
                     <td className="p-4">
@@ -77,7 +77,7 @@ export default async function OrdersPage() {
                         href={`/admin/customers/${order.customerId}`}
                         className="block group/name"
                       >
-                        <p className="font-bold text-xs text-stone-800 mb-0.5 group-hover/name:text-[#2C3E35] transition-colors">
+                        <p className="font-bold text-xs text-charcoal mb-0.5 group-hover/name:text-forest transition-colors">
                           {order.customerName}
                         </p>
                         <p className="text-[10px] text-stone-400 font-medium">
@@ -105,7 +105,7 @@ export default async function OrdersPage() {
                     {/* Price */}
                     <td className="p-4">
                       <div className="flex items-baseline gap-1">
-                        <span className="font-black text-xs text-[#22302A]">
+                        <span className="font-black text-xs text-forest">
                           {order.totalPrice.toLocaleString('fa-IR')}
                         </span>
                         <span className="text-[10px] text-stone-400 font-medium">تومان</span>
@@ -114,7 +114,7 @@ export default async function OrdersPage() {
 
                     {/* Date */}
                     <td className="p-4">
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-stone-500 bg-stone-50 px-2.5 py-1 rounded-full">
+                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-stone-500 bg-cream/50 px-2.5 py-1 rounded-full">
                         {new Date(order.createdAt).toLocaleDateString('fa-IR', {
                           year: 'numeric',
                           month: 'short',
@@ -132,7 +132,7 @@ export default async function OrdersPage() {
                     <td className="p-4">
                       <Link
                         href={`/admin/orders/${order.id}`}
-                        className="group/btn inline-flex items-center gap-1.5 bg-stone-50 hover:bg-emerald-50 text-stone-500 hover:text-[#2C3E35] px-3 py-2 rounded-full text-[10px] font-bold transition-all active:scale-95"
+                        className="group/btn inline-flex items-center gap-1.5 bg-cream/50 hover:bg-emerald-50 text-stone-500 hover:text-forest px-3 py-2 rounded-full text-[10px] font-bold transition-all active:scale-95"
                       >
                         جزئیات
                         <ChevronLeft className="w-3 h-3 group-hover/btn:-translate-x-0.5 transition-transform" />

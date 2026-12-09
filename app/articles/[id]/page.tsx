@@ -134,21 +134,21 @@ export default async function ArticleDetailPage({ params }: Props) {
 
       <div
         dir="rtl"
-        className="min-h-screen bg-[#EAE0D5] selection:bg-[#2C3E35]/20 selection:text-[#2C3E35] relative"
+        className="min-h-screen bg-ivory selection:bg-burgundy/20 selection:text-charcoal relative"
       >
         {/* Background Texture */}
         <div
           className="fixed inset-0 pointer-events-none opacity-[0.01]"
           style={{
-            backgroundImage: `radial-gradient(circle at 20% 30%, #2C3E35 1px, transparent 1px),
-                              radial-gradient(circle at 80% 70%, #166534 1px, transparent 1px)`,
+            backgroundImage: `radial-gradient(circle at 20% 30%, #263F37 1px, transparent 1px),
+                              radial-gradient(circle at 80% 70%, #263F37 1px, transparent 1px)`,
             backgroundSize: '64px 64px',
           }}
         />
 
         {/* Background Blurs */}
-        <div className="fixed top-0 right-0 w-[60%] h-[60%] bg-[#2C3E35]/[0.03] rounded-full blur-[150px] pointer-events-none -translate-y-1/4 translate-x-1/4" />
-        <div className="fixed bottom-0 left-0 w-[50%] h-[50%] bg-[#604B34]/[0.03] rounded-full blur-[130px] pointer-events-none translate-y-1/4 -translate-x-1/4" />
+        <div className="fixed top-0 right-0 w-[60%] h-[60%] bg-forest/[0.04] rounded-full blur-[150px] pointer-events-none -translate-y-1/4 translate-x-1/4" />
+        <div className="fixed bottom-0 left-0 w-[50%] h-[50%] bg-burgundy/[0.035] rounded-full blur-[130px] pointer-events-none translate-y-1/4 -translate-x-1/4" />
 
    
 
@@ -157,9 +157,9 @@ export default async function ArticleDetailPage({ params }: Props) {
             {/* ========== Sidebar (Desktop) ========== */}
             <aside className="hidden lg:block w-56 flex-shrink-0">
               <div className="sticky top-24 space-y-4">
-                <div className="bg-white rounded-2xl border border-stone-200/80 p-4 shadow-sm">
+                <div className="bg-ivory-soft rounded-2xl border border-border-soft/70 p-4 shadow-sm">
                   <h4 className="text-[11px] font-bold text-stone-500 mb-3 flex items-center gap-1.5">
-                    <BookOpen className="w-3.5 h-3.5 text-[#2C3E35]" />
+                    <BookOpen className="w-3.5 h-3.5 text-forest" />
                     اطلاعات مقاله
                   </h4>
                   <ul className="space-y-2.5 text-[11px] text-stone-500">
@@ -179,7 +179,7 @@ export default async function ArticleDetailPage({ params }: Props) {
                 </div>
 
                 <div className="flex justify-center">
-                  <DecorativeCircle size={24} className="text-[#2C3E35]/30" />
+                  <DecorativeCircle size={24} className="text-forest/30" />
                 </div>
               </div>
             </aside>
@@ -188,13 +188,13 @@ export default async function ArticleDetailPage({ params }: Props) {
             <article className="flex-1 min-w-0 pb-12 max-w-3xl mx-auto lg:mx-0">
               {/* Breadcrumb */}
               <nav className="flex items-center gap-1.5 text-[11px] text-stone-400 mb-6 flex-wrap">
-                <Link href="/" className="hover:text-[#2C3E35] transition-colors">
+                <Link href="/" className="hover:text-forest transition-colors">
                   خانه
                 </Link>
                 <span className="text-stone-300">/</span>
                 <Link
                   href="/articles"
-                  className="hover:text-[#2C3E35] transition-colors"
+                  className="hover:text-forest transition-colors"
                 >
                   مقالات
                 </Link>
@@ -206,22 +206,22 @@ export default async function ArticleDetailPage({ params }: Props) {
 
               {/* Category Badge */}
               <div className="flex items-center gap-2 mb-5">
-                <DecorativeCircle size={20} className="text-[#2C3E35]/40" />
-                <span className="inline-flex items-center gap-1.5 text-[10px] font-bold text-[#2C3E35] bg-emerald-50/80 px-3 py-1.5 rounded-full border border-emerald-200/50">
+                <DecorativeCircle size={20} className="text-forest/40" />
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-bold text-forest bg-emerald-50/80 px-3 py-1.5 rounded-full border border-emerald-200/50">
                   <Hash className="w-3 h-3" />
                   مقاله
                 </span>
               </div>
 
               {/* Title */}
-              <h1 className="text-2xl md:text-3xl lg:text-4xl font-black text-stone-900 mb-4 leading-tight">
+              <h1 className="text-2xl md:text-3xl lg:text-4xl font-black text-charcoal mb-4 leading-tight">
                 {article.title}
               </h1>
 
               {/* Meta Row */}
-              <div className="flex flex-wrap items-center gap-5 text-[11px] text-stone-400 py-3 border-y border-stone-100 mb-8">
+              <div className="flex flex-wrap items-center gap-5 text-[11px] text-stone-400 py-3 border-y border-border-soft/60 mb-8">
                 <span className="flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-full bg-gradient-to-br from-emerald-100 to-emerald-200 flex items-center justify-center text-[10px] font-bold text-emerald-700 shadow-sm">
+                  <div className="w-7 h-7 rounded-full bg-forest flex items-center justify-center text-[10px] font-bold text-gold-soft shadow-sm">
                     د
                   </div>
                   تیم نووان
@@ -255,9 +255,9 @@ export default async function ArticleDetailPage({ params }: Props) {
               <div
                 className="prose prose-stone max-w-none leading-loose text-justify whitespace-pre-line
                   prose-headings:font-black prose-headings:text-stone-900
-                  prose-a:text-[#2C3E35] prose-a:no-underline hover:prose-a:text-[#26362E]
+                  prose-a:text-burgundy prose-a:no-underline hover:prose-a:text-forest
                   prose-img:rounded-2xl prose-img:shadow-md
-                  prose-blockquote:border-[#2C3E35] prose-blockquote:bg-emerald-50/30
+                  prose-blockquote:border-burgundy prose-blockquote:bg-plum-50
                   prose-blockquote:rounded-l-xl prose-blockquote:py-1 prose-blockquote:px-4
                   prose-code:bg-stone-100 prose-code:px-1.5 prose-code:py-0.5
                   prose-code:rounded-md prose-code:text-xs"
@@ -266,20 +266,20 @@ export default async function ArticleDetailPage({ params }: Props) {
               </div>
 
               {/* Mobile Share */}
-              <div className="lg:hidden mt-10 pt-6 border-t border-stone-200">
+              <div className="lg:hidden mt-10 pt-6 border-t border-border-soft/70">
                 <div className="flex items-center gap-3">
                   <span className="text-[11px] text-stone-400 flex items-center gap-1.5">
-                    <Share2 className="w-3.5 h-3.5 text-[#2C3E35]" />
+                    <Share2 className="w-3.5 h-3.5 text-forest" />
                     اشتراک‌گذاری:
                   </span>
                 </div>
               </div>
 
               {/* Back Link */}
-              <div className="mt-10 pt-6 border-t border-stone-200">
+              <div className="mt-10 pt-6 border-t border-border-soft/70">
                 <Link
                   href="/articles"
-                  className="inline-flex items-center gap-2 text-xs font-bold text-[#2C3E35] hover:text-[#26362E] bg-emerald-50 hover:bg-emerald-100 px-4 py-2.5 rounded-full transition-all"
+                  className="inline-flex items-center gap-2 text-xs font-bold text-forest hover:text-[#1B2E28] bg-emerald-50 hover:bg-emerald-100 px-4 py-2.5 rounded-full transition-all"
                 >
                   <ArrowRight className="w-3.5 h-3.5" />
                   بازگشت به لیست مقالات
@@ -288,10 +288,10 @@ export default async function ArticleDetailPage({ params }: Props) {
 
               {/* Related Articles */}
               {relatedArticles.length > 0 && (
-                <section className="mt-14 pt-10 border-t border-stone-200">
+                <section className="mt-14 pt-10 border-t border-border-soft/70">
                   <div className="flex items-center gap-3 mb-6">
-                    <DecorativeCircle size={24} className="text-[#2C3E35]/30" />
-                    <h2 className="text-lg font-black text-stone-900">
+                    <DecorativeCircle size={24} className="text-forest/30" />
+                    <h2 className="text-lg font-black text-charcoal">
                       مقالات مرتبط
                     </h2>
                   </div>
@@ -301,10 +301,10 @@ export default async function ArticleDetailPage({ params }: Props) {
                       <Link
                         key={a.id}
                         href={`/articles/${a.id}`}
-                        className="group bg-white rounded-2xl border border-stone-200/80 hover:border-[#2C3E35]/30 hover:shadow-lg hover:shadow-emerald-100/20 transition-all hover:-translate-y-1 overflow-hidden"
+                        className="group bg-ivory-soft rounded-2xl border border-border-soft/70 hover:border-[#263F37]/30 hover:shadow-lg hover:shadow-emerald-100/20 transition-all hover:-translate-y-1 overflow-hidden"
                       >
                         {a.image && (
-                          <div className="relative h-40 bg-stone-50 overflow-hidden">
+                          <div className="relative h-40 bg-cream/70 overflow-hidden">
                             <Image
                               src={a.image}
                               alt={a.title}
@@ -316,18 +316,18 @@ export default async function ArticleDetailPage({ params }: Props) {
                           </div>
                         )}
                         <div className="p-5">
-                          <h3 className="text-sm font-bold text-stone-800 mb-2 group-hover:text-[#2C3E35] transition-colors line-clamp-2 leading-relaxed">
+                          <h3 className="text-sm font-bold text-charcoal mb-2 group-hover:text-forest transition-colors line-clamp-2 leading-relaxed">
                             {a.title}
                           </h3>
                           <p className="text-[11px] text-stone-400 line-clamp-2 mb-4 leading-relaxed">
                             {a.content}
                           </p>
-                          <div className="flex items-center justify-between text-[10px] pt-3 border-t border-stone-100">
+                          <div className="flex items-center justify-between text-[10px] pt-3 border-t border-border-soft/60">
                             <span className="text-stone-400 flex items-center gap-1">
                               <Clock className="w-3 h-3" />
                               {estimateReadingTime(a.content)} دقیقه
                             </span>
-                            <span className="text-[#2C3E35] flex items-center gap-1 font-bold">
+                            <span className="text-forest flex items-center gap-1 font-bold">
                               مطالعه
                               <ArrowLeft className="w-3 h-3 group-hover:-translate-x-0.5 transition-transform" />
                             </span>

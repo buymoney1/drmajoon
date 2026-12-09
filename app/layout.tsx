@@ -1,20 +1,22 @@
 import type { Metadata } from 'next'
-import { Vazirmatn } from 'next/font/google'
+import localFont from 'next/font/local'
 import { Toaster } from 'sonner'
 import { Providers } from './providers'
 import ConditionalHeader from '@/components/ConditionalHeader'
 import ConditionalFooter from '@/components/ConditionalFooter'
 import './globals.css'
 
-const vazir = Vazirmatn({
-  subsets: ['arabic'],
-  variable: '--font-vazirmatn',
+const vazir = localFont({
+  src: './fonts/Vazir-Variable.woff2',
+  weight: '100 900',
+  variable: '--font-vazir',
   display: 'swap',
+  fallback: ['system-ui', 'sans-serif'],
 })
 
 export const metadata: Metadata = {
-  title: 'نووان | طبیعت، سلامت، زندگی',
-  description: 'سفارش آنلاین معجون‌های گیاهی',
+  title: 'نووان | زیبایی، سلامت، زندگی',
+  description: 'فروشگاه آنلاین محصولات آرایشی و بهداشتی',
 }
 
 export default function RootLayout({

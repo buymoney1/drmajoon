@@ -9,7 +9,6 @@ import {
   ShoppingCart,
   FileText,
   LogOut,
-  FlaskConical,
   FolderTree,
   Leaf,
   Menu,
@@ -23,7 +22,6 @@ const menuItems = [
   { href: '/admin', label: 'داشبورد', icon: LayoutDashboard },
   { href: '/admin/products', label: 'محصولات', icon: Package },
   { href: '/admin/categories', label: 'دسته‌بندی‌ها', icon: FolderTree },
-  { href: '/admin/mix-items', label: 'آیتم‌های معجون', icon: FlaskConical },
   { href: '/admin/orders', label: 'سفارشات', icon: ShoppingCart },
   { href: '/admin/customers', label: 'مشتریان (CRM)', icon: Users },
   { href: '/admin/articles', label: 'مقالات', icon: FileText },
@@ -58,18 +56,18 @@ export default function MobileSidebar() {
       {/* ==================== Top Bar (Mobile) ==================== */}
  {/* ==================== Top Bar (Mobile) ==================== */}
 <header className="lg:hidden fixed top-0 inset-x-0 z-40 px-3 pt-4 pb-3">
-  <div className="bg-white/85 backdrop-blur-xl rounded-full shadow-lg shadow-black/[0.03] px-3 py-2 flex items-center justify-between border border-stone-200/50">
+  <div className="bg-ivory-soft/85 backdrop-blur-xl rounded-full shadow-lg shadow-black/[0.03] px-3 py-2 flex items-center justify-between border border-border-soft/70/50">
     {/* Logo */}
     <Link
       href="/"
       className="flex items-center gap-2.5"
       onClick={() => setIsOpen(false)}
     >
-      <div className="w-9 h-9 bg-gradient-to-br from-[#2C3E35] to-[#3D5147] rounded-xl flex items-center justify-center shadow-sm">
-        <Leaf className="w-4 h-4 text-white" />
+      <div className="w-9 h-9 bg-forest rounded-xl flex items-center justify-center shadow-sm">
+        <Leaf className="w-4 h-4 text-ivory" />
       </div>
       <div className="flex flex-col leading-tight">
-        <span className="font-black text-[11px] text-stone-900">
+        <span className="font-black text-[11px] text-charcoal">
           نووان
         </span>
         <span className="text-[9px] text-stone-400 font-medium">
@@ -81,7 +79,7 @@ export default function MobileSidebar() {
     {/* Menu Toggle */}
     <button
       onClick={() => setIsOpen(true)}
-      className="w-9 h-9 rounded-full bg-emerald-50 hover:bg-emerald-100 flex items-center justify-center text-[#2C3E35] transition-colors active:scale-95"
+      className="w-9 h-9 rounded-full bg-emerald-50 hover:bg-emerald-100 flex items-center justify-center text-forest transition-colors active:scale-95"
       aria-label="منو"
     >
       <Menu className="w-4 h-4" />
@@ -104,7 +102,7 @@ export default function MobileSidebar() {
         }`}
         aria-hidden={!isOpen}
       >
-        <div className="h-full flex flex-col bg-white/95 backdrop-blur-xl rounded-[24px] shadow-2xl shadow-black/10 overflow-hidden">
+        <div className="h-full flex flex-col bg-ivory-soft/95 backdrop-blur-xl rounded-[24px] shadow-2xl shadow-black/10 overflow-hidden">
           {/* Header */}
           <div className="p-4 pb-3 flex items-center justify-between">
             <Link
@@ -112,11 +110,11 @@ export default function MobileSidebar() {
               className="flex items-center gap-3 flex-1"
               onClick={() => setIsOpen(false)}
             >
-              <div className="w-11 h-11 bg-gradient-to-br from-[#2C3E35] to-[#3D5147] rounded-2xl flex items-center justify-center shadow-sm">
-                <Leaf className="w-5 h-5 text-white" />
+              <div className="w-11 h-11 bg-forest rounded-2xl flex items-center justify-center shadow-sm">
+                <Leaf className="w-5 h-5 text-ivory" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="font-black text-sm text-stone-900 leading-tight">
+                <p className="font-black text-sm text-charcoal leading-tight">
                   نووان
                 </p>
                 <p className="text-[10px] text-stone-400 font-medium mt-0.5">
@@ -127,7 +125,7 @@ export default function MobileSidebar() {
 
             <button
               onClick={() => setIsOpen(false)}
-              className="w-9 h-9 rounded-full bg-stone-50 hover:bg-stone-100 flex items-center justify-center text-stone-500 transition-colors active:scale-95 flex-shrink-0"
+              className="w-9 h-9 rounded-full bg-cream/50 hover:bg-cream/70 flex items-center justify-center text-stone-500 transition-colors active:scale-95 flex-shrink-0"
               aria-label="بستن"
             >
               <X className="w-4 h-4" />
@@ -154,12 +152,12 @@ export default function MobileSidebar() {
                     onClick={() => setIsOpen(false)}
                     className={`group relative flex items-center gap-3 px-3 py-2.5 rounded-2xl transition-all duration-300 ${
                       isActive
-                        ? 'bg-gradient-to-l from-emerald-50 to-emerald-50/30 shadow-[0_4px_16px_-6px_rgba(44,62,53,0.18)]'
-                        : 'hover:bg-stone-50/70'
+                        ? 'bg-gradient-to-l from-emerald-50 to-emerald-50/30 shadow-[0_4px_16px_-6px_rgba(38,63,55,0.18)]'
+                        : 'hover:bg-cream/60/70'
                     }`}
                   >
                     <span
-                      className={`absolute right-0 top-1/2 -translate-y-1/2 h-5 w-[3px] rounded-l-full bg-[#2C3E35] transition-all duration-300 ${
+                      className={`absolute right-0 top-1/2 -translate-y-1/2 h-5 w-[3px] rounded-l-full bg-forest transition-all duration-300 ${
                         isActive
                           ? 'opacity-100 scale-y-100'
                           : 'opacity-0 scale-y-0'
@@ -169,15 +167,15 @@ export default function MobileSidebar() {
                     <div
                       className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
                         isActive
-                          ? 'bg-[#2C3E35] shadow-[0_4px_10px_-2px_rgba(44,62,53,0.45)]'
-                          : 'bg-stone-50 group-hover:bg-white group-hover:shadow-sm'
+                          ? 'bg-forest shadow-[0_4px_10px_-2px_rgba(38,63,55,0.45)]'
+                          : 'bg-cream/50 group-hover:bg-ivory-soft group-hover:shadow-sm'
                       }`}
                     >
                       <Icon
                         className={`w-[18px] h-[18px] transition-colors ${
                           isActive
-                            ? 'text-white'
-                            : 'text-stone-500 group-hover:text-[#2C3E35]'
+                            ? 'text-ivory'
+                            : 'text-stone-500 group-hover:text-forest'
                         }`}
                       />
                     </div>
@@ -185,15 +183,15 @@ export default function MobileSidebar() {
                     <span
                       className={`font-bold text-xs transition-colors ${
                         isActive
-                          ? 'text-[#22302A]'
-                          : 'text-stone-600 group-hover:text-[#22302A]'
+                          ? 'text-forest'
+                          : 'text-stone-600 group-hover:text-forest'
                       }`}
                     >
                       {item.label}
                     </span>
 
                     {isActive && (
-                      <ChevronLeft className="w-3.5 h-3.5 text-[#2C3E35] mr-auto" />
+                      <ChevronLeft className="w-3.5 h-3.5 text-forest mr-auto" />
                     )}
                   </Link>
                 )
@@ -206,12 +204,12 @@ export default function MobileSidebar() {
             <form action={logoutAdmin}>
               <button
                 type="submit"
-                className="group w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl bg-red-50/60 hover:bg-red-50 transition-all duration-300"
+                className="group w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl bg-plum-50/60 hover:bg-plum-50 transition-all duration-300"
               >
-                <div className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 bg-white shadow-sm">
-                  <LogOut className="w-[18px] h-[18px] text-red-500" />
+                <div className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 bg-ivory-soft shadow-sm">
+                  <LogOut className="w-[18px] h-[18px] text-burgundy" />
                 </div>
-                <span className="font-bold text-xs text-red-500">
+                <span className="font-bold text-xs text-burgundy">
                   خروج از حساب
                 </span>
               </button>

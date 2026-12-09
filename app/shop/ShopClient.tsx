@@ -87,30 +87,31 @@ export default function ShopClient({
   return (
     <div
       dir="rtl"
-      className="min-h-screen bg-[#EAE0D5] selection:bg-[#2C3E35]/20 selection:text-[#2C3E35] relative"
+      className="min-h-screen bg-ivory selection:bg-burgundy/20 selection:text-charcoal relative"
     >
       {/* ===== Background Texture ===== */}
       <div
-        className="fixed inset-0 pointer-events-none opacity-[0.012]"
+        className="fixed inset-0 pointer-events-none opacity-[0.014]"
         style={{
-          backgroundImage: `radial-gradient(circle at 25% 35%, #2C3E35 1px, transparent 1px),
-                            radial-gradient(circle at 75% 65%, #3D5147 1px, transparent 1px)`,
+          backgroundImage: `radial-gradient(circle at 25% 35%, #263F37 1px, transparent 1px),
+                            radial-gradient(circle at 75% 65%, #563D48 1px, transparent 1px)`,
           backgroundSize: '64px 64px',
         }}
       />
 
       {/* ===== Background Blurs ===== */}
-      <div className="fixed top-0 right-0 w-[60%] h-[60%] bg-[#2C3E35]/[0.04] rounded-full blur-[150px] pointer-events-none -translate-y-1/4 translate-x-1/4" />
-      <div className="fixed bottom-0 left-0 w-[50%] h-[50%] bg-[#604B34]/[0.03] rounded-full blur-[130px] pointer-events-none translate-y-1/4 -translate-x-1/4" />
+      <div className="fixed top-0 right-0 w-[60%] h-[60%] bg-forest/[0.045] rounded-full blur-[150px] pointer-events-none -translate-y-1/4 translate-x-1/4" />
+      <div className="fixed bottom-0 left-0 w-[50%] h-[50%] bg-burgundy/[0.035] rounded-full blur-[130px] pointer-events-none translate-y-1/4 -translate-x-1/4" />
 
       {/* ==================== Hero (Compact) ==================== */}
-      <section className="pt-5 sm:pt-8 pb-3 sm:pb-5 px-4">
+      <section className="pt-6 sm:pt-9 pb-3 sm:pb-5 px-4">
         <div className="max-w-6xl mx-auto text-center">
-          <h1 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-stone-900 mb-2 sm:mb-3 leading-[1.15] tracking-tight">
+          <span className="eyebrow inline-block text-[9px] text-gold-dark mb-2">COLLECTION</span>
+          <h1 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-charcoal mb-2 sm:mb-3 leading-[1.15] tracking-tight">
             فروشگاه{' '}
             <span className="relative inline-block">
-              <span className="relative z-10 text-[#2C3E35]">نووان</span>
-              <DecorativeLine className="absolute -bottom-1 sm:-bottom-2 right-0 text-[#2C3E35] w-16 sm:w-20" />
+              <span className="relative z-10 text-burgundy">نووان</span>
+              <DecorativeLine className="absolute -bottom-1 sm:-bottom-2 right-0 text-gold w-16 sm:w-20" />
             </span>
           </h1>
 
@@ -123,22 +124,22 @@ export default function ShopClient({
       {/* ==================== Search + Sort Bar (Compact) ==================== */}
       <section className="px-4 pb-3 sm:pb-4">
         <div className="max-w-6xl mx-auto">
-          <div className="bg-white/85 backdrop-blur-xl rounded-[18px] sm:rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-1.5 sm:p-2 flex flex-row items-center gap-1.5 sm:gap-2">
+          <div className="bg-ivory-soft/85 backdrop-blur-xl rounded-[18px] sm:rounded-full border border-border-soft/70 shadow-[0_10px_30px_-24px_rgba(41,39,39,0.3)] p-1.5 sm:p-2 flex flex-row items-center gap-1.5 sm:gap-2">
             {/* Search */}
             <div className="relative flex-1 min-w-0">
-              <Search className="absolute right-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 sm:w-4 sm:h-4 text-stone-400 pointer-events-none" />
+              <Search className="absolute right-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold-dark pointer-events-none" />
               <input
                 type="text"
                 placeholder="جستجو..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full h-10 sm:h-11 pr-10 sm:pr-11 pl-9 sm:pl-11 bg-stone-50/70 rounded-full text-xs sm:text-sm outline-none placeholder:text-stone-300 text-stone-700 transition-all focus:bg-white focus:shadow-sm"
+                className="w-full h-10 sm:h-11 pr-10 sm:pr-11 pl-9 sm:pl-11 bg-cream/50 rounded-full text-xs sm:text-sm outline-none placeholder:text-stone-400 text-charcoal transition-all focus:bg-ivory focus:ring-2 focus:ring-gold/25"
               />
               {search && (
                 <button
                   type="button"
                   onClick={() => setSearch('')}
-                  className="absolute left-2.5 top-1/2 -translate-y-1/2 p-1 text-stone-400 hover:text-red-400 hover:bg-red-50 rounded-full transition-colors"
+                  className="absolute left-2.5 top-1/2 -translate-y-1/2 p-1 text-stone-400 hover:text-burgundy hover:bg-plum-50 rounded-full transition-colors"
                   aria-label="پاک کردن"
                 >
                   <X className="w-3 h-3" />
@@ -148,11 +149,11 @@ export default function ShopClient({
 
             {/* Sort */}
             <div className="relative flex-shrink-0">
-              <ArrowUpDown className="absolute right-3 top-1/2 -translate-y-1/2 w-3 h-3 text-stone-400 pointer-events-none hidden sm:block" />
+              <ArrowUpDown className="absolute right-3 top-1/2 -translate-y-1/2 w-3 h-3 text-gold-dark pointer-events-none hidden sm:block" />
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as any)}
-                className="appearance-none h-10 sm:h-11 pr-3.5 sm:pr-10 pl-7 sm:pl-4 bg-stone-50/70 hover:bg-stone-100 rounded-full text-[10px] sm:text-xs font-bold text-stone-600 outline-none cursor-pointer transition-colors"
+                className="appearance-none h-10 sm:h-11 pr-3.5 sm:pr-10 pl-7 sm:pl-4 bg-cream/50 hover:bg-cream rounded-full text-[10px] sm:text-xs font-bold text-stone-600 outline-none cursor-pointer transition-colors"
               >
                 <option value="newest">جدیدترین</option>
                 <option value="cheapest">ارزان‌ترین</option>
@@ -173,8 +174,8 @@ export default function ShopClient({
               onClick={() => setSelectedCategory(null)}
               className={`flex-shrink-0 inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-[10px] sm:text-[11px] font-bold transition-all duration-300 whitespace-nowrap ${
                 !selectedCategory
-                  ? 'bg-[#2C3E35] text-white shadow-[0_4px_12px_-4px_rgba(44,62,53,0.4)]'
-                  : 'bg-white/85 backdrop-blur-sm text-stone-500 hover:bg-white hover:text-[#2C3E35] shadow-sm'
+                  ? 'bg-forest text-ivory shadow-[0_8px_18px_-10px_rgba(38,63,55,0.9)]'
+                  : 'bg-ivory-soft/85 backdrop-blur-sm text-stone-500 hover:bg-ivory hover:text-burgundy border border-border-soft/60 shadow-sm'
               }`}
             >
               <Hash className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
@@ -200,8 +201,8 @@ export default function ShopClient({
                   onClick={() => setSelectedCategory(cat)}
                   className={`flex-shrink-0 inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-[10px] sm:text-[11px] font-bold transition-all duration-300 whitespace-nowrap ${
                     isActive
-                      ? 'bg-[#2C3E35] text-white shadow-[0_4px_12px_-4px_rgba(44,62,53,0.4)]'
-                      : 'bg-white/85 backdrop-blur-sm text-stone-500 hover:bg-white hover:text-[#2C3E35] shadow-sm'
+                      ? 'bg-forest text-ivory shadow-[0_8px_18px_-10px_rgba(38,63,55,0.9)]'
+                      : 'bg-ivory-soft/85 backdrop-blur-sm text-stone-500 hover:bg-ivory hover:text-burgundy border border-border-soft/60 shadow-sm'
                   }`}
                 >
                   {cat}
@@ -222,7 +223,7 @@ export default function ShopClient({
             {selectedCategory && (
               <button
                 onClick={() => setSelectedCategory(null)}
-                className="flex-shrink-0 inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-full text-[10px] font-bold text-red-400 hover:text-red-500 bg-red-50/70 hover:bg-red-50 transition-colors whitespace-nowrap"
+                className="flex-shrink-0 inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-full text-[10px] font-bold text-burgundy hover:text-burgundy-dark bg-plum-50 hover:bg-plum-100 transition-colors whitespace-nowrap"
               >
                 <X className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
                 پاک کردن
@@ -252,7 +253,7 @@ export default function ShopClient({
                     setSearch('')
                     setSelectedCategory(null)
                   }}
-                  className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold text-[#2C3E35] hover:text-[#22302A] bg-emerald-50 hover:bg-emerald-100 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full transition-all"
+                  className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold text-forest hover:text-ivory bg-emerald-50 hover:bg-forest px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full transition-all"
                 >
                   <X className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                   پاک کردن فیلترها
@@ -274,12 +275,12 @@ export default function ShopClient({
                 {hasActiveFilter && (
                   <div className="flex items-center gap-1.5 flex-wrap justify-end">
                     {selectedCategory && (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#2C3E35] bg-emerald-50 px-2 py-0.5 sm:py-1 rounded-full">
+                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-burgundy bg-plum-50 px-2 py-0.5 sm:py-1 rounded-full">
                         <Hash className="w-2.5 h-2.5" />
                         {selectedCategory}
                         <button
                           onClick={() => setSelectedCategory(null)}
-                          className="hover:text-red-400 transition-colors"
+                          className="hover:text-burgundy transition-colors"
                         >
                           <X className="w-2.5 h-2.5" />
                         </button>
@@ -290,7 +291,7 @@ export default function ShopClient({
                         "{search}"
                         <button
                           onClick={() => setSearch('')}
-                          className="hover:text-red-400 transition-colors"
+                          className="hover:text-burgundy transition-colors"
                         >
                           <X className="w-2.5 h-2.5" />
                         </button>

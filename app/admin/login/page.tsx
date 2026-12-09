@@ -61,36 +61,36 @@ export default function AdminLogin() {
   return (
     <div
       dir="rtl"
-      className="min-h-screen flex items-center justify-center bg-[#EAE0D5] p-4 relative overflow-hidden selection:bg-[#2C3E35]/20"
+      className="min-h-screen flex items-center justify-center bg-ivory p-4 relative overflow-hidden selection:bg-burgundy/20"
     >
       {/* ===== Background Texture ===== */}
       <div
         className="fixed inset-0 pointer-events-none opacity-[0.012]"
         style={{
-          backgroundImage: `radial-gradient(circle at 25% 35%, #2C3E35 1px, transparent 1px),
-                            radial-gradient(circle at 75% 65%, #3D5147 1px, transparent 1px)`,
+          backgroundImage: `radial-gradient(circle at 25% 35%, #263F37 1px, transparent 1px),
+                            radial-gradient(circle at 75% 65%, #563D48 1px, transparent 1px)`,
           backgroundSize: '64px 64px',
         }}
       />
 
       {/* ===== Background Blurs ===== */}
-      <div className="fixed top-0 right-0 w-[60%] h-[60%] bg-[#2C3E35]/[0.04] rounded-full blur-[150px] pointer-events-none -translate-y-1/4 translate-x-1/4" />
-      <div className="fixed bottom-0 left-0 w-[50%] h-[50%] bg-[#604B34]/[0.03] rounded-full blur-[130px] pointer-events-none translate-y-1/4 -translate-x-1/4" />
+      <div className="fixed top-0 right-0 w-[60%] h-[60%] bg-forest/[0.045] rounded-full blur-[150px] pointer-events-none -translate-y-1/4 translate-x-1/4" />
+      <div className="fixed bottom-0 left-0 w-[50%] h-[50%] bg-burgundy/[0.035] rounded-full blur-[130px] pointer-events-none translate-y-1/4 -translate-x-1/4" />
 
       {/* ===== Card ===== */}
-      <div className="relative bg-white/85 backdrop-blur-xl rounded-[28px] shadow-[0_8px_30px_rgb(0,0,0,0.04)] w-full max-w-md p-6 sm:p-8 z-10">
+      <div className="relative bg-ivory-soft/85 backdrop-blur-xl rounded-[28px] shadow-[0_18px_50px_-34px_rgba(41,39,39,0.3)] w-full max-w-md p-6 sm:p-8 z-10">
         {/* Header */}
         <div className="text-center mb-7 relative">
           <div className="relative inline-block mb-4">
-            <div className="w-16 h-16 bg-gradient-to-br from-emerald-50 to-emerald-100/50 rounded-2xl flex items-center justify-center mx-auto shadow-sm">
-              <Leaf className="w-7 h-7 text-[#2C3E35]" />
+            <div className="w-16 h-16 bg-cream/70 rounded-2xl flex items-center justify-center mx-auto shadow-sm">
+              <Leaf className="w-7 h-7 text-forest" />
             </div>
             <DecorativeCircle
               size={24}
-              className="absolute -top-2 -right-3 text-[#604B34]/50"
+              className="absolute -top-2 -right-3 text-[#B69A70]/50"
             />
           </div>
-          <h1 className="text-xl sm:text-2xl font-black text-stone-900 mb-1">
+          <h1 className="text-xl sm:text-2xl font-black text-charcoal mb-1">
             ورود به پنل مدیریت
           </h1>
           <p className="text-[11px] text-stone-400 font-medium">
@@ -111,7 +111,7 @@ export default function AdminLogin() {
                 type="text"
                 required
                 placeholder="admin"
-                className="w-full h-11 pr-10 pl-4 bg-stone-50/70 rounded-2xl text-xs outline-none placeholder:text-stone-300 text-stone-700 transition-all focus:bg-white focus:shadow-sm"
+                className="w-full h-11 pr-10 pl-4 bg-cream/45 rounded-2xl text-xs outline-none placeholder:text-stone-300 text-stone-700 transition-all focus:bg-ivory-soft focus:shadow-sm"
                 dir="ltr"
               />
             </div>
@@ -129,7 +129,7 @@ export default function AdminLogin() {
                 type="password"
                 required
                 placeholder="••••••••"
-                className="w-full h-11 pr-10 pl-4 bg-stone-50/70 rounded-2xl text-xs outline-none placeholder:text-stone-300 text-stone-700 transition-all focus:bg-white focus:shadow-sm"
+                className="w-full h-11 pr-10 pl-4 bg-cream/45 rounded-2xl text-xs outline-none placeholder:text-stone-300 text-stone-700 transition-all focus:bg-ivory-soft focus:shadow-sm"
                 dir="ltr"
               />
             </div>
@@ -137,7 +137,7 @@ export default function AdminLogin() {
 
           {/* Error */}
           {error && (
-            <div className="bg-red-50 text-red-600 text-[11px] font-bold p-3 rounded-2xl text-center">
+            <div className="bg-plum-50 text-burgundy text-[11px] font-bold p-3 rounded-2xl text-center">
               {error}
             </div>
           )}
@@ -146,7 +146,7 @@ export default function AdminLogin() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="group relative w-full overflow-hidden text-white py-3.5 rounded-2xl font-bold text-xs flex items-center justify-center gap-2 transition-all active:scale-[0.98] bg-gradient-to-r from-[#3D5147] to-[#2C3E35] shadow-[0_8px_20px_-8px_rgba(44,62,53,0.6)] hover:shadow-[0_10px_25px_-8px_rgba(44,62,53,0.7)] disabled:opacity-70 mt-2"
+            className="group relative w-full overflow-hidden text-ivory py-3.5 rounded-2xl font-bold text-xs flex items-center justify-center gap-2 transition-all active:scale-[0.98] bg-forest hover:bg-burgundy shadow-[0_8px_20px_-8px_rgba(38,63,55,0.6)] hover:shadow-[0_10px_25px_-8px_rgba(38,63,55,0.7)] disabled:opacity-70 mt-2"
           >
             {isSubmitting ? (
               <>
@@ -164,7 +164,7 @@ export default function AdminLogin() {
         </form>
 
         {/* Footer note */}
-        <div className="mt-6 pt-5 border-t border-stone-100 flex items-center justify-center gap-1.5 text-[10px] text-stone-400 font-medium">
+        <div className="mt-6 pt-5 border-t border-border-soft/60 flex items-center justify-center gap-1.5 text-[10px] text-stone-400 font-medium">
           <Lock className="w-3 h-3" />
           ورود شما امن و رمزنگاری شده است
         </div>

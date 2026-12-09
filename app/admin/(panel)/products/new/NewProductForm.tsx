@@ -89,18 +89,18 @@ function ImageField({
   return (
     <div>
       <label className="block text-[11px] font-bold text-stone-600 mb-2">
-        تصویر محصول <span className="text-red-500">*</span>
+        تصویر محصول <span className="text-burgundy">*</span>
       </label>
 
       {/* Mode Toggle */}
       <div className="flex items-center gap-2 mb-3">
-        <div className="inline-flex bg-stone-100/80 p-1 rounded-full">
+        <div className="inline-flex bg-cream/70/80 p-1 rounded-full">
           <button
             type="button"
             onClick={() => setMode('picker')}
             className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[10px] font-bold transition-all ${
               mode === 'picker'
-                ? 'bg-white text-[#2C3E35] shadow-sm'
+                ? 'bg-ivory-soft text-forest shadow-sm'
                 : 'text-stone-500 hover:text-stone-700'
             }`}
           >
@@ -112,7 +112,7 @@ function ImageField({
             onClick={() => setMode('url')}
             className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[10px] font-bold transition-all ${
               mode === 'url'
-                ? 'bg-white text-[#2C3E35] shadow-sm'
+                ? 'bg-ivory-soft text-forest shadow-sm'
                 : 'text-stone-500 hover:text-stone-700'
             }`}
           >
@@ -127,13 +127,13 @@ function ImageField({
         <button
           type="button"
           onClick={() => setIsPickerOpen(true)}
-          className="group w-full flex items-center gap-3 p-3.5 bg-stone-50/70 hover:bg-emerald-50/60 rounded-2xl transition-all active:scale-[0.99] text-right"
+          className="group w-full flex items-center gap-3 p-3.5 bg-cream/45 hover:bg-emerald-50/60 rounded-2xl transition-all active:scale-[0.99] text-right"
         >
-          <div className="w-11 h-11 bg-gradient-to-br from-emerald-50 to-emerald-100/50 rounded-2xl flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-105 shadow-sm">
-            <FolderOpen className="w-5 h-5 text-[#2C3E35]" />
+          <div className="w-11 h-11 bg-cream/70 rounded-2xl flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-105 shadow-sm">
+            <FolderOpen className="w-5 h-5 text-forest" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="font-bold text-xs text-stone-800 mb-0.5 group-hover:text-[#2C3E35] transition-colors">
+            <p className="font-bold text-xs text-charcoal mb-0.5 group-hover:text-forest transition-colors">
               انتخاب از کتابخانه رسانه
             </p>
             <p className="text-[10px] text-stone-400 font-medium">
@@ -143,7 +143,7 @@ function ImageField({
             </p>
           </div>
           {value && (
-            <div className="flex items-center gap-1 text-[10px] font-bold text-[#2C3E35] bg-white px-2.5 py-1.5 rounded-full shadow-sm flex-shrink-0">
+            <div className="flex items-center gap-1 text-[10px] font-bold text-forest bg-ivory-soft px-2.5 py-1.5 rounded-full shadow-sm flex-shrink-0">
               <Check className="w-3 h-3" strokeWidth={3} />
               انتخاب شده
             </div>
@@ -160,14 +160,14 @@ function ImageField({
             value={value}
             onChange={(e) => onChange(e.target.value)}
             placeholder="https://example.com/image.jpg"
-            className="w-full h-11 pr-10 pl-10 bg-stone-50/70 rounded-2xl text-xs outline-none placeholder:text-stone-300 text-stone-700 transition-all focus:bg-white focus:shadow-sm font-mono"
+            className="w-full h-11 pr-10 pl-10 bg-cream/45 rounded-2xl text-xs outline-none placeholder:text-stone-300 text-stone-700 transition-all focus:bg-ivory-soft focus:shadow-sm font-mono"
             dir="ltr"
           />
           {value && (
             <button
               type="button"
               onClick={() => onChange('')}
-              className="absolute left-3 top-1/2 -translate-y-1/2 p-1 text-stone-400 hover:text-red-400 transition-colors"
+              className="absolute left-3 top-1/2 -translate-y-1/2 p-1 text-stone-400 hover:text-burgundy transition-colors"
               aria-label="پاک کردن"
             >
               <X className="w-3 h-3" />
@@ -181,7 +181,7 @@ function ImageField({
 
       {/* Preview */}
       {value && (
-        <div className="mt-4 relative w-full h-48 sm:h-56 rounded-[20px] overflow-hidden bg-stone-100 shadow-sm group">
+        <div className="mt-4 relative w-full h-48 sm:h-56 rounded-[20px] overflow-hidden bg-cream/70 shadow-sm group">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={value}
@@ -194,7 +194,7 @@ function ImageField({
           <button
             type="button"
             onClick={() => onChange('')}
-            className="absolute top-2.5 left-2.5 w-7 h-7 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center text-red-500 hover:bg-white transition-all shadow-sm"
+            className="absolute top-2.5 left-2.5 w-7 h-7 rounded-full bg-ivory-soft/90 backdrop-blur-md flex items-center justify-center text-burgundy hover:bg-ivory-soft transition-all shadow-sm"
             title="حذف تصویر"
           >
             <X className="w-3.5 h-3.5" />
@@ -203,7 +203,7 @@ function ImageField({
       )}
 
       <div className="flex items-center gap-2 mt-3 text-[10px] text-stone-400 font-medium">
-        <Sparkles className="w-3 h-3 text-[#604B34]" />
+        <Sparkles className="w-3 h-3 text-[#B69A70]" />
         <span>
           {mode === 'picker'
             ? 'برای انتخاب تصویر، دکمه بالا را بزنید و از کتابخانه انتخاب کنید'
@@ -268,7 +268,7 @@ export default function NewProductForm({
       <div className="flex items-center gap-3 mb-6 sm:mb-8">
         <Link
           href="/admin/products"
-          className="w-9 h-9 rounded-full bg-white/70 backdrop-blur-sm flex items-center justify-center text-stone-500 hover:text-[#2C3E35] hover:bg-white transition-all shadow-sm"
+          className="w-9 h-9 rounded-full bg-ivory-soft/70 backdrop-blur-sm flex items-center justify-center text-stone-500 hover:text-forest hover:bg-ivory-soft transition-all shadow-sm"
           title="بازگشت"
         >
           <ArrowRight className="w-4 h-4" />
@@ -277,15 +277,15 @@ export default function NewProductForm({
         <div className="flex items-center gap-3 flex-1">
           <div className="relative">
             <div className="w-11 h-11 bg-emerald-50 rounded-2xl flex items-center justify-center shadow-sm">
-              <Package className="w-5 h-5 text-[#2C3E35]" />
+              <Package className="w-5 h-5 text-forest" />
             </div>
             <DecorativeCircle
               size={20}
-              className="absolute -top-1.5 -right-2 text-[#604B34]/60"
+              className="absolute -top-1.5 -right-2 text-[#B69A70]/60"
             />
           </div>
           <div>
-            <h1 className="text-xl sm:text-2xl font-black text-stone-900">
+            <h1 className="text-xl sm:text-2xl font-black text-charcoal">
               افزودن محصول جدید
             </h1>
             <p className="text-[11px] sm:text-xs text-stone-400 font-medium">
@@ -297,22 +297,22 @@ export default function NewProductForm({
 
       <form action={handleSubmit} className="space-y-4 sm:space-y-5">
         {/* Main Info */}
-        <div className="bg-white/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 sm:p-6 space-y-5">
-          <h2 className="font-black text-sm text-stone-800 pb-3 border-b border-stone-100 flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#604B34]" />
+        <div className="bg-ivory-soft/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 sm:p-6 space-y-5">
+          <h2 className="font-black text-sm text-charcoal pb-3 border-b border-border-soft/60 flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#B69A70]" />
             اطلاعات اصلی
           </h2>
 
           <div>
             <label className="block text-[11px] font-bold text-stone-600 mb-2">
-              نام محصول <span className="text-red-500">*</span>
+              نام محصول <span className="text-burgundy">*</span>
             </label>
             <input
               name="name"
               type="text"
               required
               placeholder="مثلاً: قارچ جاودان"
-              className="w-full h-11 px-4 bg-stone-50/70 rounded-2xl text-xs outline-none placeholder:text-stone-300 text-stone-700 transition-all focus:bg-white focus:shadow-sm"
+              className="w-full h-11 px-4 bg-cream/45 rounded-2xl text-xs outline-none placeholder:text-stone-300 text-stone-700 transition-all focus:bg-ivory-soft focus:shadow-sm"
             />
           </div>
 
@@ -324,14 +324,14 @@ export default function NewProductForm({
               name="description"
               rows={4}
               placeholder="توضیحات کامل محصول..."
-              className="w-full px-4 py-3 bg-stone-50/70 rounded-2xl text-xs outline-none placeholder:text-stone-300 text-stone-700 transition-all focus:bg-white focus:shadow-sm resize-none leading-relaxed"
+              className="w-full px-4 py-3 bg-cream/45 rounded-2xl text-xs outline-none placeholder:text-stone-300 text-stone-700 transition-all focus:bg-ivory-soft focus:shadow-sm resize-none leading-relaxed"
             />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
             <div>
               <label className="block text-[11px] font-bold text-stone-600 mb-2">
-                قیمت (تومان) <span className="text-red-500">*</span>
+                قیمت (تومان) <span className="text-burgundy">*</span>
               </label>
               <input
                 name="price"
@@ -339,11 +339,11 @@ export default function NewProductForm({
                 required
                 min={0}
                 placeholder="1500000"
-                className="w-full h-11 px-4 bg-stone-50/70 rounded-2xl text-xs outline-none placeholder:text-stone-300 text-stone-700 transition-all focus:bg-white focus:shadow-sm font-mono tracking-wider"
+                className="w-full h-11 px-4 bg-cream/45 rounded-2xl text-xs outline-none placeholder:text-stone-300 text-stone-700 transition-all focus:bg-ivory-soft focus:shadow-sm font-mono tracking-wider"
                 dir="ltr"
               />
               <div className="flex items-start gap-1.5 mt-2 text-[10px] text-amber-700 bg-amber-50/70 rounded-xl p-2.5">
-                <Sparkles className="w-3 h-3 text-[#604B34] flex-shrink-0 mt-0.5" />
+                <Sparkles className="w-3 h-3 text-[#B69A70] flex-shrink-0 mt-0.5" />
                 <span className="font-medium leading-relaxed">
                   قیمت را برای <b>۱ کیلوگرم</b> وارد کنید. قیمت نهایی بر اساس
                   وزن انتخابی کاربر محاسبه می‌شود.
@@ -353,12 +353,12 @@ export default function NewProductForm({
 
             <div>
               <label className="block text-[11px] font-bold text-stone-600 mb-2">
-                دسته‌بندی <span className="text-red-500">*</span>
+                دسته‌بندی <span className="text-burgundy">*</span>
               </label>
               <select
                 name="category"
                 required
-                className="w-full h-11 px-4 bg-stone-50/70 rounded-2xl text-xs outline-none text-stone-700 transition-all focus:bg-white focus:shadow-sm cursor-pointer appearance-none"
+                className="w-full h-11 px-4 bg-cream/45 rounded-2xl text-xs outline-none text-stone-700 transition-all focus:bg-ivory-soft focus:shadow-sm cursor-pointer appearance-none"
               >
                 <option value="">انتخاب کنید...</option>
                 {categories.map((cat) => (
@@ -387,9 +387,9 @@ export default function NewProductForm({
         </div>
 
         {/* Image */}
-        <div className="bg-white/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 sm:p-6">
-          <h2 className="font-black text-sm text-stone-800 pb-3 border-b border-stone-100 mb-5 flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#604B34]" />
+        <div className="bg-ivory-soft/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 sm:p-6">
+          <h2 className="font-black text-sm text-charcoal pb-3 border-b border-border-soft/60 mb-5 flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#B69A70]" />
             تصویر محصول
           </h2>
 
@@ -401,7 +401,7 @@ export default function NewProductForm({
           <button
             type="submit"
             disabled={isSubmitting || categories.length === 0 || !imageUrl}
-            className="group relative inline-flex items-center gap-2 overflow-hidden text-white px-6 py-3 rounded-full text-xs font-bold transition-all active:scale-[0.98] bg-gradient-to-r from-[#3D5147] to-[#2C3E35] shadow-[0_8px_20px_-8px_rgba(44,62,53,0.6)] hover:shadow-[0_10px_25px_-8px_rgba(44,62,53,0.7)] disabled:opacity-50 disabled:cursor-not-allowed"
+            className="group relative inline-flex items-center gap-2 overflow-hidden text-ivory px-6 py-3 rounded-full text-xs font-bold transition-all active:scale-[0.98] bg-forest hover:bg-burgundy shadow-[0_8px_20px_-8px_rgba(38,63,55,0.6)] hover:shadow-[0_10px_25px_-8px_rgba(38,63,55,0.7)] disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isSubmitting ? (
               <>
@@ -419,7 +419,7 @@ export default function NewProductForm({
 
           <Link
             href="/admin/products"
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-bold text-stone-500 hover:text-stone-700 hover:bg-stone-100 transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-bold text-stone-500 hover:text-stone-700 hover:bg-cream/70 transition-colors"
           >
             انصراف
           </Link>

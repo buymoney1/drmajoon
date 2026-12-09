@@ -103,23 +103,23 @@ export default function MediaPicker({
       dir="rtl"
     >
       <div
-        className="bg-white rounded-[24px] shadow-2xl shadow-black/20 max-w-4xl w-full max-h-[85vh] overflow-hidden flex flex-col animate-in zoom-in-95 duration-200"
+        className="bg-ivory-soft rounded-[24px] shadow-2xl shadow-black/20 max-w-4xl w-full max-h-[85vh] overflow-hidden flex flex-col animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="p-5 border-b border-stone-100 flex items-center justify-between gap-3 bg-white">
+        <div className="p-5 border-b border-border-soft/60 flex items-center justify-between gap-3 bg-ivory-soft">
           <div className="flex items-center gap-3">
             <div className="relative">
               <div className="w-10 h-10 bg-emerald-50 rounded-2xl flex items-center justify-center shadow-sm">
-                <ImageIcon className="w-4 h-4 text-[#2C3E35]" />
+                <ImageIcon className="w-4 h-4 text-forest" />
               </div>
               <DecorativeCircle
                 size={16}
-                className="absolute -top-1 -right-1.5 text-[#604B34]/60"
+                className="absolute -top-1 -right-1.5 text-[#B69A70]/60"
               />
             </div>
             <div>
-              <h3 className="font-black text-sm text-stone-900">
+              <h3 className="font-black text-sm text-charcoal">
                 کتابخانه رسانه
               </h3>
               <p className="text-[10px] text-stone-400 font-medium mt-0.5">
@@ -131,7 +131,7 @@ export default function MediaPicker({
           <button
             type="button"
             onClick={onClose}
-            className="w-9 h-9 rounded-full bg-stone-50 hover:bg-stone-100 flex items-center justify-center text-stone-500 transition-colors active:scale-95"
+            className="w-9 h-9 rounded-full bg-cream/50 hover:bg-cream/70 flex items-center justify-center text-stone-500 transition-colors active:scale-95"
             aria-label="بستن"
           >
             <X className="w-4 h-4" />
@@ -148,13 +148,13 @@ export default function MediaPicker({
                 placeholder="جستجو در نام فایل..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full h-10 pr-10 pl-4 bg-stone-50/70 rounded-2xl text-xs outline-none placeholder:text-stone-300 text-stone-700 transition-all focus:bg-white focus:shadow-sm"
+                className="w-full h-10 pr-10 pl-4 bg-cream/45 rounded-2xl text-xs outline-none placeholder:text-stone-300 text-stone-700 transition-all focus:bg-ivory-soft focus:shadow-sm"
               />
               {search && (
                 <button
                   type="button"
                   onClick={() => setSearch('')}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 p-1 text-stone-400 hover:text-red-400 transition-colors"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 p-1 text-stone-400 hover:text-burgundy transition-colors"
                 >
                   <X className="w-3 h-3" />
                 </button>
@@ -167,7 +167,7 @@ export default function MediaPicker({
         <div className="flex-1 overflow-y-auto scrollbar-hide p-5">
           {media.length === 0 ? (
             <div className="text-center py-16">
-              <div className="w-16 h-16 bg-stone-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-cream/70 rounded-2xl flex items-center justify-center mx-auto mb-4">
                 <ImageIcon className="w-6 h-6 text-stone-300" />
               </div>
               <p className="text-xs text-stone-400 font-medium">
@@ -176,7 +176,7 @@ export default function MediaPicker({
             </div>
           ) : filtered.length === 0 ? (
             <div className="text-center py-16">
-              <div className="w-16 h-16 bg-stone-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-cream/70 rounded-2xl flex items-center justify-center mx-auto mb-4">
                 <Search className="w-6 h-6 text-stone-300" />
               </div>
               <p className="text-xs text-stone-400 font-medium">
@@ -194,8 +194,8 @@ export default function MediaPicker({
                     onClick={() => onSelect(item.url)}
                     className={`group relative aspect-square rounded-2xl overflow-hidden transition-all duration-300 ${
                       isSelected
-                        ? 'ring-2 ring-[#2C3E35] ring-offset-2 shadow-[0_8px_20px_-8px_rgba(44,62,53,0.4)]'
-                        : 'hover:shadow-[0_8px_20px_-8px_rgba(44,62,53,0.2)]'
+                        ? 'ring-2 ring-[#263F37] ring-offset-2 shadow-[0_8px_20px_-8px_rgba(38,63,55,0.4)]'
+                        : 'hover:shadow-[0_8px_20px_-8px_rgba(38,63,55,0.2)]'
                     }`}
                   >
                     <Image
@@ -216,16 +216,16 @@ export default function MediaPicker({
                     />
 
                     {isSelected && (
-                      <div className="absolute top-2 right-2 w-6 h-6 bg-[#2C3E35] rounded-full flex items-center justify-center shadow-lg shadow-emerald-900/40">
+                      <div className="absolute top-2 right-2 w-6 h-6 bg-forest rounded-full flex items-center justify-center shadow-lg shadow-emerald-900/40">
                         <Check
-                          className="w-3.5 h-3.5 text-white"
+                          className="w-3.5 h-3.5 text-ivory"
                           strokeWidth={3}
                         />
                       </div>
                     )}
 
                     <div className="absolute bottom-2 inset-x-2">
-                      <p className="text-[9px] font-bold text-white truncate text-right">
+                      <p className="text-[9px] font-bold text-ivory truncate text-right">
                         {item.originalName}
                       </p>
                     </div>
@@ -237,13 +237,13 @@ export default function MediaPicker({
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-stone-100 bg-stone-50/50 flex items-center justify-between">
+        <div className="p-4 border-t border-border-soft/60 bg-cream/50/50 flex items-center justify-between">
           <div className="flex items-center gap-2 text-[10px] text-stone-400 font-medium">
-            <Sparkles className="w-3 h-3 text-[#604B34]" />
+            <Sparkles className="w-3 h-3 text-[#B69A70]" />
             برای انتخاب، روی تصویر کلیک کنید
           </div>
           {selectedUrl && (
-            <div className="flex items-center gap-1.5 text-[10px] font-bold text-[#2C3E35] bg-emerald-50 px-2.5 py-1 rounded-full">
+            <div className="flex items-center gap-1.5 text-[10px] font-bold text-forest bg-emerald-50 px-2.5 py-1 rounded-full">
               <Check className="w-3 h-3" strokeWidth={3} />
               تصویر انتخاب شده
             </div>

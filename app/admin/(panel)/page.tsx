@@ -5,7 +5,6 @@ import {
   FileText,
   ShoppingCart,
   TrendingUp,
-  FlaskConical,
   FolderTree,
   ArrowUpRight,
   Clock,
@@ -64,15 +63,15 @@ function StatusCard({
   value: number
 }) {
   return (
-    <div className="bg-white/85 backdrop-blur-xl rounded-[20px] shadow-[0_4px_20px_-8px_rgba(0,0,0,0.05)] p-4 flex items-center gap-3.5 transition-all hover:-translate-y-0.5 hover:shadow-[0_8px_30px_-10px_rgba(44,62,53,0.12)]">
+    <div className="bg-ivory-soft/85 backdrop-blur-xl rounded-[20px] shadow-[0_4px_20px_-8px_rgba(0,0,0,0.05)] p-4 flex items-center gap-3.5 transition-all hover:-translate-y-0.5 hover:shadow-[0_8px_30px_-10px_rgba(38,63,55,0.12)]">
       <div className="w-11 h-11 bg-emerald-50 rounded-2xl flex items-center justify-center flex-shrink-0">
-        <Icon className="w-5 h-5 text-[#2C3E35]" />
+        <Icon className="w-5 h-5 text-forest" />
       </div>
       <div className="flex-1 min-w-0">
         <p className="text-[11px] text-stone-400 font-medium mb-0.5">
           {label}
         </p>
-        <p className="text-lg font-black text-stone-800">
+        <p className="text-lg font-black text-charcoal">
           {value.toLocaleString('fa-IR')}
         </p>
       </div>
@@ -89,7 +88,7 @@ function OrderStatusBadge({ status }: { status: string }) {
     },
     PAID: {
       label: 'پرداخت شده',
-      className: 'bg-emerald-50 text-[#2C3E35]',
+      className: 'bg-emerald-50 text-forest',
     },
     SHIPPED: {
       label: 'ارسال شده',
@@ -97,7 +96,7 @@ function OrderStatusBadge({ status }: { status: string }) {
     },
     DELIVERED: {
       label: 'تحویل داده شده',
-      className: 'bg-stone-100 text-stone-600',
+      className: 'bg-cream/70 text-stone-600',
     },
   }
   const info = map[status] || map.PENDING
@@ -116,7 +115,6 @@ export default async function AdminDashboard() {
     productsCount,
     ordersCount,
     articlesCount,
-    mixItemsCount,
     categoriesCount,
     pendingOrders,
     paidOrders,
@@ -127,7 +125,6 @@ export default async function AdminDashboard() {
     prisma.product.count(),
     prisma.order.count(),
     prisma.article.count(),
-    prisma.mixItem.count(),
     prisma.category.count(),
     prisma.order.count({ where: { status: 'PENDING' } }),
     prisma.order.count({ where: { status: 'PAID' } }),
@@ -156,12 +153,6 @@ export default async function AdminDashboard() {
       href: '/admin/categories',
     },
     {
-      label: 'آیتم‌های معجون',
-      value: mixItemsCount,
-      icon: FlaskConical,
-      href: '/admin/mix-items',
-    },
-    {
       label: 'کل سفارشات',
       value: ordersCount,
       icon: ShoppingCart,
@@ -182,9 +173,9 @@ export default async function AdminDashboard() {
         <div className="flex items-center gap-3 mb-2">
           <DecorativeCircle
             size={22}
-            className="text-[#604B34]/60 hidden sm:block"
+            className="text-[#B69A70]/60 hidden sm:block"
           />
-          <h1 className="text-2xl sm:text-3xl font-black text-stone-900">
+          <h1 className="text-2xl sm:text-3xl font-black text-charcoal">
             داشبورد مدیریت
           </h1>
         </div>
@@ -201,7 +192,7 @@ export default async function AdminDashboard() {
             <Link
               key={stat.label}
               href={stat.href}
-              className="group relative bg-white/85 backdrop-blur-xl rounded-[20px] shadow-[0_4px_20px_-8px_rgba(0,0,0,0.05)] p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_30px_-10px_rgba(44,62,53,0.15)] overflow-hidden"
+              className="group relative bg-ivory-soft/85 backdrop-blur-xl rounded-[20px] shadow-[0_4px_20px_-8px_rgba(0,0,0,0.05)] p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_30px_-10px_rgba(38,63,55,0.15)] overflow-hidden"
             >
               {/* Hover gradient */}
               <div className="absolute inset-0 bg-gradient-to-br from-emerald-50/0 to-emerald-50/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -209,14 +200,14 @@ export default async function AdminDashboard() {
               <div className="relative">
                 <div className="flex items-start justify-between mb-3.5">
                   <div className="w-10 h-10 sm:w-11 sm:h-11 bg-emerald-50 rounded-2xl flex items-center justify-center transition-transform group-hover:scale-105">
-                    <Icon className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-[#2C3E35]" />
+                    <Icon className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-forest" />
                   </div>
-                  <ArrowUpRight className="w-4 h-4 text-stone-300 group-hover:text-[#2C3E35] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all" />
+                  <ArrowUpRight className="w-4 h-4 text-stone-300 group-hover:text-forest group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all" />
                 </div>
                 <p className="text-[10px] sm:text-[11px] text-stone-400 font-medium mb-1">
                   {stat.label}
                 </p>
-                <p className="text-lg sm:text-2xl font-black text-stone-800">
+                <p className="text-lg sm:text-2xl font-black text-charcoal">
                   {stat.value.toLocaleString('fa-IR')}
                 </p>
               </div>
@@ -228,10 +219,10 @@ export default async function AdminDashboard() {
       {/* ===== Revenue & Status ===== */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5 mb-6 sm:mb-8">
         {/* Revenue Card */}
-        <div className="lg:col-span-2 relative bg-gradient-to-br from-[#2C3E35] to-[#22302A] text-white rounded-[24px] p-6 sm:p-8 overflow-hidden shadow-[0_8px_30px_-8px_rgba(44,62,53,0.4)]">
+        <div className="lg:col-span-2 relative bg-gradient-to-br from-[#263F37] to-[#1B2E28] text-ivory rounded-[24px] p-6 sm:p-8 overflow-hidden shadow-[0_8px_30px_-8px_rgba(38,63,55,0.4)]">
           {/* Decorative */}
-          <div className="absolute top-0 right-0 w-56 h-56 bg-[#604B34]/10 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 left-0 w-64 h-64 bg-white/5 rounded-full blur-3xl" />
+          <div className="absolute top-0 right-0 w-56 h-56 bg-[#B69A70]/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 left-0 w-64 h-64 bg-ivory-soft/5 rounded-full blur-3xl" />
 
           <div className="relative">
             <div className="flex items-center justify-between mb-6">
@@ -250,7 +241,7 @@ export default async function AdminDashboard() {
                   </span>
                 </div>
               </div>
-              <div className="w-14 h-14 sm:w-16 sm:h-16 bg-white/15 rounded-2xl flex items-center justify-center backdrop-blur-md">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 bg-ivory-soft/15 rounded-2xl flex items-center justify-center backdrop-blur-md">
                 <TrendingUp className="w-6 h-6 sm:w-7 sm:h-7" />
               </div>
             </div>
@@ -301,10 +292,10 @@ export default async function AdminDashboard() {
       </div>
 
       {/* ===== Recent Orders ===== */}
-      <div className="bg-white/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] overflow-hidden">
-        <div className="flex items-center justify-between p-5 sm:p-6 border-b border-stone-100">
+      <div className="bg-ivory-soft/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] overflow-hidden">
+        <div className="flex items-center justify-between p-5 sm:p-6 border-b border-border-soft/60">
           <div>
-            <h2 className="font-black text-sm sm:text-base text-stone-800">
+            <h2 className="font-black text-sm sm:text-base text-charcoal">
               آخرین سفارشات
             </h2>
             <p className="text-[10px] sm:text-[11px] text-stone-400 font-medium mt-0.5">
@@ -313,7 +304,7 @@ export default async function AdminDashboard() {
           </div>
           <Link
             href="/admin/orders"
-            className="group inline-flex items-center gap-1.5 text-[11px] font-bold text-[#2C3E35] hover:text-[#22302A] bg-emerald-50 hover:bg-emerald-100 px-3.5 py-2 rounded-full transition-all"
+            className="group inline-flex items-center gap-1.5 text-[11px] font-bold text-forest hover:text-forest bg-emerald-50 hover:bg-emerald-100 px-3.5 py-2 rounded-full transition-all"
           >
             مشاهده همه
             <ArrowUpRight className="w-3 h-3 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform" />
@@ -322,7 +313,7 @@ export default async function AdminDashboard() {
 
         {recentOrders.length === 0 ? (
           <div className="text-center py-16 px-6">
-            <div className="w-16 h-16 bg-stone-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <div className="w-16 h-16 bg-cream/70 rounded-2xl flex items-center justify-center mx-auto mb-4">
               <ShoppingCart className="w-6 h-6 text-stone-300" />
             </div>
             <p className="text-xs text-stone-400 font-medium">
@@ -333,7 +324,7 @@ export default async function AdminDashboard() {
           <div className="overflow-x-auto scrollbar-hide">
             <table className="w-full text-right min-w-[600px]">
               <thead>
-                <tr className="text-[10px] text-stone-400 font-bold bg-stone-50/50">
+                <tr className="text-[10px] text-stone-400 font-bold bg-cream/50/50">
                   <th className="py-3 px-5 font-bold">مشتری</th>
                   <th className="py-3 px-5 font-bold">شماره تماس</th>
                   <th className="py-3 px-5 font-bold">مبلغ</th>
@@ -344,10 +335,10 @@ export default async function AdminDashboard() {
                 {recentOrders.map((order) => (
                   <tr
                     key={order.id}
-                    className="border-t border-stone-100/80 hover:bg-emerald-50/30 transition-colors"
+                    className="border-t border-border-soft/60 hover:bg-emerald-50/30 transition-colors"
                   >
                     <td className="py-3.5 px-5">
-                      <p className="font-bold text-xs text-stone-800">
+                      <p className="font-bold text-xs text-charcoal">
                         {order.customerName}
                       </p>
                     </td>
@@ -359,7 +350,7 @@ export default async function AdminDashboard() {
                     </td>
                     <td className="py-3.5 px-5">
                       <div className="flex items-baseline gap-1">
-                        <span className="font-black text-xs text-[#22302A]">
+                        <span className="font-black text-xs text-forest">
                           {order.totalPrice.toLocaleString('fa-IR')}
                         </span>
                         <span className="text-[10px] text-stone-400">

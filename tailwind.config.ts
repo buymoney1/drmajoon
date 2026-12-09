@@ -9,27 +9,40 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['var(--font-vazirmatn)', 'sans-serif'],
+        sans: ['var(--font-vazir)', 'sans-serif'],
       },
       colors: {
-        // رنگ سبز اصلی (دکمه‌ها و هدر)
+        // Dark Forest Green — primary brand
         primary: {
-          DEFAULT: '#1e5d3f',   // سبز تیره اصلی
-          dark: '#153f2b',      // سبز خیلی تیره
-          light: '#2a7d57',     // سبز روشن‌تر
-          soft: '#e8f3ed',      // سبز خیلی روشن (پس‌زمینه)
+          DEFAULT: '#263F37',
+          dark: '#1B2E28',
+          light: '#35584B',
+          soft: '#EEF3F0',
         },
-        // رنگ‌های مکمل
-        cream: '#f8faf5',       // پس‌زمینه کرم
-        border: '#e5e9e2',      // رنگ بردر ملایم
+        // Deep Burgundy / Plum — secondary brand
+        burgundy: {
+          DEFAULT: '#563D48',
+          dark: '#452F39',
+          light: '#6E5060',
+          soft: '#F6F0F2',
+        },
+        // Warm neutrals
+        cream: '#EAE1D9',
+        ivory: '#F8F5F0',
+        charcoal: '#292727',
+        gold: '#B69A70',
+        'gold-dark': '#8F7752',
+        border: '#DCD2C6',
       },
       boxShadow: {
-        'soft': '0 2px 12px rgba(0, 0, 0, 0.04)',
-        'card': '0 4px 20px rgba(30, 93, 63, 0.08)',
+        'soft': '0 2px 16px rgba(41, 39, 39, 0.045)',
+        'card': '0 14px 40px -18px rgba(41, 39, 39, 0.18)',
+        'lift': '0 24px 60px -28px rgba(38, 63, 55, 0.32)',
       },
       borderRadius: {
         '2xl': '1rem',
         '3xl': '1.5rem',
+        '4xl': '2rem',
       },
     },
   },
