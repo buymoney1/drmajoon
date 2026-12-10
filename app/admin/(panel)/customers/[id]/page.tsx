@@ -14,6 +14,7 @@ import {
   Calendar,
   ChevronLeft,
 } from 'lucide-react'
+import SetCredentialsForm from './SetCredentialsForm'
 
 function DecorativeCircle({ className = '', size = 24 }: any) {
   return (
@@ -182,6 +183,16 @@ export default async function CustomerDetailPage({
             </p>
           </div>
         )}
+      </div>
+
+      {/* Account access for customer login */}
+      <div className="mb-5">
+        <SetCredentialsForm
+          customerId={customer.id}
+          username={customer.username}
+          hasPassword={Boolean(customer.passwordHash)}
+          isActive={customer.isActive}
+        />
       </div>
 
       {/* Orders History */}

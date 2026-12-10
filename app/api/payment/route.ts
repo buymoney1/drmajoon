@@ -1,27 +1,50 @@
 import { NextResponse } from 'next/server'
-import axios from 'axios'
+import { prisma } from '@/lib/prisma'
+import { createPaymentRequest } from '@/lib/zibal'
+import { getBaseUrl, buildCallbackUrl } from '@/lib/base-url'
 
+// ایجاد درخواست پرداخت برای یک سفارش (درگاه زیبال)
 export async function POST(req: Request) {
-  const body = await req.json()
-  const { amount, orderId } = body
-
   try {
-    const response = await axios.post('https://api.zarinpal.com/pg/v4/payment/request.json', {
-      merchant_id: 'YOUR_ZARINPAL_MERCHANT_ID', // این را از زرین‌پال بگیرید
-      amount: amount * 10, // زرین‌پال به ریال است (تومان * 10)
-      currency: 'IRT',
-      description: `پرداخت سفارش ${orderId}`,
-      callback_url: `${process.env.NEXT_PUBLIC_BASE_URL}/api/payment/verify?orderId=${orderId}`,
-    }, {
-      headers: { 'Content-Type': 'application/json' }
+    const body = await req.json()
+    const { orderId } = body
+
+    if (!orderId) {
+      return NextResponse.json({ error: 'شناسه سفارش نامعتبر است' }, { status: 400 })
+    }
+
+    const order = await prisma.order.findUnique({ where: { id: orderId } })
+    if (!order) {
+      return NextResponse.json({ error: 'سفارش یافت نشد' }, { status: 404 })
+    }
+
+    if (order.status === 'PAID') {
+      return NextResponse.json(
+        { error: 'این سفارش قبلاً پرداخت شده است' },
+        { status: 400 }
+      )
+    }
+
+    // مبلغ همیشه از سمت سرور خوانده می‌شود تا قابل دستکاری نباشد
+    const baseUrl = await getBaseUrl()
+    const result = await createPaymentRequest({
+      amount: order.totalPrice,
+      description: `پرداخت سفارش ${order.id}`,
+      callbackUrl: buildCallbackUrl(baseUrl, order.id),
+      mobile: order.phone,
+      orderId: order.id,
     })
 
-    if (response.data.data.code === 100) {
-      return NextResponse.json({ url: `https://www.zarinpal.com/pg/StartPay/${response.data.data.authority}` })
-    } else {
-      return NextResponse.json({ error: 'خطا در ایجاد تراکنش' }, { status: 400 })
+    if (!result.success || !result.url) {
+      return NextResponse.json(
+        { error: result.error || 'خطا در ایجاد تراکنش' },
+        { status: 400 }
+      )
     }
+
+    return NextResponse.json({ url: result.url })
   } catch (error) {
+    console.error('payment request error:', error)
     return NextResponse.json({ error: 'خطای سرور' }, { status: 500 })
   }
 }

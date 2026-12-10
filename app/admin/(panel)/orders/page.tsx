@@ -21,7 +21,7 @@ function DecorativeCircle({ className = '', size = 24 }: any) {
 export default async function OrdersPage() {
   const orders = await prisma.order.findMany({
     orderBy: { createdAt: 'desc' },
-    include: { customer: true },
+    include: { customer: true, affiliate: true },
   })
 
   return (
@@ -60,6 +60,7 @@ export default async function OrdersPage() {
                   <th className="p-4 font-bold">تماس</th>
                   <th className="p-4 font-bold">موقعیت</th>
                   <th className="p-4 font-bold">مبلغ کل</th>
+                  <th className="p-4 font-bold">همکار</th>
                   <th className="p-4 font-bold">تاریخ</th>
                   <th className="p-4 font-bold">وضعیت</th>
                   <th className="p-4 font-bold">عملیات</th>
@@ -110,6 +111,17 @@ export default async function OrdersPage() {
                         </span>
                         <span className="text-[10px] text-stone-400 font-medium">تومان</span>
                       </div>
+                    </td>
+
+                    {/* Affiliate */}
+                    <td className="p-4">
+                      {order.affiliate ? (
+                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-forest bg-emerald-50 px-2.5 py-1 rounded-full">
+                          {order.affiliate.name}
+                        </span>
+                      ) : (
+                        <span className="text-[10px] text-stone-300 font-medium">—</span>
+                      )}
                     </td>
 
                     {/* Date */}

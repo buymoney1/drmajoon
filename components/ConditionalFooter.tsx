@@ -6,8 +6,8 @@ import Footer from '@/components/Footer'
 export default function ConditionalFooter() {
   const pathname = usePathname()
 
-  // پنل ادمین فوتر عمومی نداره
-  if (pathname?.startsWith('/admin')) {
+  // پنل ادمین و پنل همکاران فوتر عمومی ندارند
+  if (pathname?.startsWith('/admin') || pathname?.startsWith('/partner')) {
     return null
   }
 

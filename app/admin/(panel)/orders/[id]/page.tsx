@@ -68,7 +68,7 @@ export default async function OrderDetailPage({
   const { id } = await params
   const order = await prisma.order.findUnique({
     where: { id },
-    include: { items: true, customer: true },
+    include: { items: true, customer: true, affiliate: true },
   })
 
   if (!order) notFound()
@@ -162,7 +162,13 @@ export default async function OrderDetailPage({
           <InfoRow
             icon={CreditCard}
             label="روش پرداخت"
-            value={order.paymentMethod === 'online' ? 'پرداخت آنلاین' : 'کارت به کارت'}
+            value="پرداخت آنلاین (زیبال)"
+          />
+
+          <InfoRow
+            icon={User}
+            label="همکار معرف"
+            value={order.affiliate ? order.affiliate.name : 'بدون همکار'}
           />
 
           {order.note && (

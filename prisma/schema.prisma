@@ -40,6 +40,8 @@ model Customer {
   address       String
   postalCode    String?
   note          String?
+  username      String?   @unique // نام کاربری ورود به حساب مشتری
+  passwordHash  String?   // هش رمز عبور (scrypt)
   totalOrders   Int       @default(0)
   totalSpent    Int       @default(0)
   lastOrderAt   DateTime?
@@ -49,6 +51,21 @@ model Customer {
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
   orders        Order[]
+}
+
+// ==================== Affiliate (Partner) ====================
+// افراد همکار که با لینک اختصاصی خود، مشتری جذب می‌کنند
+model Affiliate {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  name         String
+  code         String   @unique // کد لینک اختصاصی (?ref=CODE)
+  username     String   @unique
+  passwordHash String
+  phone        String?
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  orders       Order[]
 }
 
 // ==================== Order ====================
@@ -66,6 +83,8 @@ model Order {
   totalPrice    Int
   status        String      @default("PENDING")
   paymentMethod String      @default("online")
+  affiliateId   String?     @db.ObjectId
+  affiliate     Affiliate?  @relation(fields: [affiliateId], references: [id])
   items         OrderItem[]
   createdAt     DateTime    @default(now())
   updatedAt     DateTime    @updatedAt

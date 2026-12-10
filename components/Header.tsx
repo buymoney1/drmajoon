@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Leaf, ShoppingBag, User, Search, Menu, X } from 'lucide-react'
+import { Leaf, ShoppingBag, Search, Menu, X, UserRound } from 'lucide-react'
 import { useCart } from '@/contexts/CartContext'
 import { useState, useEffect } from 'react'
 
@@ -92,6 +92,14 @@ export default function Header() {
               </button>
 
               <Link
+                href="/account/login"
+                className="hidden sm:flex items-center justify-center w-9 h-9 text-stone-500 hover:text-forest hover:bg-cream rounded-full transition-colors"
+                aria-label="حساب کاربری"
+              >
+                <UserRound className="w-4 h-4" />
+              </Link>
+
+              <Link
                 href="/cart"
                 className="relative flex items-center justify-center w-9 h-9 text-stone-600 hover:text-burgundy hover:bg-plum-50 rounded-full transition-colors"
                 aria-label="سبد خرید"
@@ -102,14 +110,6 @@ export default function Header() {
                     {totalCount.toLocaleString('fa-IR')}
                   </span>
                 )}
-              </Link>
-
-              <Link
-                href="/admin/login"
-                className="hidden sm:flex items-center justify-center w-9 h-9 text-stone-500 hover:text-forest hover:bg-cream rounded-full transition-colors"
-                aria-label="حساب کاربری"
-              >
-                <User className="w-4 h-4" />
               </Link>
 
               <button
@@ -154,11 +154,11 @@ export default function Header() {
 
             <div className="mt-1.5 pt-1.5 border-t border-border-soft/60 flex items-center gap-1">
               <Link
-                href="/admin/login"
+                href="/account/login"
                 onClick={() => setMobileOpen(false)}
-                className="flex-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold text-stone-600 hover:text-burgundy hover:bg-plum-50 transition-colors"
+                className="flex-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold text-stone-600 hover:text-forest hover:bg-cream/70 transition-colors"
               >
-                <User className="w-3.5 h-3.5" />
+                <UserRound className="w-3.5 h-3.5" />
                 حساب کاربری
               </Link>
               <button

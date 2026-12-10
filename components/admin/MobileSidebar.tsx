@@ -15,6 +15,7 @@ import {
   X,
   ChevronLeft,
   Users,
+  Share2,
 } from 'lucide-react'
 import { logoutAdmin } from '@/app/actions/auth'
 
@@ -24,6 +25,7 @@ const menuItems = [
   { href: '/admin/categories', label: 'دسته‌بندی‌ها', icon: FolderTree },
   { href: '/admin/orders', label: 'سفارشات', icon: ShoppingCart },
   { href: '/admin/customers', label: 'مشتریان (CRM)', icon: Users },
+  { href: '/admin/affiliates', label: 'همکاران (افرلیت)', icon: Share2 },
   { href: '/admin/articles', label: 'مقالات', icon: FileText },
 ]
 

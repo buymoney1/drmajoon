@@ -15,18 +15,12 @@ import {
   Truck,
   ShieldCheck,
   Loader2,
-  Check,
   Sparkles,
-  Copy,
   ShoppingCart,
   Lock,
   BadgeCheck,
   Award,
-  Send,
-  MessageCircle,
-  Headphones,
   CreditCard,
-  Info,
 } from 'lucide-react'
 import Image from 'next/image'
 
@@ -39,20 +33,6 @@ const PROVINCES = [
   'کردستان', 'چهارمحال و بختیاری', 'کهگیلویه و بویراحمد', 'ایلام',
   'خراسان شمالی', 'خراسان جنوبی',
 ]
-
-const CARD_INFO = {
-  number: '6037 9975 1234 5678',
-  rawNumber: '6037997512345678',
-  holder: 'نووان ',
-  bank: 'بانک ملی ایران',
-}
-
-const SUPPORT_PHONE = {
-  display: '۰۲۱-۱۲۳۴۵۶۷۸',
-  raw: '02112345678',
-  whatsapp: '09123456789',
-  whatsappDisplay: '۰۹۱۲۳۴۵۶۷۸۹',
-}
 
 // ==================== Decorative ====================
 function DecorativeCircle({
@@ -67,37 +47,6 @@ function DecorativeCircle({
       <circle cx="20" cy="20" r="18" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 3" className="opacity-40" />
       <circle cx="20" cy="20" r="10" stroke="currentColor" strokeWidth="2" className="opacity-60" />
     </svg>
-  )
-}
-
-// ==================== Copy Button ====================
-function CopyButton({ text, label }: { text: string; label: string }) {
-  const [copied, setCopied] = useState(false)
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(text)
-      setCopied(true)
-      toast.success(`${label} کپی شد`)
-      setTimeout(() => setCopied(false), 2000)
-    } catch {
-      toast.error('کپی نشد، لطفاً دستی وارد کنید')
-    }
-  }
-
-  return (
-    <button
-      type="button"
-      onClick={handleCopy}
-      className="p-2 rounded-lg bg-ivory/70 hover:bg-ivory text-stone-500 hover:text-burgundy border border-border-soft/50 transition-all active:scale-95"
-      title="کپی"
-    >
-      {copied ? (
-        <Check className="w-3.5 h-3.5 text-forest" strokeWidth={3} />
-      ) : (
-        <Copy className="w-3.5 h-3.5" />
-      )}
-    </button>
   )
 }
 
@@ -197,7 +146,7 @@ export default function CheckoutClient() {
         address: form.address,
         postalCode: form.postalCode || undefined,
         note: form.note || undefined,
-        paymentMethod: 'transfer',
+        paymentMethod: 'online',
         totalPrice: total,
         items: cart.map((item) => ({
           productId: item.productId || null,
@@ -215,13 +164,23 @@ export default function CheckoutClient() {
         return
       }
 
-      toast.success('سفارش شما با موفقیت ثبت شد! 🎉', {
-        description: 'لطفاً فیش واریزی را به پشتیبانی ارسال کنید تا سفارش شما تایید شود',
-        duration: 6000,
+      // ===== انتقال به درگاه پرداخت زیبال =====
+      const res = await fetch('/api/payment', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ orderId: result.orderId }),
       })
+      const data = await res.json().catch(() => null)
+
+      if (!res.ok || !data?.url) {
+        toast.error(data?.error || 'خطا در اتصال به درگاه پرداخت')
+        setIsSubmitting(false)
+        return
+      }
 
       clearCart()
-      setTimeout(() => router.push('/'), 3000)
+      toast.success('در حال انتقال به درگاه پرداخت...')
+      window.location.href = data.url
     } catch (error) {
       console.error(error)
       toast.error('خطا در ثبت سفارش')
@@ -384,7 +343,7 @@ export default function CheckoutClient() {
               </div>
             </div>
 
-            {/* ===== Payment Method (Card to Card Only) ===== */}
+            {/* ===== Payment Method (Online / Zibal) ===== */}
             <div className="bg-ivory-soft/85 backdrop-blur-xl rounded-[24px] border border-border-soft/70 shadow-[0_18px_50px_-34px_rgba(41,39,39,0.3)] p-5 sm:p-6">
               <h2 className="flex items-center gap-2.5 font-black text-sm text-charcoal mb-5">
                 <div className="w-9 h-9 bg-cream/80 rounded-xl flex items-center justify-center">
@@ -393,140 +352,28 @@ export default function CheckoutClient() {
                 روش پرداخت
               </h2>
 
-              {/* Info Alert */}
-              <div className="flex items-start gap-2.5 bg-cream/50 border border-gold/20 rounded-2xl p-3.5 mb-4">
-                <Info className="w-4 h-4 text-forest flex-shrink-0 mt-0.5" />
-                <div className="flex-1">
-                  <p className="font-black text-[11px] text-forest mb-1">
-                    پرداخت فقط از طریق کارت به کارت
+              <div className="flex items-start gap-2.5 bg-cream/50 border border-gold/20 rounded-2xl p-4">
+                <div className="w-11 h-11 bg-forest rounded-2xl flex items-center justify-center flex-shrink-0 shadow-md shadow-emerald-900/20">
+                  <CreditCard className="w-5 h-5 text-ivory" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="font-black text-xs text-forest mb-1">
+                    پرداخت آنلاین از طریق درگاه زیبال
                   </p>
                   <p className="text-[10px] text-stone-500 font-medium leading-relaxed">
-                    مبلغ سفارش را به شماره کارت زیر واریز کنید و سپس فیش واریزی را به پشتیبانی ارسال کنید.
+                    پس از ثبت سفارش، به‌صورت خودکار به درگاه امن زیبال منتقل می‌شوید و
+                    پرداخت را با تمام کارت‌های عضو شتاب انجام می‌دهید.
                   </p>
                 </div>
               </div>
 
-              {/* Card Info Card */}
-              <div className="bg-cream/60 border border-gold/20 rounded-[20px] p-4 sm:p-5 space-y-4">
-                {/* Bank + Holder */}
-                <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 bg-forest rounded-2xl flex items-center justify-center flex-shrink-0 shadow-md shadow-emerald-900/20">
-                    <Building2 className="w-5 h-5 text-ivory" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-[10px] text-stone-400 font-medium mb-0.5">
-                      {CARD_INFO.bank}
-                    </p>
-                    <p className="font-black text-xs text-forest line-clamp-1">
-                      {CARD_INFO.holder}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Card Number */}
-                <div className="bg-ivory rounded-2xl p-4 shadow-sm border border-border-soft/60">
-                  <p className="text-[10px] text-stone-400 font-bold mb-2">
-                    شماره کارت
-                  </p>
-                  <div className="flex items-center justify-between gap-2">
-                    <p
-                      className="font-mono font-black text-base sm:text-lg text-forest tracking-wider"
-                      dir="ltr"
-                    >
-                      {CARD_INFO.number}
-                    </p>
-                    <CopyButton text={CARD_INFO.rawNumber} label="شماره کارت" />
-                  </div>
-                </div>
-
-                {/* Amount to pay */}
-                <div className="bg-ivory rounded-2xl p-4 shadow-sm border border-border-soft/60">
-                  <p className="text-[10px] text-stone-400 font-bold mb-2">
-                    مبلغ قابل واریز
-                  </p>
-                  <div className="flex items-baseline gap-2">
-                    <span className="font-black text-xl text-forest">
-                      {total.toLocaleString('fa-IR')}
-                    </span>
-                    <span className="text-xs text-stone-400 font-medium">تومان</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Support Contact Section */}
-              <div className="mt-5 pt-5 border-t border-border-soft/60">
-                <div className="flex items-start gap-2.5 mb-4">
-                  <div className="w-9 h-9 bg-gold/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <Send className="w-4 h-4 text-[#B69A70]" />
-                  </div>
-                  <div className="flex-1">
-                    <p className="font-black text-xs text-charcoal mb-1">
-                      پس از واریز، فیش را به پشتیبانی ارسال کنید
-                    </p>
-                    <p className="text-[10px] text-stone-500 font-medium leading-relaxed">
-                      برای پیگیری و تایید سفارش، تصویر فیش واریزی را از طریق راه‌های زیر برای ما بفرستید
-                    </p>
-                  </div>
-                </div>
-
-                {/* Contact Options */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {/* Phone */}
-                  <a
-                    href={`tel:${SUPPORT_PHONE.raw}`}
-                    className="group flex items-center gap-3 p-3.5 rounded-2xl bg-cream/40 hover:bg-cream/80 transition-all active:scale-[0.98]"
-                  >
-                    <div className="w-10 h-10 bg-ivory rounded-xl flex items-center justify-center shadow-sm border border-border-soft/50 flex-shrink-0 group-hover:scale-105 transition-transform">
-                      <Headphones className="w-4 h-4 text-forest" />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-[10px] text-stone-400 font-medium mb-0.5">
-                        تماس با پشتیبانی
-                      </p>
-                      <p
-                        className="font-black text-xs text-charcoal"
-                        dir="ltr"
-                      >
-                        {SUPPORT_PHONE.display}
-                      </p>
-                    </div>
-                    <CopyButton text={SUPPORT_PHONE.raw} label="شماره پشتیبانی" />
-                  </a>
-
-                  {/* WhatsApp */}
-                  <a
-                    href={`https://wa.me/98${SUPPORT_PHONE.whatsapp.slice(1)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-center gap-3 p-3.5 rounded-2xl bg-cream/40 hover:bg-cream/80 transition-all active:scale-[0.98]"
-                  >
-                    <div className="w-10 h-10 bg-ivory rounded-xl flex items-center justify-center shadow-sm border border-border-soft/50 flex-shrink-0 group-hover:scale-105 transition-transform">
-                      <MessageCircle className="w-4 h-4 text-[#25D366]" />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-[10px] text-stone-400 font-medium mb-0.5">
-                        ارسال فیش در واتساپ
-                      </p>
-                      <p
-                        className="font-black text-xs text-charcoal"
-                        dir="ltr"
-                      >
-                        {SUPPORT_PHONE.whatsappDisplay}
-                      </p>
-                    </div>
-                    <CopyButton
-                      text={SUPPORT_PHONE.whatsapp}
-                      label="شماره واتساپ"
-                    />
-                  </a>
-                </div>
-
-                {/* Reminder */}
-                <div className="flex items-start gap-2 bg-gold/10 border border-gold/20 rounded-xl p-3 mt-3">
-                  <Sparkles className="w-3.5 h-3.5 text-[#B69A70] flex-shrink-0 mt-0.5" />
-                  <p className="text-[10px] text-stone-600 font-medium leading-relaxed">
-                    پس از ارسال فیش، کارشناسان ما با شما تماس می‌گیرند تا سفارش شما را تایید کنند.
-                  </p>
+              <div className="flex items-baseline justify-between mt-4 pt-4 border-t border-border-soft/60">
+                <span className="text-xs font-black text-stone-700">مبلغ قابل پرداخت</span>
+                <div className="flex items-baseline gap-1.5">
+                  <span className="font-black text-lg text-forest">
+                    {total.toLocaleString('fa-IR')}
+                  </span>
+                  <span className="text-[10px] text-stone-400 font-medium">تومان</span>
                 </div>
               </div>
             </div>
@@ -613,13 +460,13 @@ export default function CheckoutClient() {
                 {isSubmitting ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin relative z-10" />
-                    <span className="relative z-10">در حال ثبت سفارش...</span>
+                    <span className="relative z-10">در حال پردازش...</span>
                   </>
                 ) : (
                   <>
                     <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
                     <ShieldCheck className="w-4 h-4 relative z-10" />
-                    <span className="relative z-10">ثبت سفارش</span>
+                    <span className="relative z-10">پرداخت آنلاین</span>
                   </>
                 )}
               </button>
@@ -628,7 +475,7 @@ export default function CheckoutClient() {
               <div className="flex items-start gap-2.5 bg-cream/50 border border-gold/20 rounded-2xl p-3.5">
                 <Sparkles className="w-4 h-4 text-[#B69A70] flex-shrink-0 mt-0.5" />
                 <p className="text-[11px] text-stone-500 leading-relaxed font-medium">
-                  بعد از ثبت سفارش، فیش واریزی را به پشتیبانی ارسال کنید. کارشناسان ما با شما تماس می‌گیرند. 🌿
+                  با کلیک روی پرداخت آنلاین، سفارش ثبت و به درگاه امن زیبال منتقل می‌شوید. 🌿
                 </p>
               </div>
             </div>

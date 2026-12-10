@@ -2,6 +2,7 @@
 
 import { prisma } from '@/lib/prisma'
 import { revalidatePath } from 'next/cache'
+import { cookies } from 'next/headers'
 
 // ==================== Types ====================
 export type CreateOrderInput = {
@@ -93,6 +94,23 @@ export async function createOrder(input: CreateOrderInput) {
       })
     }
 
+    // 🔗 شناسایی همکار (افرلیت) از کوکی لینک اختصاصی خریدار
+    let affiliateId: string | null = null
+    try {
+      const cookieStore = await cookies()
+      const refCode = cookieStore.get('ref_code')?.value
+      if (refCode) {
+        const affiliate = await prisma.affiliate.findUnique({
+          where: { code: refCode },
+        })
+        if (affiliate && affiliate.isActive) {
+          affiliateId = affiliate.id
+        }
+      }
+    } catch {
+      // نبود کوکی یا خطای غیرمنتظره مانع ثبت سفارش نمی‌شود
+    }
+
     // ایجاد سفارش
     const order = await prisma.order.create({
       data: {
@@ -107,6 +125,7 @@ export async function createOrder(input: CreateOrderInput) {
         paymentMethod,
         totalPrice,
         status: 'PENDING',
+        affiliateId,
         items: {
           create: items.map((item) => ({
             productId: item.productId || null,
@@ -123,6 +142,10 @@ export async function createOrder(input: CreateOrderInput) {
     revalidatePath('/admin/orders')
     revalidatePath('/admin/customers')
     revalidatePath(`/admin/customers/${customer.id}`)
+    if (affiliateId) {
+      revalidatePath('/partner')
+      revalidatePath('/admin/affiliates')
+    }
 
     return { success: true, orderId: order.id, customerId: customer.id }
   } catch (error: any) {

@@ -6,8 +6,8 @@ import Header from '@/components/Header'
 export default function ConditionalHeader() {
   const pathname = usePathname()
 
-  // پنل ادمین هدر عمومی نداره
-  if (pathname?.startsWith('/admin')) {
+  // پنل ادمین و پنل همکاران هدر عمومی ندارند
+  if (pathname?.startsWith('/admin') || pathname?.startsWith('/partner')) {
     return null
   }
 
