@@ -190,6 +190,39 @@ export default function CheckoutClient() {
 
   if (cart.length === 0) return null
 
+  const trustCard = (
+    <div className="bg-ivory-soft/85 backdrop-blur-xl rounded-[24px] border border-border-soft/70 shadow-[0_18px_50px_-34px_rgba(41,39,39,0.3)] p-5 sm:p-6">
+      <div className="flex items-center gap-2.5 mb-5">
+        <DecorativeCircle size={22} className="text-gold/60 hidden sm:block" />
+        <h2 className="flex items-center gap-2.5 font-black text-sm text-charcoal">
+          <div className="w-9 h-9 bg-cream/80 rounded-xl flex items-center justify-center">
+            <ShieldCheck className="w-4 h-4 text-forest" />
+          </div>
+          تضمین خرید امن
+        </h2>
+      </div>
+
+      <div className="grid grid-cols-3 sm:grid-cols-4 gap-3 mb-5">
+        <TrustBadge icon={ShieldCheck} title="پرداخت امن" />
+        <TrustBadge icon={BadgeCheck} title="ضمانت اصالت" />
+        <TrustBadge icon={Award} title="کیفیت برتر" />
+        <TrustBadge icon={Truck} title="ارسال سریع" />
+      </div>
+
+      <div className="flex items-center gap-3 bg-cream/50 border border-gold/20 rounded-2xl p-4">
+        <div className="w-12 h-12 bg-ivory rounded-xl flex items-center justify-center shadow-sm border border-border-soft/50 flex-shrink-0">
+          <Lock className="w-5 h-5 text-forest" />
+        </div>
+        <div className="flex-1 min-w-0">
+          <p className="font-black text-xs text-forest mb-0.5">نماد اعتماد الکترونیکی</p>
+          <p className="text-[10px] text-stone-500 font-medium leading-relaxed">
+            دارای مجوز رسمی از وزارت صنعت، معدن و تجارت
+          </p>
+        </div>
+      </div>
+    </div>
+  )
+
   return (
     <div dir="rtl" className="min-h-screen bg-ivory relative">
       {/* Background */}
@@ -378,37 +411,8 @@ export default function CheckoutClient() {
               </div>
             </div>
 
-            {/* ===== Trust ===== */}
-            <div className="bg-ivory-soft/85 backdrop-blur-xl rounded-[24px] border border-border-soft/70 shadow-[0_18px_50px_-34px_rgba(41,39,39,0.3)] p-5 sm:p-6">
-              <div className="flex items-center gap-2.5 mb-5">
-                <DecorativeCircle size={22} className="text-gold/60 hidden sm:block" />
-                <h2 className="flex items-center gap-2.5 font-black text-sm text-charcoal">
-                  <div className="w-9 h-9 bg-cream/80 rounded-xl flex items-center justify-center">
-                    <ShieldCheck className="w-4 h-4 text-forest" />
-                  </div>
-                  تضمین خرید امن
-                </h2>
-              </div>
-
-              <div className="grid grid-cols-3 sm:grid-cols-4 gap-3 mb-5">
-                <TrustBadge icon={ShieldCheck} title="پرداخت امن" />
-                <TrustBadge icon={BadgeCheck} title="ضمانت اصالت" />
-                <TrustBadge icon={Award} title="کیفیت برتر" />
-                <TrustBadge icon={Truck} title="ارسال سریع" />
-              </div>
-
-              <div className="flex items-center gap-3 bg-cream/50 border border-gold/20 rounded-2xl p-4">
-                <div className="w-12 h-12 bg-ivory rounded-xl flex items-center justify-center shadow-sm border border-border-soft/50 flex-shrink-0">
-                  <Lock className="w-5 h-5 text-forest" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="font-black text-xs text-forest mb-0.5">نماد اعتماد الکترونیکی</p>
-                  <p className="text-[10px] text-stone-500 font-medium leading-relaxed">
-                    دارای مجوز رسمی از وزارت صنعت، معدن و تجارت
-                  </p>
-                </div>
-              </div>
-            </div>
+            {/* ===== Trust (desktop — stays in right column) ===== */}
+            <div className="hidden lg:block">{trustCard}</div>
           </div>
 
           {/* ==================== Left Column: Order Summary ==================== */}
@@ -481,6 +485,9 @@ export default function CheckoutClient() {
             </div>
           </div>
         </div>
+
+        {/* ===== Trust (mobile — very end) ===== */}
+        <div className="lg:hidden mt-5">{trustCard}</div>
       </form>
     </div>
   )
