@@ -93,11 +93,11 @@ export default async function AccountDashboard() {
               <div className="w-11 h-11 bg-emerald-50 rounded-2xl flex items-center justify-center flex-shrink-0">
                 <Icon className="w-5 h-5 text-forest" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <p className="text-[11px] text-stone-400 font-medium mb-0.5">
                   {s.label}
                 </p>
-                <p className="text-lg font-black text-charcoal">
+                <p className="text-lg font-black text-charcoal break-words">
                   {s.value.toLocaleString('fa-IR')}
                   {s.suffix && (
                     <span className="text-[10px] text-stone-400 font-medium mr-1">
@@ -177,7 +177,7 @@ export default async function AccountDashboard() {
                       })}
                     </span>
                   </div>
-                  <div className="flex items-baseline gap-1">
+                  <div className="flex items-baseline gap-1 flex-shrink-0">
                     <span className="font-black text-sm text-forest">
                       {order.totalPrice.toLocaleString('fa-IR')}
                     </span>

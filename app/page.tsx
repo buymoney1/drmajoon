@@ -133,7 +133,7 @@ function SectionHeader({
       {href && (
         <Link
           href={href}
-          className="group inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold text-forest hover:text-ivory bg-emerald-50 hover:bg-forest px-3 py-2 sm:px-3.5 rounded-full transition-all duration-300 whitespace-nowrap self-start sm:self-auto flex-shrink-0"
+          className="group inline-flex items-center gap-1.5 min-h-9 text-[11px] sm:text-xs font-bold text-forest hover:text-ivory bg-emerald-50 hover:bg-forest px-3.5 py-2 rounded-full transition-all duration-300 whitespace-nowrap self-start sm:self-auto flex-shrink-0"
         >
           مشاهده همه
           <ArrowLeft className="w-3 h-3 group-hover:-translate-x-0.5 transition-transform" />
@@ -340,51 +340,51 @@ export default async function Home() {
       <div className="fixed bottom-0 left-0 w-[50%] h-[50%] bg-burgundy/[0.035] rounded-full blur-[130px] pointer-events-none translate-y-1/4 -translate-x-1/4" />
 
       {/* ==================== 1. Hero ==================== */}
-      <section className="relative pt-8 pb-12 sm:pt-12 sm:pb-16 md:pt-20 md:pb-24 px-4 overflow-hidden">
+      <section className="relative pt-6 pb-10 sm:pt-10 sm:pb-14 md:pt-16 md:pb-20 px-4 sm:px-6 overflow-hidden">
         <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-9 md:gap-10 lg:gap-14 items-center">
             {/* Text */}
-            <div className="lg:col-span-6 order-2 lg:order-1">
-              <div className="inline-flex items-center gap-2 bg-ivory-soft/80 backdrop-blur-sm border border-gold/35 text-burgundy px-3.5 py-1.5 rounded-full text-[10px] sm:text-[11px] font-bold mb-5 sm:mb-6 shadow-[0_2px_12px_-4px_rgba(41,39,39,0.1)]">
-                <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-gold-dark" />
-                زیبایی و مراقبت از پوست
-                <span className="w-1 h-1 rounded-full bg-gold" />
-                <span className="text-[9px] tracking-[0.2em] text-gold-dark">BEAUTY</span>
+            <div className="min-w-0">
+              <div className="inline-flex max-w-full items-center gap-2 bg-ivory-soft/80 backdrop-blur-sm border border-gold/35 text-burgundy px-3 sm:px-3.5 py-1.5 rounded-full text-[10px] sm:text-[11px] font-bold mb-5 sm:mb-6 shadow-[0_2px_12px_-4px_rgba(41,39,39,0.1)]">
+                <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-gold-dark flex-shrink-0" />
+                <span className="truncate">زیبایی و مراقبت از پوست</span>
+                <span className="w-1 h-1 rounded-full bg-gold flex-shrink-0" />
+                <span className="text-[9px] tracking-[0.2em] text-gold-dark flex-shrink-0">BEAUTY</span>
               </div>
 
-              <h1 className="text-[1.75rem] leading-[1.28] sm:text-4xl md:text-5xl lg:text-[3.25rem] font-black text-charcoal mb-4 sm:mb-5 tracking-tight text-balance">
+              <h1 className="text-[clamp(1.7rem,6vw,3.25rem)] leading-[1.25] font-black text-charcoal mb-4 sm:mb-5 tracking-tight text-balance">
                 سلامتی و زیبایی رو از دل{' '}
                 <span className="relative inline-block">
                   <span className="relative z-10 text-burgundy">طبیعت</span>
                   <DecorativeLine className="absolute -bottom-1.5 sm:-bottom-2 right-0 text-gold w-16 sm:w-20" />
                 </span>{' '}
-                <br className="hidden sm:block" />
+                <br className="hidden xs:block" />
                 به خانه‌ت بیار
               </h1>
 
-              <p className="text-stone-600 text-xs sm:text-sm md:text-base leading-loose mb-6 sm:mb-8 max-w-lg">
+              <p className="text-stone-600 text-sm md:text-base leading-loose mb-6 sm:mb-8 max-w-lg">
                 مجموعه‌ای از محصولات آرایشی و بهداشتی اصل و باکیفیت برای
                 مراقبت از پوست و مو؛ زیبایی و سلامت رو هر روز تجربه کن.
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-2.5 sm:gap-3">
+              <div className="flex flex-col xs:flex-row gap-2.5 sm:gap-3">
                 <Link
                   href="/shop"
-                  className="group inline-flex items-center justify-center gap-2 bg-forest hover:bg-forest-dark text-ivory px-5 sm:px-7 py-3.5 sm:py-4 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 shadow-[0_12px_28px_-14px_rgba(38,63,55,0.9)] hover:shadow-[0_16px_34px_-14px_rgba(38,63,55,0.9)] hover:-translate-y-0.5 active:translate-y-0"
+                  className="group inline-flex items-center justify-center gap-2 min-h-12 bg-forest hover:bg-forest-dark text-ivory px-5 sm:px-7 py-3.5 rounded-full text-sm font-bold transition-all duration-300 shadow-[0_12px_28px_-14px_rgba(38,63,55,0.9)] hover:shadow-[0_16px_34px_-14px_rgba(38,63,55,0.9)] hover:-translate-y-0.5 active:translate-y-0"
                 >
                   مشاهده محصولات
-                  <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:-translate-x-0.5 transition-transform" />
+                  <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
                 </Link>
                 <Link
                   href="/articles"
-                  className="inline-flex items-center justify-center gap-2 bg-transparent border border-burgundy/25 text-burgundy hover:border-burgundy hover:bg-burgundy hover:text-ivory px-5 sm:px-7 py-3.5 sm:py-4 rounded-full text-xs sm:text-sm font-bold transition-all duration-300"
+                  className="inline-flex items-center justify-center gap-2 min-h-12 bg-transparent border border-burgundy/25 text-burgundy hover:border-burgundy hover:bg-burgundy hover:text-ivory px-5 sm:px-7 py-3.5 rounded-full text-sm font-bold transition-all duration-300"
                 >
                   مقالات آموزشی
                 </Link>
               </div>
 
               {/* Trust indicators */}
-              <div className="flex flex-wrap items-center gap-4 sm:gap-6 mt-7 sm:mt-9 pt-5 sm:pt-6 border-t border-border-soft/70">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-3 mt-7 sm:mt-9 pt-5 sm:pt-6 border-t border-border-soft/70">
                 <div className="flex items-center gap-1.5">
                   <div className="flex -space-x-1 space-x-reverse">
                     {['bg-cream', 'bg-plum-200', 'bg-emerald-100', 'bg-gold-soft'].map((tone, i) => (
@@ -413,24 +413,24 @@ export default async function Home() {
             </div>
 
             {/* Image */}
-            <div className="lg:col-span-6 relative order-1 lg:order-2">
-              <div className="relative aspect-[4/3] sm:aspect-[4/5] md:aspect-square max-w-md mx-auto lg:max-w-none">
+            <div className="relative min-w-0">
+              <div className="relative aspect-[5/4] xs:aspect-[4/3] md:aspect-square max-w-md mx-auto md:max-w-none">
                 <div className="absolute -inset-4 sm:-inset-6 bg-gradient-to-br from-burgundy/15 via-transparent to-gold/15 rounded-[2rem] sm:rounded-[3rem] blur-3xl" />
 
                 <div className="relative w-full h-full rounded-[1.75rem] sm:rounded-[2rem] md:rounded-[2.5rem] overflow-hidden border border-gold/30 shadow-[0_40px_90px_-40px_rgba(38,63,55,0.45)] bg-cream">
                   <Image
                     src="/images/banner.png"
-                    alt="لوازم ارایشی"
+                    alt="محصولات زیبایی و مراقبت پوست نووان"
                     fill
                     priority
-                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-burgundy/35 via-transparent to-transparent" />
                   <div className="absolute inset-0 ring-1 ring-inset ring-white/20 rounded-[inherit]" />
                 </div>
 
-                <div className="absolute top-4 right-4 sm:top-6 sm:-right-3 md:right-6 bg-ivory/95 backdrop-blur-md px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl sm:rounded-2xl shadow-[0_14px_30px_-18px_rgba(41,39,39,0.5)] border border-gold/25 flex items-center gap-2">
+                <div className="absolute top-3 right-3 sm:top-6 sm:-right-3 md:right-6 bg-ivory/95 backdrop-blur-md px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl sm:rounded-2xl shadow-[0_14px_30px_-18px_rgba(41,39,39,0.5)] border border-gold/25 flex items-center gap-2">
                   <div className="w-6 h-6 sm:w-7 sm:h-7 bg-cream rounded-lg flex items-center justify-center">
                     <Leaf className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-burgundy" />
                   </div>
@@ -460,7 +460,7 @@ export default async function Home() {
       </section>
 
       {/* ==================== 2. Stats ==================== */}
-      <section className="px-4 pb-10 sm:pb-12 md:pb-16">
+      <section className="px-4 sm:px-6 pb-10 sm:pb-12 md:pb-16">
         <div className="max-w-6xl mx-auto">
           <div className="relative overflow-hidden bg-ivory-soft/70 backdrop-blur-xl rounded-[20px] sm:rounded-[24px] border border-border-soft/60 shadow-[0_18px_50px_-34px_rgba(41,39,39,0.3)] p-4 sm:p-6 md:p-8">
             <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-l from-transparent via-gold/50 to-transparent" />
@@ -474,7 +474,7 @@ export default async function Home() {
       </section>
 
       {/* ==================== 3. Features ==================== */}
-      <section className="py-8 sm:py-12 md:py-16 px-4">
+      <section className="py-8 sm:py-12 md:py-16 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-8 sm:mb-10">
             <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 bg-ivory-soft/80 backdrop-blur-sm border border-gold/30 rounded-full shadow-sm mb-3 sm:mb-4">
@@ -501,7 +501,7 @@ export default async function Home() {
 
       {/* ==================== 4. Top Products ==================== */}
       {topProducts.length > 0 && (
-        <section className="py-8 sm:py-12 md:py-16 px-4">
+        <section className="py-8 sm:py-12 md:py-16 px-4 sm:px-6">
           <div className="max-w-6xl mx-auto">
             <SectionHeader
               badge="پرفروش‌ترین‌ها"
@@ -512,7 +512,7 @@ export default async function Home() {
               href="/shop"
             />
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
               {topProducts.map((product) => (
                 <Link
                   key={product.id}
@@ -525,7 +525,7 @@ export default async function Home() {
                         src={product.image}
                         alt={product.name}
                         fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        sizes="(max-width: 479px) 100vw, (max-width: 1023px) 50vw, 33vw"
                         className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-105"
                         unoptimized
                       />
@@ -573,7 +573,7 @@ export default async function Home() {
 
       {/* ==================== 5. Categories ==================== */}
       {categories.length > 0 && (
-        <section className="py-8 sm:py-12 md:py-16 px-4">
+        <section className="py-8 sm:py-12 md:py-16 px-4 sm:px-6">
           <div className="max-w-6xl mx-auto">
             <SectionHeader
               badge="دسته‌بندی‌ها"
@@ -619,7 +619,7 @@ export default async function Home() {
 
       {/* ==================== 7. Latest Articles ==================== */}
       {latestArticles.length > 0 && (
-        <section className="py-8 sm:py-12 md:py-16 px-4">
+        <section className="py-8 sm:py-12 md:py-16 px-4 sm:px-6">
           <div className="max-w-6xl mx-auto">
             <SectionHeader
               badge="کتابخانه یادگیری"
@@ -630,7 +630,7 @@ export default async function Home() {
               href="/articles"
             />
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
               {latestArticles.map((article) => (
                 <Link
                   key={article.id}
@@ -643,7 +643,7 @@ export default async function Home() {
                         src={article.image}
                         alt={article.title}
                         fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        sizes="(max-width: 479px) 100vw, (max-width: 1023px) 50vw, 33vw"
                         className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-105"
                         unoptimized
                       />
@@ -677,7 +677,7 @@ export default async function Home() {
       )}
 
       {/* ==================== 8. Testimonials ==================== */}
-      <section className="py-8 sm:py-12 md:py-16 px-4">
+      <section className="py-8 sm:py-12 md:py-16 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-8 sm:mb-10">
             <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 bg-ivory-soft/80 backdrop-blur-sm border border-gold/30 rounded-full shadow-sm mb-3 sm:mb-4">
@@ -694,7 +694,7 @@ export default async function Home() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
             {testimonials.map((t, idx) => (
               <div
                 key={idx}
@@ -738,7 +738,7 @@ export default async function Home() {
       </section>
 
       {/* ==================== 9. FAQ ==================== */}
-      <section className="py-8 sm:py-12 md:py-16 px-4">
+      <section className="py-8 sm:py-12 md:py-16 px-4 sm:px-6">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-8 sm:mb-10">
             <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 bg-ivory-soft/80 backdrop-blur-sm border border-gold/30 rounded-full shadow-sm mb-3 sm:mb-4">
@@ -764,7 +764,7 @@ export default async function Home() {
       </section>
 
       {/* ==================== 10. Final CTA ==================== */}
-      <section className="py-8 sm:py-12 md:py-16 px-4">
+      <section className="py-8 sm:py-12 md:py-16 px-4 sm:px-6">
         <div className="max-w-5xl mx-auto">
           <div className="relative bg-burgundy rounded-[24px] sm:rounded-[28px] md:rounded-[32px] p-6 sm:p-8 md:p-14 overflow-hidden border border-burgundy-dark/50 shadow-[0_34px_80px_-40px_rgba(86,61,72,0.65)]">
             <div className="absolute -top-16 right-0 w-56 sm:w-80 h-56 sm:h-80 bg-gold/[0.14] rounded-full blur-[90px]" />
@@ -784,17 +784,17 @@ export default async function Home() {
                 کیفیت، ارسال سریع، رضایت شما.
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-2.5 sm:gap-3 justify-center">
+              <div className="flex flex-col xs:flex-row gap-2.5 sm:gap-3 justify-center">
                 <Link
                   href="/shop"
-                  className="group inline-flex items-center justify-center gap-2 bg-ivory hover:bg-gold-soft text-burgundy px-5 sm:px-7 py-3.5 sm:py-4 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 shadow-[0_14px_30px_-16px_rgba(0,0,0,0.7)] hover:-translate-y-0.5 active:translate-y-0"
+                  className="group inline-flex items-center justify-center gap-2 min-h-12 bg-ivory hover:bg-gold-soft text-burgundy px-5 sm:px-7 py-3.5 rounded-full text-sm font-bold transition-all duration-300 shadow-[0_14px_30px_-16px_rgba(0,0,0,0.7)] hover:-translate-y-0.5 active:translate-y-0"
                 >
                   شروع خرید
                   <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:-translate-x-0.5 transition-transform" />
                 </Link>
                 <Link
                   href="/articles"
-                  className="inline-flex items-center justify-center gap-2 bg-transparent border border-ivory/30 hover:border-ivory/70 hover:bg-ivory/10 text-ivory px-5 sm:px-7 py-3.5 sm:py-4 rounded-full text-xs sm:text-sm font-bold transition-all duration-300"
+                  className="inline-flex items-center justify-center gap-2 min-h-12 bg-transparent border border-ivory/30 hover:border-ivory/70 hover:bg-ivory/10 text-ivory px-5 sm:px-7 py-3.5 rounded-full text-sm font-bold transition-all duration-300"
                 >
                   مقالات آموزشی
                 </Link>

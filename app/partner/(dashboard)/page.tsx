@@ -82,11 +82,11 @@ export default async function PartnerDashboard() {
 
         <CopyLink link={shortLink} />
 
-        <div className="flex items-center gap-2 mt-3 text-[10px] text-stone-400 font-medium">
-          <Share2 className="w-3.5 h-3.5" />
-          <span>
+        <div className="flex items-start gap-2 mt-3 text-[10px] text-stone-400 font-medium min-w-0">
+          <Share2 className="w-3.5 h-3.5 mt-0.5 flex-shrink-0" />
+          <span className="min-w-0 break-anywhere">
             لینک جایگزین:{' '}
-            <span dir="ltr" className="font-mono text-stone-500">
+            <span dir="ltr" className="font-mono text-stone-500 break-all">
               {refLink}
             </span>
           </span>
@@ -95,7 +95,7 @@ export default async function PartnerDashboard() {
 
       {/* Stats + Revenue */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div className="lg:col-span-1 relative bg-gradient-to-br from-[#263F37] to-[#1B2E28] text-ivory rounded-[24px] p-6 overflow-hidden shadow-[0_8px_30px_-8px_rgba(38,63,55,0.4)]">
+        <div className="lg:col-span-1 relative bg-gradient-to-br from-[#263F37] to-[#1B2E28] text-ivory rounded-[24px] p-5 sm:p-6 overflow-hidden shadow-[0_8px_30px_-8px_rgba(38,63,55,0.4)]">
           <div className="absolute top-0 right-0 w-40 h-40 bg-[#B69A70]/10 rounded-full blur-3xl" />
           <div className="relative">
             <div className="flex items-center justify-between mb-4">
@@ -104,8 +104,8 @@ export default async function PartnerDashboard() {
               </p>
               <TrendingUp className="w-5 h-5 text-emerald-100/80" />
             </div>
-            <div className="flex items-baseline gap-2">
-              <p className="text-3xl font-black">
+            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+              <p className="text-2xl xs:text-3xl font-black break-words min-w-0">
                 {totalSales.toLocaleString('fa-IR')}
               </p>
               <span className="text-xs text-emerald-100/70 font-medium">تومان</span>
@@ -124,7 +124,7 @@ export default async function PartnerDashboard() {
                 <div className="w-11 h-11 bg-emerald-50 rounded-2xl flex items-center justify-center flex-shrink-0">
                   <Icon className="w-5 h-5 text-forest" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-[11px] text-stone-400 font-medium mb-0.5">
                     {s.label}
                   </p>
@@ -157,10 +157,15 @@ export default async function PartnerDashboard() {
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
+          <>
+            <p className="sm:hidden px-5 pt-3 text-[10px] text-stone-400 font-medium">
+              برای مشاهده کامل جدول، آن را افقی بکشید.
+            </p>
+            <div className="overflow-x-auto slim-scrollbar">
             <table className="w-full text-right min-w-[560px]">
+              <caption className="sr-only">سفارش‌های ثبت‌شده از طریق لینک همکار</caption>
               <thead>
-                <tr className="text-[10px] text-stone-400 font-bold bg-cream/50/50">
+                <tr className="text-[10px] text-stone-400 font-bold bg-cream/60">
                   <th className="p-4 font-bold">مشتری</th>
                   <th className="p-4 font-bold">مبلغ</th>
                   <th className="p-4 font-bold">تاریخ</th>
@@ -202,7 +207,8 @@ export default async function PartnerDashboard() {
                 ))}
               </tbody>
             </table>
-          </div>
+            </div>
+          </>
         )}
       </div>
     </div>

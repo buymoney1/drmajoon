@@ -138,11 +138,12 @@ export default function ArticlesClient({ articles }: { articles: Article[] }) {
    
 
       {/* ==================== Hero Section ==================== */}
-      <section className="pt-10 pb-8 px-4">
+      <section className="pt-8 sm:pt-10 pb-6 sm:pb-8 px-4 sm:px-6">
         <div className="max-w-4xl mx-auto text-center">
+          <span className="eyebrow inline-block text-[9px] text-gold-dark mb-3">JOURNAL</span>
  
 
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-black text-charcoal mb-4 leading-[1.15] tracking-tight">
+          <h1 className="text-2xl xs:text-3xl md:text-4xl lg:text-5xl font-black text-charcoal mb-3 sm:mb-4 leading-[1.15] tracking-tight">
             مقالات{' '}
             <span className="relative inline-block">
               <span className="relative z-10 text-burgundy">نووان</span>
@@ -150,7 +151,7 @@ export default function ArticlesClient({ articles }: { articles: Article[] }) {
             </span>
           </h1>
 
-          <p className="text-stone-500 text-sm md:text-base leading-relaxed max-w-xl mx-auto">
+          <p className="text-stone-500 text-[13px] sm:text-sm md:text-base leading-relaxed max-w-xl mx-auto">
             جدیدترین مقالات علمی و کاربردی در زمینه گیاهان دارویی، طب سنتی و
             سلامتی
           </p>
@@ -158,7 +159,7 @@ export default function ArticlesClient({ articles }: { articles: Article[] }) {
       </section>
 
       {/* ==================== Search ==================== */}
-      <section className="px-4 pb-8">
+      <section className="px-4 sm:px-6 pb-6 sm:pb-8">
         <div className="max-w-lg mx-auto">
           <form
             onSubmit={(e) => e.preventDefault()}
@@ -187,7 +188,7 @@ export default function ArticlesClient({ articles }: { articles: Article[] }) {
       </section>
 
       {/* ==================== Content ==================== */}
-      <section className="px-4 pb-12">
+      <section className="px-4 sm:px-6 pb-12 sm:pb-16">
         <div className="max-w-6xl mx-auto">
           {filtered.length === 0 ? (
             // Empty State
@@ -223,7 +224,7 @@ export default function ArticlesClient({ articles }: { articles: Article[] }) {
                 >
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
                     {featured.image && (
-                      <div className="relative h-64 md:h-auto min-h-[280px] bg-cream/70 overflow-hidden">
+                      <div className="relative h-52 xs:h-64 md:h-auto min-h-[220px] sm:min-h-[280px] bg-cream/70 overflow-hidden">
                         <Image
                           src={featured.image}
                           alt={featured.title}
@@ -242,9 +243,9 @@ export default function ArticlesClient({ articles }: { articles: Article[] }) {
                       </div>
                     )}
 
-                    <div className="p-7 md:p-10 flex flex-col justify-center">
+                    <div className="p-5 xs:p-6 md:p-10 flex flex-col justify-center">
                       {/* Meta */}
-                      <div className="flex items-center gap-4 text-[11px] text-stone-400 mb-4">
+                      <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-[11px] text-stone-400 mb-3 sm:mb-4">
                         <span className="flex items-center gap-1.5">
                           <Calendar className="w-3.5 h-3.5" />
                           {formatPersianDate(featured.createdAt)}
@@ -257,7 +258,7 @@ export default function ArticlesClient({ articles }: { articles: Article[] }) {
                       </div>
 
                       {/* Title */}
-                      <h2 className="text-xl md:text-2xl lg:text-3xl font-black text-charcoal mb-4 leading-tight group-hover:text-forest transition-colors">
+                      <h2 className="text-lg xs:text-xl md:text-2xl lg:text-3xl font-black text-charcoal mb-3 sm:mb-4 leading-tight group-hover:text-forest transition-colors">
                         {featured.title}
                       </h2>
 
@@ -278,7 +279,7 @@ export default function ArticlesClient({ articles }: { articles: Article[] }) {
 
               {/* ========== Rest Articles Grid ========== */}
               {rest.length > 0 && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
                   {rest.map((article) => (
                     <ArticleCard key={article.id} article={article} />
                   ))}
@@ -331,7 +332,7 @@ function ArticleCard({ article }: { article: Article }) {
       </div>
 
       {/* Content */}
-      <div className="p-5">
+      <div className="p-4 sm:p-5">
         {/* Date */}
         <div className="flex items-center gap-1.5 text-[10px] text-stone-400 mb-2.5">
           <Calendar className="w-3 h-3" />

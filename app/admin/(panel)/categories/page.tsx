@@ -104,7 +104,7 @@ export default async function CategoriesPage() {
 
       {/* ==================== Empty State ==================== */}
       {categories.length === 0 ? (
-        <div className="bg-ivory-soft/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-12 sm:p-16 text-center">
+        <div className="bg-ivory-soft/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-8 sm:p-16 text-center">
           <div className="relative inline-block mb-5">
             <div className="w-16 h-16 bg-cream/70 rounded-2xl flex items-center justify-center mx-auto">
               <FolderTree className="w-6 h-6 text-stone-300" />
@@ -131,10 +131,13 @@ export default async function CategoriesPage() {
       ) : (
         /* ==================== Table ==================== */
         <div className="bg-ivory-soft/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] overflow-hidden">
-          <div className="overflow-x-auto scrollbar-hide">
+          <p className="sm:hidden px-4 pt-3 text-[10px] text-stone-400 font-medium">
+            برای مشاهده کامل جدول، آن را افقی بکشید.
+          </p>
+          <div className="overflow-x-auto slim-scrollbar">
             <table className="w-full text-right min-w-[900px]">
               <thead>
-                <tr className="text-[10px] text-stone-400 font-bold bg-cream/50/50">
+                <tr className="text-[10px] text-stone-400 font-bold bg-cream/60">
                   <th className="p-4 font-bold">تصویر</th>
                   <th className="p-4 font-bold">نام</th>
                   <th className="p-4 font-bold">توضیحات</th>

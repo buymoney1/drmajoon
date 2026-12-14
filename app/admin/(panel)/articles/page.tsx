@@ -94,7 +94,7 @@ export default async function ArticlesPage() {
 
       {/* ==================== Empty State ==================== */}
       {articles.length === 0 ? (
-        <div className="bg-ivory-soft/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-12 sm:p-16 text-center">
+        <div className="bg-ivory-soft/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-8 sm:p-16 text-center">
           <div className="relative inline-block mb-5">
             <div className="w-16 h-16 bg-cream/70 rounded-2xl flex items-center justify-center mx-auto">
               <FileText className="w-6 h-6 text-stone-300" />

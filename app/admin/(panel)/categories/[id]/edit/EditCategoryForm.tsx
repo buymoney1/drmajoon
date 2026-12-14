@@ -8,12 +8,14 @@ import {
   ArrowRight,
   Save,
   FolderTree,
-  Image as ImageIcon,
   Trash2,
   Loader2,
   Check,
 } from 'lucide-react'
 import { updateCategory, deleteCategory } from '@/app/actions/category'
+import CategoryImageField, {
+  type MediaItem,
+} from '@/components/admin/CategoryImageField'
 
 // ==================== Constants ====================
 const colorOptions = [
@@ -125,7 +127,13 @@ function ColorPicker({
 }
 
 // ==================== Main ====================
-export default function EditCategoryForm({ category }: { category: any }) {
+export default function EditCategoryForm({
+  category,
+  media = [],
+}: {
+  category: any
+  media?: MediaItem[]
+}) {
   const router = useRouter()
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isDeleting, setIsDeleting] = useState(false)
@@ -133,6 +141,13 @@ export default function EditCategoryForm({ category }: { category: any }) {
   const [selectedColor, setSelectedColor] = useState(
     category.color || 'primary'
   )
+  const [mediaList, setMediaList] = useState<MediaItem[]>(media)
+
+  function addUploadedMedia(item: MediaItem) {
+    setMediaList((prev) =>
+      prev.some((m) => m.id === item.id) ? prev : [item, ...prev]
+    )
+  }
 
   async function handleSubmit(formData: FormData) {
     setIsSubmitting(true)
@@ -309,39 +324,12 @@ export default function EditCategoryForm({ category }: { category: any }) {
             تصویر دسته‌بندی
           </h2>
 
-          <div>
-            <label className="block text-[11px] font-bold text-stone-600 mb-2">
-              آدرس تصویر (URL)
-            </label>
-            <input
-              name="image"
-              type="url"
-              value={imageUrl}
-              onChange={(e) => setImageUrl(e.target.value)}
-              placeholder="https://example.com/image.jpg"
-              className="w-full h-11 px-4 bg-cream/45 rounded-2xl text-xs outline-none placeholder:text-stone-300 text-stone-700 transition-all focus:bg-ivory-soft focus:shadow-sm font-mono"
-              dir="ltr"
-            />
-
-            {imageUrl && (
-              <div className="mt-4 relative w-full h-48 sm:h-56 rounded-[20px] overflow-hidden bg-cream/70 shadow-sm">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={imageUrl}
-                  alt="پیش‌نمایش"
-                  className="w-full h-full object-cover"
-                  onError={(e) => {
-                    ;(e.target as HTMLImageElement).style.display = 'none'
-                  }}
-                />
-              </div>
-            )}
-
-            <div className="flex items-center gap-2 mt-3 text-[10px] text-stone-400 font-medium">
-              <ImageIcon className="w-3.5 h-3.5" />
-              <span>اگر خالی باشد، از آیکون پیش‌فرض استفاده می‌شود.</span>
-            </div>
-          </div>
+          <CategoryImageField
+            value={imageUrl}
+            onChange={setImageUrl}
+            media={mediaList}
+            onUploaded={addUploadedMedia}
+          />
         </div>
 
         {/* ==================== Actions ==================== */}

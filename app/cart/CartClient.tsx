@@ -117,10 +117,11 @@ function CartItem({
 
             <button
               onClick={onRemove}
-              className="p-1.5 text-stone-400 hover:text-burgundy hover:bg-plum-50 rounded-full transition-colors flex-shrink-0 -mt-1 -mr-1"
+              className="w-8 h-8 flex items-center justify-center text-stone-400 hover:text-burgundy hover:bg-plum-50 rounded-full transition-colors flex-shrink-0 -mt-1.5 -mr-1.5"
               title="حذف از سبد"
+              aria-label={`حذف ${item.name} از سبد`}
             >
-              <Trash2 className="w-3.5 h-3.5" />
+              <Trash2 className="w-4 h-4" />
             </button>
           </div>
 
@@ -140,29 +141,31 @@ function CartItem({
           )}
 
           {/* Bottom Row */}
-          <div className="flex items-end justify-between gap-2 mt-auto pt-2.5 border-t border-border-soft/60">
+          <div className="flex flex-wrap items-end justify-between gap-x-2 gap-y-2 mt-auto pt-2.5 border-t border-border-soft/60">
             {/* Quantity */}
             <div className="flex items-center gap-1.5">
               <button
                 onClick={() => onUpdateQuantity(item.quantity - 1)}
                 disabled={item.quantity <= 1}
-                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-cream/70 hover:bg-cream flex items-center justify-center text-stone-600 border border-border-soft/50 transition-all disabled:opacity-40 disabled:cursor-not-allowed active:scale-95"
+                aria-label="کاهش تعداد"
+                className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-cream/70 hover:bg-cream flex items-center justify-center text-stone-600 border border-border-soft/50 transition-all disabled:opacity-40 disabled:cursor-not-allowed active:scale-95"
               >
-                <Minus className="w-3 h-3" />
+                <Minus className="w-3.5 h-3.5" />
               </button>
               <span className="w-7 text-center font-black text-xs text-charcoal">
                 {item.quantity.toLocaleString('fa-IR')}
               </span>
               <button
                 onClick={() => onUpdateQuantity(item.quantity + 1)}
-                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-emerald-50 hover:bg-forest hover:text-ivory flex items-center justify-center text-forest border border-border-soft/50 transition-all active:scale-95"
+                aria-label="افزایش تعداد"
+                className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-emerald-50 hover:bg-forest hover:text-ivory flex items-center justify-center text-forest border border-border-soft/50 transition-all active:scale-95"
               >
-                <Plus className="w-3 h-3" />
+                <Plus className="w-3.5 h-3.5" />
               </button>
             </div>
 
             {/* Price */}
-            <div className="text-left">
+            <div className="text-left mr-auto">
               <p className="text-[10px] text-stone-400 font-medium mb-0.5">
                 {item.price.toLocaleString('fa-IR')} ×{' '}
                 {item.quantity.toLocaleString('fa-IR')}
@@ -332,14 +335,14 @@ export default function CartClient({
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link
                 href="/shop"
-                className="group inline-flex items-center justify-center gap-2 bg-forest hover:bg-forest-dark text-ivory px-6 py-3.5 rounded-full text-xs font-bold transition-all shadow-[0_8px_20px_-6px_rgba(38,63,55,0.5)] hover:-translate-y-0.5 active:translate-y-0"
+                className="group inline-flex items-center justify-center gap-2 min-h-12 bg-forest hover:bg-forest-dark text-ivory px-6 py-3.5 rounded-full text-sm font-bold transition-all shadow-[0_8px_20px_-6px_rgba(38,63,55,0.5)] hover:-translate-y-0.5 active:translate-y-0"
               >
                 <ShoppingCart className="w-4 h-4" />
                 مشاهده فروشگاه
               </Link>
               <Link
                 href="/articles"
-                className="inline-flex items-center justify-center gap-2 bg-transparent border border-burgundy/25 text-burgundy hover:border-burgundy hover:bg-burgundy hover:text-ivory px-6 py-3.5 rounded-full text-xs font-bold transition-all"
+                className="inline-flex items-center justify-center gap-2 min-h-12 bg-transparent border border-burgundy/25 text-burgundy hover:border-burgundy hover:bg-burgundy hover:text-ivory px-6 py-3.5 rounded-full text-sm font-bold transition-all"
               >
                 <BookOpen className="w-4 h-4" />
                 مقالات آموزشی
@@ -368,7 +371,7 @@ export default function CartClient({
       <div className="fixed top-0 right-0 w-[60%] h-[60%] bg-forest/[0.045] rounded-full blur-[150px] pointer-events-none -translate-y-1/4 translate-x-1/4" />
       <div className="fixed bottom-0 left-0 w-[50%] h-[50%] bg-burgundy/[0.035] rounded-full blur-[130px] pointer-events-none translate-y-1/4 -translate-x-1/4" />
 
-      <div className="max-w-6xl mx-auto px-4 pt-6 pb-12 relative z-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-12 sm:pb-16 relative z-10">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
           <div>
@@ -464,7 +467,7 @@ export default function CartClient({
 
                 <button
                   onClick={handleCheckout}
-                  className="group relative w-full overflow-hidden text-ivory py-3.5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all duration-300 active:scale-[0.98] bg-forest hover:bg-burgundy shadow-[0_14px_30px_-14px_rgba(38,63,55,0.8)] mt-2"
+                  className="group relative w-full overflow-hidden text-ivory min-h-12 py-3.5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all duration-300 active:scale-[0.98] bg-forest hover:bg-burgundy shadow-[0_14px_30px_-14px_rgba(38,63,55,0.8)] mt-2"
                 >
                   <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out" />
                   <ArrowRight className="w-4 h-4 rotate-180 relative z-10" />

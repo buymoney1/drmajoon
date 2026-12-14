@@ -36,7 +36,7 @@ export default function AdminPanelLayout({
         </div>
 
         {/* Main */}
-        <main className="flex-1 min-w-0 w-full lg:w-auto px-4 sm:px-6 lg:px-8 pt-[84px] lg:pt-6 pb-6 lg:pb-8">
+        <main className="flex-1 min-w-0 w-full lg:w-auto px-4 sm:px-6 lg:px-8 pt-[80px] lg:pt-6 pb-6 lg:pb-8">
   {children}
 </main>
       </div>

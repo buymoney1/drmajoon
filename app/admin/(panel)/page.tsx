@@ -185,7 +185,7 @@ export default async function AdminDashboard() {
       </div>
 
       {/* ===== Stats Grid ===== */}
-      <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 mb-6 sm:mb-8">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6 sm:mb-8">
         {stats.map((stat) => {
           const Icon = stat.icon
           return (
@@ -200,7 +200,7 @@ export default async function AdminDashboard() {
               <div className="relative">
                 <div className="flex items-start justify-between mb-3.5">
                   <div className="w-10 h-10 sm:w-11 sm:h-11 bg-emerald-50 rounded-2xl flex items-center justify-center transition-transform group-hover:scale-105">
-                    <Icon className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-forest" />
+                    <Icon className="w-[18px] h-[18px] sm:w-5 sm:h-5 text-forest" />
                   </div>
                   <ArrowUpRight className="w-4 h-4 text-stone-300 group-hover:text-forest group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all" />
                 </div>
@@ -219,30 +219,30 @@ export default async function AdminDashboard() {
       {/* ===== Revenue & Status ===== */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5 mb-6 sm:mb-8">
         {/* Revenue Card */}
-        <div className="lg:col-span-2 relative bg-gradient-to-br from-[#263F37] to-[#1B2E28] text-ivory rounded-[24px] p-6 sm:p-8 overflow-hidden shadow-[0_8px_30px_-8px_rgba(38,63,55,0.4)]">
+        <div className="lg:col-span-2 relative bg-gradient-to-br from-[#263F37] to-[#1B2E28] text-ivory rounded-[24px] p-5 sm:p-8 overflow-hidden shadow-[0_8px_30px_-8px_rgba(38,63,55,0.4)]">
           {/* Decorative */}
           <div className="absolute top-0 right-0 w-56 h-56 bg-[#B69A70]/10 rounded-full blur-3xl" />
           <div className="absolute bottom-0 left-0 w-64 h-64 bg-ivory-soft/5 rounded-full blur-3xl" />
 
           <div className="relative">
-            <div className="flex items-center justify-between mb-6">
-              <div>
+            <div className="flex items-center justify-between gap-3 mb-5 sm:mb-6">
+              <div className="min-w-0">
                 <p className="text-emerald-100/70 text-[11px] font-medium mb-1">
                   درآمد کل
                 </p>
-                <div className="flex items-baseline gap-2">
-                  <p className="text-3xl sm:text-4xl font-black">
+                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                  <p className="text-2xl xs:text-3xl sm:text-4xl font-black break-words">
                     {(totalRevenue._sum.totalPrice || 0).toLocaleString(
                       'fa-IR'
                     )}
                   </p>
-                  <span className="text-sm text-emerald-100/70 font-medium">
+                  <span className="text-xs sm:text-sm text-emerald-100/70 font-medium">
                     تومان
                   </span>
                 </div>
               </div>
-              <div className="w-14 h-14 sm:w-16 sm:h-16 bg-ivory-soft/15 rounded-2xl flex items-center justify-center backdrop-blur-md">
-                <TrendingUp className="w-6 h-6 sm:w-7 sm:h-7" />
+              <div className="w-12 h-12 sm:w-16 sm:h-16 bg-ivory-soft/15 rounded-2xl flex items-center justify-center backdrop-blur-md flex-shrink-0">
+                <TrendingUp className="w-5 h-5 sm:w-7 sm:h-7" />
               </div>
             </div>
 
@@ -321,10 +321,14 @@ export default async function AdminDashboard() {
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto scrollbar-hide">
+          <>
+            <p className="sm:hidden px-5 pt-3 text-[10px] text-stone-400 font-medium">
+              برای مشاهده کامل جدول، آن را افقی بکشید.
+            </p>
+            <div className="overflow-x-auto slim-scrollbar">
             <table className="w-full text-right min-w-[600px]">
               <thead>
-                <tr className="text-[10px] text-stone-400 font-bold bg-cream/50/50">
+                <tr className="text-[10px] text-stone-400 font-bold bg-cream/60">
                   <th className="py-3 px-5 font-bold">مشتری</th>
                   <th className="py-3 px-5 font-bold">شماره تماس</th>
                   <th className="py-3 px-5 font-bold">مبلغ</th>
@@ -365,7 +369,8 @@ export default async function AdminDashboard() {
                 ))}
               </tbody>
             </table>
-          </div>
+            </div>
+          </>
         )}
       </div>
     </div>

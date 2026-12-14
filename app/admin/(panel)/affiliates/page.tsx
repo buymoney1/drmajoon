@@ -72,7 +72,7 @@ export default async function AffiliatesPage() {
 
       {/* List */}
       {withStats.length === 0 ? (
-        <div className="bg-ivory-soft/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-12 text-center">
+        <div className="bg-ivory-soft/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-8 sm:p-12 text-center">
           <div className="w-16 h-16 bg-cream/70 rounded-2xl flex items-center justify-center mx-auto mb-5">
             <UserPlus className="w-6 h-6 text-stone-300" />
           </div>

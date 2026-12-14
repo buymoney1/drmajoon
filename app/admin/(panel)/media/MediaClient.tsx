@@ -376,7 +376,7 @@ export default function MediaClient({
         </div>
 
         {/* View Mode */}
-        <div className="flex items-center gap-1 bg-cream/70/80 p-1 rounded-full flex-shrink-0 self-end sm:self-auto">
+        <div className="flex items-center gap-1 bg-cream/70 p-1 rounded-full flex-shrink-0 self-end sm:self-auto">
           <button
             type="button"
             onClick={() => setViewMode('grid')}
@@ -445,7 +445,7 @@ export default function MediaClient({
 
       {/* ==================== Content ==================== */}
       {filteredMedia.length === 0 ? (
-        <div className="bg-ivory-soft/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-12 sm:p-16 text-center">
+        <div className="bg-ivory-soft/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-8 sm:p-16 text-center">
           <div className="relative inline-block mb-5">
             <div className="w-16 h-16 bg-cream/70 rounded-2xl flex items-center justify-center mx-auto">
               <ImageIcon className="w-6 h-6 text-stone-300" />
@@ -561,10 +561,13 @@ export default function MediaClient({
       ) : (
         /* ==================== List View ==================== */
         <div className="bg-ivory-soft/85 backdrop-blur-xl rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.03)] overflow-hidden">
-          <div className="overflow-x-auto scrollbar-hide">
+          <p className="sm:hidden px-4 pt-3 text-[10px] text-stone-400 font-medium">
+            برای مشاهده کامل جدول، آن را افقی بکشید.
+          </p>
+          <div className="overflow-x-auto slim-scrollbar">
             <table className="w-full text-right min-w-[700px]">
               <thead>
-                <tr className="text-[10px] text-stone-400 font-bold bg-cream/50/50">
+                <tr className="text-[10px] text-stone-400 font-bold bg-cream/60">
                   <th className="p-4 w-12"></th>
                   <th className="p-4 font-bold">تصویر</th>
                   <th className="p-4 font-bold">نام فایل</th>
@@ -694,11 +697,14 @@ export default function MediaClient({
       {/* ==================== Delete Modal ==================== */}
       {deleteConfirm && (
         <div
-          className="fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-fade"
           onClick={() => setDeleteConfirm(null)}
         >
           <div
-            className="bg-ivory-soft rounded-[24px] shadow-2xl shadow-black/10 p-6 max-w-md w-full"
+            role="dialog"
+            aria-modal="true"
+            aria-label="حذف تصویر"
+            className="bg-ivory-soft rounded-[20px] sm:rounded-[24px] shadow-2xl shadow-black/10 p-5 sm:p-6 max-w-md w-full"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3 mb-4">
@@ -722,14 +728,14 @@ export default function MediaClient({
               <button
                 type="button"
                 onClick={() => handleDelete(deleteConfirm)}
-                className="flex-1 bg-burgundy hover:bg-burgundy-dark text-ivory py-3 rounded-2xl text-xs font-bold transition-all active:scale-[0.98]"
+                className="flex-1 min-h-12 bg-burgundy hover:bg-burgundy-dark text-ivory py-3 rounded-2xl text-xs font-bold transition-all active:scale-[0.98]"
               >
                 حذف کن
               </button>
               <button
                 type="button"
                 onClick={() => setDeleteConfirm(null)}
-                className="flex-1 bg-cream/70 hover:bg-stone-200 text-stone-600 py-3 rounded-2xl text-xs font-bold transition-all active:scale-[0.98]"
+                className="flex-1 min-h-12 bg-cream/70 hover:bg-stone-200 text-stone-600 py-3 rounded-2xl text-xs font-bold transition-all active:scale-[0.98]"
               >
                 انصراف
               </button>
@@ -741,11 +747,14 @@ export default function MediaClient({
       {/* ==================== Edit Alt Modal ==================== */}
       {editingId && (
         <div
-          className="fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-fade"
           onClick={() => setEditingId(null)}
         >
           <div
-            className="bg-ivory-soft rounded-[24px] shadow-2xl shadow-black/10 p-6 max-w-md w-full"
+            role="dialog"
+            aria-modal="true"
+            aria-label="ویرایش متن جایگزین"
+            className="bg-ivory-soft rounded-[20px] sm:rounded-[24px] shadow-2xl shadow-black/10 p-5 sm:p-6 max-w-md w-full"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3 mb-5">
@@ -784,7 +793,7 @@ export default function MediaClient({
               <button
                 type="button"
                 onClick={() => setEditingId(null)}
-                className="flex-1 bg-cream/70 hover:bg-stone-200 text-stone-600 py-3 rounded-2xl text-xs font-bold transition-all active:scale-[0.98]"
+                className="flex-1 min-h-12 bg-cream/70 hover:bg-stone-200 text-stone-600 py-3 rounded-2xl text-xs font-bold transition-all active:scale-[0.98]"
               >
                 انصراف
               </button>

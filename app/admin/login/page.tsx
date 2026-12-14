@@ -61,7 +61,7 @@ export default function AdminLogin() {
   return (
     <div
       dir="rtl"
-      className="min-h-screen flex items-center justify-center bg-ivory p-4 relative overflow-hidden selection:bg-burgundy/20"
+      className="min-h-screen flex items-center justify-center bg-ivory px-4 py-8 sm:py-12 relative overflow-hidden selection:bg-burgundy/20"
     >
       {/* ===== Background Texture ===== */}
       <div
@@ -78,7 +78,7 @@ export default function AdminLogin() {
       <div className="fixed bottom-0 left-0 w-[50%] h-[50%] bg-burgundy/[0.035] rounded-full blur-[130px] pointer-events-none translate-y-1/4 -translate-x-1/4" />
 
       {/* ===== Card ===== */}
-      <div className="relative bg-ivory-soft/85 backdrop-blur-xl rounded-[28px] shadow-[0_18px_50px_-34px_rgba(41,39,39,0.3)] w-full max-w-md p-6 sm:p-8 z-10">
+      <div className="relative bg-ivory-soft/85 backdrop-blur-xl rounded-[24px] sm:rounded-[28px] border border-border-soft/60 shadow-[0_18px_50px_-34px_rgba(41,39,39,0.3)] w-full max-w-md p-5 xs:p-6 sm:p-8 z-10">
         {/* Header */}
         <div className="text-center mb-7 relative">
           <div className="relative inline-block mb-4">
@@ -137,7 +137,7 @@ export default function AdminLogin() {
 
           {/* Error */}
           {error && (
-            <div className="bg-plum-50 text-burgundy text-[11px] font-bold p-3 rounded-2xl text-center">
+            <div role="alert" className="bg-plum-50 text-burgundy text-[11px] font-bold p-3 rounded-2xl text-center">
               {error}
             </div>
           )}
@@ -146,7 +146,7 @@ export default function AdminLogin() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="group relative w-full overflow-hidden text-ivory py-3.5 rounded-2xl font-bold text-xs flex items-center justify-center gap-2 transition-all active:scale-[0.98] bg-forest hover:bg-burgundy shadow-[0_8px_20px_-8px_rgba(38,63,55,0.6)] hover:shadow-[0_10px_25px_-8px_rgba(38,63,55,0.7)] disabled:opacity-70 mt-2"
+            className="group relative w-full overflow-hidden text-ivory min-h-12 py-3.5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-[0.98] bg-forest hover:bg-burgundy shadow-[0_8px_20px_-8px_rgba(38,63,55,0.6)] hover:shadow-[0_10px_25px_-8px_rgba(38,63,55,0.7)] disabled:opacity-70 mt-2"
           >
             {isSubmitting ? (
               <>

@@ -202,7 +202,7 @@ export default function CheckoutClient() {
         </h2>
       </div>
 
-      <div className="grid grid-cols-3 sm:grid-cols-4 gap-3 mb-5">
+      <div className="grid grid-cols-2 xs:grid-cols-4 gap-3 mb-5">
         <TrustBadge icon={ShieldCheck} title="پرداخت امن" />
         <TrustBadge icon={BadgeCheck} title="ضمانت اصالت" />
         <TrustBadge icon={Award} title="کیفیت برتر" />
@@ -230,7 +230,7 @@ export default function CheckoutClient() {
       <div className="fixed top-0 right-0 w-[60%] h-[60%] bg-forest/[0.045] rounded-full blur-[150px] pointer-events-none -translate-y-1/4 translate-x-1/4" />
       <div className="fixed bottom-0 left-0 w-[50%] h-[50%] bg-burgundy/[0.035] rounded-full blur-[130px] pointer-events-none translate-y-1/4 -translate-x-1/4" />
 
-      <form onSubmit={handleSubmit} className="max-w-6xl mx-auto px-4 pt-6 pb-12 relative z-10">
+      <form onSubmit={handleSubmit} className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-12 sm:pb-16 relative z-10">
         {/* Header */}
         <div className="mb-6">
           <Link href="/cart" className="inline-flex items-center gap-2 text-stone-500 hover:text-burgundy text-[11px] font-bold mb-3 bg-ivory-soft/70 backdrop-blur-sm px-3 py-1.5 rounded-full shadow-sm">
@@ -245,7 +245,7 @@ export default function CheckoutClient() {
           {/* ==================== Right Column ==================== */}
           <div className="lg:col-span-3 space-y-5">
             {/* ===== Customer Info ===== */}
-            <div className="bg-ivory-soft/85 backdrop-blur-xl rounded-[24px] border border-border-soft/70 shadow-[0_18px_50px_-34px_rgba(41,39,39,0.3)] p-5 sm:p-6">
+            <div className="bg-ivory-soft/85 backdrop-blur-xl rounded-[24px] border border-border-soft/70 shadow-[0_18px_50px_-34px_rgba(41,39,39,0.3)] p-4 xs:p-5 sm:p-6">
               <h2 className="flex items-center gap-2.5 font-black text-sm text-charcoal mb-5">
                 <div className="w-9 h-9 bg-cream/80 rounded-xl flex items-center justify-center">
                   <User className="w-4 h-4 text-forest" />
@@ -253,7 +253,7 @@ export default function CheckoutClient() {
                 اطلاعات خریدار
               </h2>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Name */}
                 <div>
                   <label className="block text-[11px] font-bold text-stone-600 mb-2">
@@ -331,7 +331,7 @@ export default function CheckoutClient() {
                 </div>
 
                 {/* Address */}
-                <div className="md:col-span-2">
+                <div className="sm:col-span-2">
                   <label className="block text-[11px] font-bold text-stone-600 mb-2">
                     آدرس کامل <span className="text-burgundy">*</span>
                   </label>
@@ -346,7 +346,7 @@ export default function CheckoutClient() {
                 </div>
 
                 {/* Postal Code */}
-                <div className="md:col-span-2">
+                <div className="sm:col-span-2">
                   <label className="block text-[11px] font-bold text-stone-600 mb-2">
                     کد پستی <span className="text-stone-400 font-medium">(اختیاری)</span>
                   </label>
@@ -361,7 +361,7 @@ export default function CheckoutClient() {
                 </div>
 
                 {/* Note */}
-                <div className="md:col-span-2">
+                <div className="sm:col-span-2">
                   <label className="block text-[11px] font-bold text-stone-600 mb-2">
                     توضیحات سفارش <span className="text-stone-400 font-medium">(اختیاری)</span>
                   </label>
@@ -459,7 +459,7 @@ export default function CheckoutClient() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="group relative w-full overflow-hidden text-ivory py-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-[0.98] bg-gradient-to-r from-[#35584B] to-forest shadow-[0_8px_20px_-8px_rgba(38,63,55,0.6)] disabled:opacity-70"
+                className="group relative w-full overflow-hidden text-ivory min-h-12 py-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-[0.98] bg-gradient-to-r from-[#35584B] to-forest shadow-[0_8px_20px_-8px_rgba(38,63,55,0.6)] disabled:opacity-70"
               >
                 {isSubmitting ? (
                   <>

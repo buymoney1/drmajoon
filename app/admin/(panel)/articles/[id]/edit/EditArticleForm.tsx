@@ -71,10 +71,12 @@ function ImageField({
   value,
   onChange,
   media,
+  onUploaded,
 }: {
   value: string
   onChange: (url: string) => void
   media: Media[]
+  onUploaded?: (item: Media) => void
 }) {
   const [mode, setMode] = useState<'picker' | 'url'>('picker')
   const [isPickerOpen, setIsPickerOpen] = useState(false)
@@ -87,7 +89,7 @@ function ImageField({
       </label>
 
       <div className="flex items-center gap-2 mb-3">
-        <div className="inline-flex bg-cream/70/80 p-1 rounded-full">
+        <div className="inline-flex bg-cream/70 p-1 rounded-full">
           <button
             type="button"
             onClick={() => setMode('picker')}
@@ -204,6 +206,7 @@ function ImageField({
         <MediaPicker
           media={media}
           selectedUrl={value}
+          onUploaded={onUploaded}
           onSelect={(url) => {
             onChange(url)
             setIsPickerOpen(false)
@@ -226,6 +229,13 @@ export default function EditArticleForm({
   const router = useRouter()
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [imageUrl, setImageUrl] = useState(article.image || '')
+  const [mediaList, setMediaList] = useState<Media[]>(media)
+
+  function addUploadedMedia(item: Media) {
+    setMediaList((prev) =>
+      prev.some((m) => m.id === item.id) ? prev : [item, ...prev]
+    )
+  }
 
   async function handleSubmit(formData: FormData) {
     setIsSubmitting(true)
@@ -329,7 +339,12 @@ export default function EditArticleForm({
             تصویر مقاله
           </h2>
 
-          <ImageField value={imageUrl} onChange={setImageUrl} media={media} />
+          <ImageField
+            value={imageUrl}
+            onChange={setImageUrl}
+            media={mediaList}
+            onUploaded={addUploadedMedia}
+          />
         </div>
 
         {/* Actions */}

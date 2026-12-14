@@ -92,12 +92,14 @@ export default async function OrderDetailPage({
             <DecorativeCircle size={20} className="absolute -top-1.5 -right-2 text-[#B69A70]/60" />
           </div>
           <div className="min-w-0">
-            <h1 className="text-xl sm:text-2xl font-black text-charcoal">جزئیات سفارش</h1>
+            <h1 className="text-lg sm:text-2xl font-black text-charcoal">جزئیات سفارش</h1>
             <p className="text-[10px] sm:text-[11px] text-stone-400 font-mono line-clamp-1">{order.id}</p>
           </div>
         </div>
 
-        <OrderStatusBadge status={order.status} />
+        <div className="flex-shrink-0">
+          <OrderStatusBadge status={order.status} />
+        </div>
       </div>
 
       {/* Customer Alert */}

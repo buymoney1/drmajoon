@@ -134,9 +134,9 @@ export default function ProductDetailClient({
 
 
 
-      <div className="max-w-6xl mx-auto px-4 pt-6 pb-12 relative z-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-12 sm:pb-16 relative z-10">
         {/* ==================== Breadcrumb ==================== */}
-        <nav className="flex items-center gap-1.5 text-[11px] text-stone-400 mb-6 flex-wrap">
+        <nav className="flex items-center gap-1.5 text-[11px] sm:text-xs text-stone-400 mb-5 sm:mb-6 flex-wrap">
           <Link href="/" className="hover:text-burgundy transition-colors">
             خانه
           </Link>
@@ -148,16 +148,16 @@ export default function ProductDetailClient({
             فروشگاه
           </Link>
           <span className="text-stone-300">/</span>
-          <span className="text-stone-500 truncate max-w-[200px]">
+          <span className="text-stone-500 truncate max-w-[140px] sm:max-w-[240px]">
             {product.name}
           </span>
         </nav>
 
         {/* ==================== Main Grid ==================== */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-8 mb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-8 mb-10 sm:mb-12">
           {/* ========== Image ========== */}
           <div className="bg-ivory-soft/80 backdrop-blur-xl rounded-[24px] sm:rounded-[28px] p-3 sm:p-4 border border-border-soft/70 shadow-[0_16px_44px_-30px_rgba(41,39,39,0.35)]">
-            <div className="relative h-[280px] sm:h-96 md:h-[500px] rounded-[20px] sm:rounded-[24px] overflow-hidden bg-cream group">
+            <div className="relative h-[260px] xs:h-[320px] sm:h-96 md:h-[420px] lg:h-[500px] rounded-[20px] sm:rounded-[24px] overflow-hidden bg-cream group">
               {product.image ? (
                 <Image
                   src={product.image}
@@ -190,7 +190,7 @@ export default function ProductDetailClient({
           </div>
 
           {/* ========== Info ========== */}
-          <div className="bg-ivory-soft/80 backdrop-blur-xl rounded-[24px] sm:rounded-[28px] p-5 sm:p-7 lg:p-8 border border-border-soft/70 shadow-[0_16px_44px_-30px_rgba(41,39,39,0.35)]">
+          <div className="bg-ivory-soft/80 backdrop-blur-xl rounded-[24px] sm:rounded-[28px] p-4 xs:p-5 sm:p-7 lg:p-8 border border-border-soft/70 shadow-[0_16px_44px_-30px_rgba(41,39,39,0.35)]">
             {/* Title */}
             <span className="eyebrow text-[9px] text-gold-dark">NUVAN SELECTION</span>
             <h1 className="text-xl sm:text-2xl md:text-3xl font-black text-charcoal mb-3 mt-1 leading-tight">
@@ -213,12 +213,12 @@ export default function ProductDetailClient({
             </div>
 
             {/* Description */}
-            <p className="text-stone-600 text-sm leading-loose mb-6 text-justify font-medium">
+            <p className="text-stone-600 text-[13px] sm:text-sm leading-loose mb-5 sm:mb-6 text-right sm:text-justify font-medium">
               {product.description}
             </p>
 
             {/* ===== Price Card ===== */}
-            <div className="relative overflow-hidden bg-cream/60 rounded-2xl p-5 mb-6 border border-gold/25">
+            <div className="relative overflow-hidden bg-cream/60 rounded-2xl p-4 sm:p-5 mb-5 sm:mb-6 border border-gold/25">
               <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-l from-transparent via-gold/50 to-transparent" />
               <p className="text-[11px] text-stone-500 font-medium mb-1">
                 قیمت محصول
@@ -243,17 +243,19 @@ export default function ProductDetailClient({
                   type="button"
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
                   disabled={quantity <= 1}
-                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-cream/70 hover:bg-cream flex items-center justify-center text-stone-600 border border-border-soft/50 transition-all disabled:opacity-40 disabled:cursor-not-allowed active:scale-95"
+                  aria-label="کاهش تعداد"
+                  className="w-11 h-11 rounded-2xl bg-cream/70 hover:bg-cream flex items-center justify-center text-stone-600 border border-border-soft/50 transition-all disabled:opacity-40 disabled:cursor-not-allowed active:scale-95"
                 >
                   <Minus className="w-4 h-4" />
                 </button>
-                <span className="w-14 sm:w-16 text-center font-black text-lg text-charcoal">
+                <span className="w-14 sm:w-16 text-center font-black text-lg text-charcoal" aria-live="polite">
                   {quantity.toLocaleString('fa-IR')}
                 </span>
                 <button
                   type="button"
                   onClick={() => setQuantity(quantity + 1)}
-                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-cream/70 hover:bg-forest hover:text-ivory flex items-center justify-center text-forest border border-border-soft/50 transition-all active:scale-95"
+                  aria-label="افزایش تعداد"
+                  className="w-11 h-11 rounded-2xl bg-cream/70 hover:bg-forest hover:text-ivory flex items-center justify-center text-forest border border-border-soft/50 transition-all active:scale-95"
                 >
                   <Plus className="w-4 h-4" />
                 </button>
@@ -317,7 +319,7 @@ export default function ProductDetailClient({
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
               {relatedProducts.map((p) => (
                 <ProductCard key={p.id} product={p} />
               ))}

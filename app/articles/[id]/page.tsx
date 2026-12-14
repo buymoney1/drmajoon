@@ -152,7 +152,7 @@ export default async function ArticleDetailPage({ params }: Props) {
 
    
 
-        <div className="max-w-6xl mx-auto px-4 pt-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8">
           <div className="flex gap-8">
             {/* ========== Sidebar (Desktop) ========== */}
             <aside className="hidden lg:block w-56 flex-shrink-0">
@@ -199,7 +199,7 @@ export default async function ArticleDetailPage({ params }: Props) {
                   مقالات
                 </Link>
                 <span className="text-stone-300">/</span>
-                <span className="text-stone-500 truncate max-w-[200px]">
+                <span className="text-stone-500 truncate max-w-[140px] sm:max-w-[240px]">
                   {article.title}
                 </span>
               </nav>
@@ -214,12 +214,12 @@ export default async function ArticleDetailPage({ params }: Props) {
               </div>
 
               {/* Title */}
-              <h1 className="text-2xl md:text-3xl lg:text-4xl font-black text-charcoal mb-4 leading-tight">
+              <h1 className="text-[1.4rem] xs:text-2xl md:text-3xl lg:text-4xl font-black text-charcoal mb-4 leading-tight">
                 {article.title}
               </h1>
 
               {/* Meta Row */}
-              <div className="flex flex-wrap items-center gap-5 text-[11px] text-stone-400 py-3 border-y border-border-soft/60 mb-8">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-5 text-[11px] text-stone-400 py-3 border-y border-border-soft/60 mb-6 sm:mb-8">
                 <span className="flex items-center gap-2">
                   <div className="w-7 h-7 rounded-full bg-forest flex items-center justify-center text-[10px] font-bold text-gold-soft shadow-sm">
                     د
@@ -238,7 +238,7 @@ export default async function ArticleDetailPage({ params }: Props) {
 
               {/* Cover Image */}
               {article.image && (
-                <div className="relative w-full h-64 md:h-96 rounded-[24px] overflow-hidden mb-8 bg-stone-50 shadow-lg shadow-black/[0.03]">
+                <div className="relative w-full h-52 xs:h-64 md:h-96 rounded-[20px] sm:rounded-[24px] overflow-hidden mb-6 sm:mb-8 bg-stone-50 shadow-lg shadow-black/[0.03]">
                   <Image
                     src={article.image}
                     alt={article.title}
@@ -253,14 +253,7 @@ export default async function ArticleDetailPage({ params }: Props) {
 
               {/* Content */}
               <div
-                className="prose prose-stone max-w-none leading-loose text-justify whitespace-pre-line
-                  prose-headings:font-black prose-headings:text-stone-900
-                  prose-a:text-burgundy prose-a:no-underline hover:prose-a:text-forest
-                  prose-img:rounded-2xl prose-img:shadow-md
-                  prose-blockquote:border-burgundy prose-blockquote:bg-plum-50
-                  prose-blockquote:rounded-l-xl prose-blockquote:py-1 prose-blockquote:px-4
-                  prose-code:bg-stone-100 prose-code:px-1.5 prose-code:py-0.5
-                  prose-code:rounded-md prose-code:text-xs"
+                className="max-w-none whitespace-pre-line text-[13px] sm:text-sm md:text-base leading-loose sm:leading-[2] text-stone-600 text-right sm:text-justify"
               >
                 {article.content}
               </div>
@@ -296,7 +289,7 @@ export default async function ArticleDetailPage({ params }: Props) {
                     </h2>
                   </div>
 
-                  <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-3 gap-4">
                     {relatedArticles.map((a) => (
                       <Link
                         key={a.id}
@@ -315,7 +308,7 @@ export default async function ArticleDetailPage({ params }: Props) {
                             />
                           </div>
                         )}
-                        <div className="p-5">
+                        <div className="p-4 sm:p-5">
                           <h3 className="text-sm font-bold text-charcoal mb-2 group-hover:text-forest transition-colors line-clamp-2 leading-relaxed">
                             {a.title}
                           </h3>

@@ -16,6 +16,7 @@ import {
   ChevronLeft,
   Users,
   Share2,
+  ImageIcon,
 } from 'lucide-react'
 import { logoutAdmin } from '@/app/actions/auth'
 
@@ -23,6 +24,7 @@ const menuItems = [
   { href: '/admin', label: 'داشبورد', icon: LayoutDashboard },
   { href: '/admin/products', label: 'محصولات', icon: Package },
   { href: '/admin/categories', label: 'دسته‌بندی‌ها', icon: FolderTree },
+  { href: '/admin/media', label: 'کتابخانه رسانه', icon: ImageIcon },
   { href: '/admin/orders', label: 'سفارشات', icon: ShoppingCart },
   { href: '/admin/customers', label: 'مشتریان (CRM)', icon: Users },
   { href: '/admin/affiliates', label: 'همکاران (افرلیت)', icon: Share2 },
@@ -32,11 +34,6 @@ const menuItems = [
 export default function MobileSidebar() {
   const [isOpen, setIsOpen] = useState(false)
   const pathname = usePathname()
-
-  // بستن Drawer در تغییر مسیر
-  useEffect(() => {
-    setIsOpen(false)
-  }, [pathname])
 
   // قفل اسکرول + بستن با Escape
   useEffect(() => {
@@ -56,9 +53,8 @@ export default function MobileSidebar() {
   return (
     <>
       {/* ==================== Top Bar (Mobile) ==================== */}
- {/* ==================== Top Bar (Mobile) ==================== */}
-<header className="lg:hidden fixed top-0 inset-x-0 z-40 px-3 pt-4 pb-3">
-  <div className="bg-ivory-soft/85 backdrop-blur-xl rounded-full shadow-lg shadow-black/[0.03] px-3 py-2 flex items-center justify-between border border-border-soft/70/50">
+      <header className="lg:hidden fixed top-0 inset-x-0 z-40 px-3 pt-3 pb-2">
+  <div className="bg-ivory-soft/90 backdrop-blur-xl rounded-full shadow-lg shadow-black/[0.04] px-3 py-2 flex items-center justify-between border border-border-soft/70">
     {/* Logo */}
     <Link
       href="/"
@@ -81,17 +77,19 @@ export default function MobileSidebar() {
     {/* Menu Toggle */}
     <button
       onClick={() => setIsOpen(true)}
-      className="w-9 h-9 rounded-full bg-emerald-50 hover:bg-emerald-100 flex items-center justify-center text-forest transition-colors active:scale-95"
-      aria-label="منو"
+      className="w-10 h-10 rounded-full bg-emerald-50 hover:bg-emerald-100 flex items-center justify-center text-forest transition-colors active:scale-95"
+      aria-label="باز کردن منوی مدیریت"
+      aria-expanded={isOpen}
+      aria-controls="admin-mobile-drawer"
     >
-      <Menu className="w-4 h-4" />
+      <Menu className="w-5 h-5" />
     </button>
   </div>
 </header>
       {/* ==================== Overlay ==================== */}
       {isOpen && (
         <div
-          className="lg:hidden fixed inset-0 z-50 bg-stone-900/40 backdrop-blur-sm animate-in fade-in duration-200"
+          className="lg:hidden fixed inset-0 z-50 bg-stone-900/40 backdrop-blur-sm animate-fade"
           onClick={() => setIsOpen(false)}
           aria-hidden
         />
@@ -99,6 +97,10 @@ export default function MobileSidebar() {
 
       {/* ==================== Drawer ==================== */}
       <aside
+        id="admin-mobile-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-label="منوی مدیریت"
         className={`lg:hidden fixed top-0 bottom-0 right-0 z-50 w-72 max-w-[85vw] p-3 transition-transform duration-300 ease-out ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
@@ -106,13 +108,13 @@ export default function MobileSidebar() {
       >
         <div className="h-full flex flex-col bg-ivory-soft/95 backdrop-blur-xl rounded-[24px] shadow-2xl shadow-black/10 overflow-hidden">
           {/* Header */}
-          <div className="p-4 pb-3 flex items-center justify-between">
+          <div className="px-4 py-3 flex items-center justify-between flex-shrink-0">
             <Link
               href="/"
               className="flex items-center gap-3 flex-1"
               onClick={() => setIsOpen(false)}
             >
-              <div className="w-11 h-11 bg-forest rounded-2xl flex items-center justify-center shadow-sm">
+              <div className="w-10 h-10 bg-forest rounded-2xl flex items-center justify-center shadow-sm flex-shrink-0">
                 <Leaf className="w-5 h-5 text-ivory" />
               </div>
               <div className="flex-1 min-w-0">
@@ -127,20 +129,20 @@ export default function MobileSidebar() {
 
             <button
               onClick={() => setIsOpen(false)}
-              className="w-9 h-9 rounded-full bg-cream/50 hover:bg-cream/70 flex items-center justify-center text-stone-500 transition-colors active:scale-95 flex-shrink-0"
-              aria-label="بستن"
+              className="w-10 h-10 rounded-full bg-cream/50 hover:bg-cream/70 flex items-center justify-center text-stone-500 transition-colors active:scale-95 flex-shrink-0"
+              aria-label="بستن منو"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
           {/* Nav */}
-          <nav className="flex-1 px-3 pb-3 overflow-y-auto scrollbar-hide">
-            <p className="text-[10px] font-bold text-stone-400 px-3 mb-2 mt-3 tracking-wide">
+          <nav className="flex-1 min-h-0 px-3 pb-3 overflow-y-auto overscroll-contain slim-scrollbar">
+            <p className="text-[10px] font-bold text-stone-400 px-3 mb-2 mt-2 tracking-wide">
               منوی اصلی
             </p>
 
-            <div className="space-y-1">
+            <div className="space-y-0.5">
               {menuItems.map((item) => {
                 const isActive =
                   pathname === item.href ||
@@ -152,10 +154,10 @@ export default function MobileSidebar() {
                     key={item.href}
                     href={item.href}
                     onClick={() => setIsOpen(false)}
-                    className={`group relative flex items-center gap-3 px-3 py-2.5 rounded-2xl transition-all duration-300 ${
+                    className={`group relative flex items-center gap-2.5 px-3 py-2 rounded-2xl transition-all duration-300 ${
                       isActive
                         ? 'bg-gradient-to-l from-emerald-50 to-emerald-50/30 shadow-[0_4px_16px_-6px_rgba(38,63,55,0.18)]'
-                        : 'hover:bg-cream/60/70'
+                        : 'hover:bg-cream/60'
                     }`}
                   >
                     <span
@@ -167,14 +169,14 @@ export default function MobileSidebar() {
                     />
 
                     <div
-                      className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
+                      className={`w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
                         isActive
                           ? 'bg-forest shadow-[0_4px_10px_-2px_rgba(38,63,55,0.45)]'
                           : 'bg-cream/50 group-hover:bg-ivory-soft group-hover:shadow-sm'
                       }`}
                     >
                       <Icon
-                        className={`w-[18px] h-[18px] transition-colors ${
+                        className={`w-4 h-4 transition-colors ${
                           isActive
                             ? 'text-ivory'
                             : 'text-stone-500 group-hover:text-forest'
@@ -202,14 +204,14 @@ export default function MobileSidebar() {
           </nav>
 
           {/* Logout */}
-          <div className="p-3 pt-2">
+          <div className="p-3 pt-2 flex-shrink-0">
             <form action={logoutAdmin}>
               <button
                 type="submit"
-                className="group w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl bg-plum-50/60 hover:bg-plum-50 transition-all duration-300"
+                className="group w-full flex items-center gap-2.5 px-3 py-2 rounded-2xl bg-plum-50/60 hover:bg-plum-50 transition-all duration-300"
               >
-                <div className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 bg-ivory-soft shadow-sm">
-                  <LogOut className="w-[18px] h-[18px] text-burgundy" />
+                <div className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 bg-ivory-soft shadow-sm">
+                  <LogOut className="w-4 h-4 text-burgundy" />
                 </div>
                 <span className="font-bold text-xs text-burgundy">
                   خروج از حساب

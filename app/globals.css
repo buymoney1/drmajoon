@@ -13,6 +13,9 @@
    Muted Gold             #B69A70
    ============================================================ */
 @theme {
+  /* Extra-small breakpoint (Tailwind v4 CSS-first config) */
+  --breakpoint-xs: 30rem;
+
   /* Vazir — self-hosted via next/font/local (font-sans utility) */
   --font-sans: var(--font-vazir), system-ui, -apple-system, sans-serif;
 
@@ -96,6 +99,9 @@
   html {
     scroll-behavior: smooth;
     color-scheme: light;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   body {
@@ -104,6 +110,16 @@
     font-family: var(--font-vazir), system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    overflow-x: clip;
+    min-height: 100dvh;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  img,
+  video,
+  canvas,
+  svg:not([class*="absolute"]) {
+    max-width: 100%;
   }
 
   ::selection {
@@ -114,6 +130,24 @@
   * {
     border-color: var(--color-border-soft);
   }
+
+  /* Accessible, consistent keyboard focus without doubled form rings */
+  :where(a, button, summary, [role="button"]):focus-visible {
+    outline: 2px solid rgba(182, 154, 112, 0.85);
+    outline-offset: 3px;
+    border-radius: 0.75rem;
+  }
+
+}
+
+/* iOS Safari zooms the page when a focused field is smaller than 16px.
+   Keep mobile form controls at 16px, then let utilities take over on ≥640px. */
+@media (max-width: 639px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
 }
 
 /* ===== Container با پدینگ ===== */
@@ -123,6 +157,16 @@
   margin-right: auto;
   padding-left: 1rem;
   padding-right: 1rem;
+}
+
+/* Prevent flex/grid children from forcing horizontal overflow */
+.min-w-0-safe {
+  min-width: 0;
+}
+
+.break-anywhere {
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 @media (min-width: 640px) {
@@ -229,6 +273,16 @@
   to { transform: translateX(100%); }
 }
 
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
 .animate-fadeIn {
   animation: fadeIn 0.5s ease-out both;
 }
@@ -241,11 +295,21 @@
   animation: floatSlow 6s ease-in-out infinite;
 }
 
+.animate-fade {
+  animation: fade 0.2s ease-out both;
+}
+
+.animate-pop {
+  animation: popIn 0.2s ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .animate-fadeIn,
   .animate-fadeUp,
-  .animate-float {
+  .animate-float,
+  .animate-fade,
+  .animate-pop {
     animation: none;
   }
   *,
@@ -255,6 +319,16 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+/* Hide scrollbar but keep scrolling (used in admin nav & tables) */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }
 
 /* ==================== Slim Scrollbar for Horizontal Lists ==================== */

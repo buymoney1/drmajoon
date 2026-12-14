@@ -123,10 +123,14 @@ export default async function AffiliateDetailPage({
             <p className="text-xs text-stone-400 font-medium">هنوز سفارشی ثبت نشده است</p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
+          <>
+            <p className="sm:hidden px-4 pt-3 text-[10px] text-stone-400 font-medium">
+              برای مشاهده کامل جدول، آن را افقی بکشید.
+            </p>
+            <div className="overflow-x-auto slim-scrollbar">
             <table className="w-full text-right min-w-[520px]">
               <thead>
-                <tr className="text-[10px] text-stone-400 font-bold bg-cream/50/50">
+                <tr className="text-[10px] text-stone-400 font-bold bg-cream/60">
                   <th className="p-4 font-bold">مشتری</th>
                   <th className="p-4 font-bold">مبلغ</th>
                   <th className="p-4 font-bold">تاریخ</th>
@@ -166,7 +170,8 @@ export default async function AffiliateDetailPage({
                 ))}
               </tbody>
             </table>
-          </div>
+            </div>
+          </>
         )}
       </div>
     </div>
