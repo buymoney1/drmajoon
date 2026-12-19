@@ -2,6 +2,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  experimental: {
+    serverActions: {
+      // آپلود تصویر تا ۴ مگابایت (به‌همراه سربار multipart)
+      bodySizeLimit: '5mb',
+    },
+  },
   images: {
     remotePatterns: [
       {

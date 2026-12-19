@@ -345,7 +345,7 @@ export default function MediaClient({
                   : 'تصاویر را اینجا رها کنید یا کلیک کنید'}
               </p>
               <p className="text-[10px] sm:text-xs text-stone-400 font-medium">
-                JPG، PNG، WebP، GIF یا SVG — حداکثر ۵ مگابایت
+                JPG، PNG، WebP، GIF یا SVG — حداکثر ۴ مگابایت
               </p>
             </div>
           </div>

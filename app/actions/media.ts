@@ -1,13 +1,29 @@
 'use server'
 import { prisma } from '@/lib/prisma'
 import { revalidatePath } from 'next/cache'
-import { writeFile, unlink, mkdir } from 'fs/promises'
+import { unlink } from 'fs/promises'
 import { existsSync } from 'fs'
 import path from 'path'
+import { randomBytes } from 'crypto'
 
-const UPLOAD_DIR = path.join(process.cwd(), 'public', 'uploads')
-const MAX_FILE_SIZE = 5 * 1024 * 1024 // 5MB
+// مسیر فایل‌های قدیمی (قبل از انتقال به دیتابیس) — فقط برای پاکسازی در لوکال
+const LEGACY_UPLOAD_DIR = path.join(process.cwd(), 'public', 'uploads')
+// حداکثر ۴ مگابایت (محدودیت بدنه‌ی درخواست در Vercel 4.5MB است)
+const MAX_FILE_SIZE = 4 * 1024 * 1024
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/svg+xml']
+
+async function removeLegacyFile(url: string, filename: string) {
+  // فقط فایل‌های ذخیره‌شده در دیسک (نسخه‌های قدیمی) را حذف کن
+  if (!url.startsWith('/uploads/')) return
+  try {
+    const filePath = path.join(LEGACY_UPLOAD_DIR, filename)
+    if (existsSync(filePath)) {
+      await unlink(filePath)
+    }
+  } catch {
+    // روی سرورهای read-only (مثل Vercel) نادیده گرفته می‌شود
+  }
+}
 
 // ===== آپلود تصویر =====
 export async function uploadMedia(formData: FormData) {
@@ -21,17 +37,12 @@ export async function uploadMedia(formData: FormData) {
 
     // بررسی حجم
     if (file.size > MAX_FILE_SIZE) {
-      return { error: 'حجم فایل نباید بیشتر از ۵ مگابایت باشد' }
+      return { error: 'حجم فایل نباید بیشتر از ۴ مگابایت باشد' }
     }
 
     // بررسی نوع فایل
     if (!ALLOWED_TYPES.includes(file.type)) {
       return { error: 'فرمت فایل پشتیبانی نمی‌شود. فقط JPG، PNG، WebP، GIF و SVG مجاز هستند' }
-    }
-
-    // اطمینان از وجود پوشه
-    if (!existsSync(UPLOAD_DIR)) {
-      await mkdir(UPLOAD_DIR, { recursive: true })
     }
 
     // ساخت نام یکتا
@@ -44,19 +55,28 @@ export async function uploadMedia(formData: FormData) {
     const bytes = await file.arrayBuffer()
     const buffer = Buffer.from(bytes)
 
-    // ذخیره روی دیسک
-    const filePath = path.join(UPLOAD_DIR, filename)
-    await writeFile(filePath, buffer)
+    // شناسه ObjectId سازگار با MongoDB (برای ساخت URL یکتا قبل از ذخیره)
+    const id = randomBytes(12).toString('hex')
+    const url = `/api/media/${id}`
 
-    // ذخیره متادیتا در دیتابیس
+    // ذخیره فایل در دیتابیس (روی Vercel فایل‌سیستم قابل نوشتن و پایدار نیست)
     const media = await prisma.media.create({
       data: {
+        id,
         filename,
         originalName: file.name,
-        url: `/uploads/${filename}`,
+        url,
         mimeType: file.type,
         size: file.size,
         alt: alt || null,
+        data: buffer,
+      },
+      select: {
+        id: true,
+        url: true,
+        filename: true,
+        originalName: true,
+        size: true,
       },
     })
 
@@ -64,13 +84,7 @@ export async function uploadMedia(formData: FormData) {
 
     return {
       success: true,
-      media: {
-        id: media.id,
-        url: media.url,
-        filename: media.filename,
-        originalName: media.originalName,
-        size: media.size,
-      },
+      media,
     }
   } catch (error) {
     console.error('Upload error:', error)
@@ -81,16 +95,16 @@ export async function uploadMedia(formData: FormData) {
 // ===== حذف تصویر =====
 export async function deleteMedia(id: string) {
   try {
-    const media = await prisma.media.findUnique({ where: { id } })
+    const media = await prisma.media.findUnique({
+      where: { id },
+      select: { id: true, url: true, filename: true },
+    })
     if (!media) {
       return { error: 'فایل پیدا نشد' }
     }
 
-    // حذف از دیسک
-    const filePath = path.join(UPLOAD_DIR, media.filename)
-    if (existsSync(filePath)) {
-      await unlink(filePath)
-    }
+    // حذف فایل قدیمی از دیسک (در صورت وجود)
+    await removeLegacyFile(media.url, media.filename)
 
     // حذف از دیتابیس
     await prisma.media.delete({ where: { id } })
@@ -125,13 +139,13 @@ export async function updateMedia(id: string, formData: FormData) {
 export async function deleteMultipleMedia(ids: string[]) {
   try {
     for (const id of ids) {
-      const media = await prisma.media.findUnique({ where: { id } })
+      const media = await prisma.media.findUnique({
+        where: { id },
+        select: { id: true, url: true, filename: true },
+      })
       if (!media) continue
 
-      const filePath = path.join(UPLOAD_DIR, media.filename)
-      if (existsSync(filePath)) {
-        await unlink(filePath)
-      }
+      await removeLegacyFile(media.url, media.filename)
 
       await prisma.media.delete({ where: { id } })
     }
