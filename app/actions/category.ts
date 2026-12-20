@@ -56,6 +56,7 @@ export async function createCategory(
     })
 
     revalidatePath('/admin/categories')
+    revalidatePath('/admin/products/new')
     revalidatePath('/shop')
 
     return { success: true }
@@ -108,6 +109,7 @@ export async function updateCategory(
 
     revalidatePath('/admin/categories')
     revalidatePath(`/admin/categories/${id}/edit`)
+    revalidatePath('/admin/products/new')
     revalidatePath('/shop')
 
     return { success: true }
@@ -139,6 +141,7 @@ export async function deleteCategory(id: string): Promise<ActionResult> {
     await prisma.category.delete({ where: { id } })
 
     revalidatePath('/admin/categories')
+    revalidatePath('/admin/products/new')
     revalidatePath('/shop')
 
     return { success: true }
@@ -160,6 +163,7 @@ export async function toggleCategoryStatus(
     })
 
     revalidatePath('/admin/categories')
+    revalidatePath('/admin/products/new')
     revalidatePath('/shop')
 
     return { success: true }
