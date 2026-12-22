@@ -65,6 +65,14 @@ function SummaryItem({ item }: { item: any }) {
       </div>
       <div className="flex-1 min-w-0">
         <p className="font-bold text-[11px] sm:text-xs text-charcoal line-clamp-1">{item.name}</p>
+        {Array.isArray(item.selectedOptions) &&
+          item.selectedOptions.length > 0 && (
+            <p className="text-[9px] text-stone-500 font-medium mt-0.5 line-clamp-1">
+              {item.selectedOptions
+                .map((o: any) => `${o.title}: ${o.value}`)
+                .join(' • ')}
+            </p>
+          )}
         <div className="flex items-center gap-1.5 mt-1">
           <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-plum-50 text-burgundy">
             محصول
@@ -155,6 +163,7 @@ export default function CheckoutClient() {
           quantity: item.quantity,
           weight: item.weight || null,
           type: item.type,
+          options: item.selectedOptions?.length ? item.selectedOptions : undefined,
         })),
       })
 

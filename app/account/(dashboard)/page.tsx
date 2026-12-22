@@ -194,6 +194,12 @@ export default async function AccountDashboard() {
                       <span className="font-bold text-stone-600 line-clamp-1">
                         {item.name}
                         {item.weight ? ` — ${item.weight}` : ''}
+                        {Array.isArray(item.options) &&
+                        (item.options as any[]).length > 0
+                          ? ` — ${(item.options as any[])
+                              .map((o) => `${o.title}: ${o.value}`)
+                              .join('، ')}`
+                          : ''}
                       </span>
                       <span className="text-stone-400 font-medium flex-shrink-0">
                         {item.quantity.toLocaleString('fa-IR')} ×{' '}

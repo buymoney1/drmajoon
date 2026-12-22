@@ -22,6 +22,7 @@ export type CreateOrderInput = {
     quantity: number
     weight?: string | null
     type?: string
+    options?: { title: string; value: string }[] | null
   }[]
 }
 
@@ -52,6 +53,64 @@ export async function createOrder(input: CreateOrderInput) {
 
     if (!items || items.length === 0) {
       return { error: 'سبد خرید خالی است' }
+    }
+
+    // اعتبارسنجی گزینه‌های اجباری محصولات (سمت سرور)
+    const productCache = new Map<string, any>()
+    const validatedItems: typeof items = []
+
+    for (const item of items) {
+      let cleanedOptions: { title: string; value: string }[] | undefined
+
+      if (item.productId) {
+        let product = productCache.get(item.productId)
+        if (product === undefined) {
+          product = await prisma.product.findUnique({
+            where: { id: item.productId },
+            select: { id: true, name: true, options: true },
+          })
+          productCache.set(item.productId, product)
+        }
+
+        if (product) {
+          const groups: { title: string; values: string[] }[] = Array.isArray(
+            product.options
+          )
+            ? product.options
+                .filter(
+                  (g: any) =>
+                    g &&
+                    typeof g.title === 'string' &&
+                    g.title.trim() &&
+                    Array.isArray(g.values) &&
+                    g.values.length > 0
+                )
+                .map((g: any) => ({
+                  title: String(g.title).trim(),
+                  values: g.values.map((v: any) => String(v)),
+                }))
+            : []
+
+          if (groups.length > 0) {
+            const chosen: { title: string; value: string }[] = []
+            for (const group of groups) {
+              const submitted = Array.isArray(item.options)
+                ? item.options.find((o) => o && o.title === group.title)
+                : undefined
+
+              if (!submitted || !group.values.includes(submitted.value)) {
+                return {
+                  error: `لطفاً گزینه «${group.title}» را برای «${product.name}» انتخاب کنید`,
+                }
+              }
+              chosen.push({ title: group.title, value: submitted.value })
+            }
+            cleanedOptions = chosen
+          }
+        }
+      }
+
+      validatedItems.push({ ...item, options: cleanedOptions })
     }
 
     // 🔥 Upsert Customer (بر اساس شماره تلفن یکتا)
@@ -127,13 +186,14 @@ export async function createOrder(input: CreateOrderInput) {
         status: 'PENDING',
         affiliateId,
         items: {
-          create: items.map((item) => ({
+          create: validatedItems.map((item) => ({
             productId: item.productId || null,
             name: item.name,
             price: item.price,
             quantity: item.quantity,
             weight: item.weight || null,
             type: item.type || 'product',
+            options: item.options?.length ? item.options : undefined,
           })),
         },
       },

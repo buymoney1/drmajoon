@@ -68,14 +68,19 @@ export default function MediaPicker({
   onClose,
   selectedUrl,
   onUploaded,
+  multiSelect = false,
+  onSelectMultiple,
 }: {
   media: Media[]
   onSelect: (url: string) => void
   onClose: () => void
   selectedUrl?: string
   onUploaded?: (item: Media) => void
+  multiSelect?: boolean
+  onSelectMultiple?: (urls: string[]) => void
 }) {
   const [search, setSearch] = useState('')
+  const [pickedUrls, setPickedUrls] = useState<string[]>([])
   const [items, setItems] = useState<Media[]>(media)
   const [isUploading, setIsUploading] = useState(false)
   const [uploadProgress, setUploadProgress] = useState(0)
@@ -158,7 +163,15 @@ export default function MediaPicker({
     }
 
     // Select the first uploaded image right away so it can be used
-    if (firstUrl) onSelect(firstUrl)
+    if (multiSelect) {
+      if (added.length > 0) {
+        setPickedUrls((prev) =>
+          Array.from(new Set([...prev, ...added.map((a) => a.url)]))
+        )
+      }
+    } else if (firstUrl) {
+      onSelect(firstUrl)
+    }
   }
 
   function openFileDialog() {
@@ -374,12 +387,24 @@ export default function MediaPicker({
               </button>
 
               {filtered.map((item) => {
-                const isSelected = selectedUrl === item.url
+                const isSelected = multiSelect
+                  ? pickedUrls.includes(item.url)
+                  : selectedUrl === item.url
                 return (
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => onSelect(item.url)}
+                    onClick={() => {
+                      if (multiSelect) {
+                        setPickedUrls((prev) =>
+                          prev.includes(item.url)
+                            ? prev.filter((u) => u !== item.url)
+                            : [...prev, item.url]
+                        )
+                      } else {
+                        onSelect(item.url)
+                      }
+                    }}
                     className={`group relative aspect-square rounded-2xl overflow-hidden transition-all duration-300 ${
                       isSelected
                         ? 'ring-2 ring-[#263F37] ring-offset-2 shadow-[0_8px_20px_-8px_rgba(38,63,55,0.4)]'
@@ -428,13 +453,30 @@ export default function MediaPicker({
         <div className="p-3.5 sm:p-4 border-t border-border-soft/60 bg-cream/60 flex items-center justify-between gap-2 flex-wrap">
           <div className="flex items-center gap-2 text-[10px] text-stone-400 font-medium">
             <Sparkles className="w-3 h-3 text-[#B69A70]" />
-            برای انتخاب روی تصویر کلیک کنید — یا تصویر جدید آپلود کنید
+            {multiSelect
+              ? 'برای انتخاب چند تصویر روی آن‌ها کلیک کنید'
+              : 'برای انتخاب روی تصویر کلیک کنید — یا تصویر جدید آپلود کنید'}
           </div>
-          {selectedUrl && (
-            <div className="flex items-center gap-1.5 text-[10px] font-bold text-forest bg-emerald-50 px-2.5 py-1 rounded-full">
-              <Check className="w-3 h-3" strokeWidth={3} />
-              تصویر انتخاب شده
-            </div>
+          {multiSelect ? (
+            <button
+              type="button"
+              onClick={() => {
+                onSelectMultiple?.(pickedUrls)
+                onClose()
+              }}
+              disabled={pickedUrls.length === 0}
+              className="inline-flex items-center justify-center gap-1.5 min-h-10 px-4 rounded-full bg-forest hover:bg-burgundy text-ivory text-[11px] font-bold transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              <Check className="w-3.5 h-3.5" strokeWidth={3} />
+              افزودن{pickedUrls.length > 0 ? ` (${pickedUrls.length.toLocaleString('fa-IR')})` : ''}
+            </button>
+          ) : (
+            selectedUrl && (
+              <div className="flex items-center gap-1.5 text-[10px] font-bold text-forest bg-emerald-50 px-2.5 py-1 rounded-full">
+                <Check className="w-3 h-3" strokeWidth={3} />
+                تصویر انتخاب شده
+              </div>
+            )
           )}
         </div>
       </div>

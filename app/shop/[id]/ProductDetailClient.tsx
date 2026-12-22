@@ -91,20 +91,68 @@ export default function ProductDetailClient({
   const { addToCart } = useCart()
   const router = useRouter()
 
+  const gallery: string[] =
+    Array.isArray(product.images) && product.images.filter(Boolean).length > 0
+      ? product.images.filter(Boolean)
+      : product.image
+        ? [product.image]
+        : []
+  const [activeImageIndex, setActiveImageIndex] = useState(0)
+  const activeImage = gallery[activeImageIndex] || gallery[0]
+
+  const optionGroups: { title: string; values: string[] }[] = Array.isArray(
+    product.options
+  )
+    ? product.options
+        .filter(
+          (g: any) =>
+            g &&
+            typeof g.title === 'string' &&
+            g.title.trim() &&
+            Array.isArray(g.values) &&
+            g.values.length > 0
+        )
+        .map((g: any) => ({
+          title: String(g.title).trim(),
+          values: g.values.map((v: any) => String(v)),
+        }))
+    : []
+  const [selectedOptions, setSelectedOptions] = useState<
+    Record<string, string>
+  >({})
+
   const handleAddToCart = () => {
+    const missingGroup = optionGroups.find(
+      (group) => !selectedOptions[group.title]
+    )
+    if (missingGroup) {
+      toast.error(`لطفاً گزینه «${missingGroup.title}» را انتخاب کنید`)
+      return
+    }
+
+    const chosenOptions = optionGroups.map((group) => ({
+      title: group.title,
+      value: selectedOptions[group.title],
+    }))
+
     addToCart({
       type: 'product',
       name: product.name,
-      image: product.image,
+      image: activeImage || product.image,
       price: product.price,
       quantity,
       productId: product.id,
+      selectedOptions: chosenOptions,
     })
+
+    const optionsText = chosenOptions
+      .map((o) => `${o.title}: ${o.value}`)
+      .join(' • ')
 
     toast.success(
       `${quantity.toLocaleString('fa-IR')} عدد ${product.name} به سبد اضافه شد`,
       {
-        description: `مبلغ: ${(product.price * quantity).toLocaleString('fa-IR')} تومان`,
+        description: `${optionsText ? optionsText + ' • ' : ''}مبلغ: ${(product.price * quantity).toLocaleString('fa-IR')} تومان`,
         action: {
           label: 'مشاهده سبد',
           onClick: () => router.push('/cart'),
@@ -158,9 +206,9 @@ export default function ProductDetailClient({
           {/* ========== Image ========== */}
           <div className="bg-ivory-soft/80 backdrop-blur-xl rounded-[24px] sm:rounded-[28px] p-3 sm:p-4 border border-border-soft/70 shadow-[0_16px_44px_-30px_rgba(41,39,39,0.35)]">
             <div className="relative h-[260px] xs:h-[320px] sm:h-96 md:h-[420px] lg:h-[500px] rounded-[20px] sm:rounded-[24px] overflow-hidden bg-cream group">
-              {product.image ? (
+              {activeImage ? (
                 <Image
-                  src={product.image}
+                  src={activeImage}
                   alt={product.name}
                   fill
                   priority
@@ -187,6 +235,32 @@ export default function ProductDetailClient({
                 className="absolute bottom-4 left-4 text-ivory/40 hidden sm:block"
               />
             </div>
+
+            {/* Gallery thumbnails */}
+            {gallery.length > 1 && (
+              <div className="mt-3 flex gap-2 overflow-x-auto slim-scrollbar pb-1">
+                {gallery.map((url, index) => (
+                  <button
+                    key={`${url}-${index}`}
+                    type="button"
+                    onClick={() => setActiveImageIndex(index)}
+                    className={`relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden flex-shrink-0 bg-cream/70 transition-all ${
+                      index === activeImageIndex
+                        ? 'ring-2 ring-forest ring-offset-2'
+                        : 'opacity-70 hover:opacity-100'
+                    }`}
+                    aria-label={`تصویر ${(index + 1).toLocaleString('fa-IR')}`}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={url}
+                      alt={`${product.name} - تصویر ${index + 1}`}
+                      className="w-full h-full object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* ========== Info ========== */}
@@ -232,6 +306,59 @@ export default function ProductDetailClient({
                 </span>
               </div>
             </div>
+
+            {/* ===== Product Options ===== */}
+            {optionGroups.length > 0 && (
+              <div className="mb-5 sm:mb-6 space-y-4">
+                {optionGroups.map((group) => {
+                  const selectedValue = selectedOptions[group.title]
+                  return (
+                    <div key={group.title}>
+                      <div className="flex items-center justify-between gap-2 mb-2.5">
+                        <label className="text-xs font-black text-stone-700">
+                          {group.title}{' '}
+                          <span className="text-burgundy">*</span>
+                        </label>
+                        {selectedValue ? (
+                          <span className="text-[10px] font-bold text-forest bg-emerald-50 px-2.5 py-1 rounded-full">
+                            انتخاب: {selectedValue}
+                          </span>
+                        ) : (
+                          <span className="text-[10px] font-medium text-stone-400">
+                            انتخاب الزامی
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {group.values.map((value) => {
+                          const isSelected = selectedValue === value
+                          return (
+                            <button
+                              key={value}
+                              type="button"
+                              onClick={() =>
+                                setSelectedOptions((prev) => ({
+                                  ...prev,
+                                  [group.title]: value,
+                                }))
+                              }
+                              className={`min-h-10 px-4 rounded-2xl text-[11px] font-bold border transition-all active:scale-95 ${
+                                isSelected
+                                  ? 'bg-forest text-ivory border-forest shadow-[0_6px_16px_-8px_rgba(38,63,55,0.7)]'
+                                  : 'bg-cream/60 text-stone-600 border-border-soft/70 hover:border-forest/40 hover:bg-emerald-50/60'
+                              }`}
+                              aria-pressed={isSelected}
+                            >
+                              {value}
+                            </button>
+                          )
+                        })}
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+            )}
 
             {/* ===== Quantity ===== */}
             <div className="mb-6">

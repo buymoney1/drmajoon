@@ -3,6 +3,11 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react'
 
 // ==================== Types ====================
+export type SelectedOption = {
+  title: string
+  value: string
+}
+
 export type CartItem = {
   id: string
   name: string
@@ -13,6 +18,7 @@ export type CartItem = {
   productId?: string | null
   weight?: string | null
   items?: any[]
+  selectedOptions?: SelectedOption[]
 }
 
 type CartContextType = {
@@ -37,6 +43,15 @@ const STORAGE_KEY = 'cart'
 // ==================== Helper ====================
 function generateId(): string {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`
+}
+
+function optionsKey(options?: SelectedOption[]): string {
+  if (!options || options.length === 0) return ''
+  return JSON.stringify(
+    [...options]
+      .map((o) => ({ title: o.title, value: o.value }))
+      .sort((a, b) => a.title.localeCompare(b.title))
+  )
 }
 
 // ==================== Provider ====================
@@ -82,8 +97,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
       const quantity = item.quantity ?? 1
 
       // بررسی: آیا محصولی با همین مشخصات قبلاً اضافه شده؟
+      const itemKey = optionsKey(item.selectedOptions)
       const existingIndex = prev.findIndex(
-        (i) => i.productId === item.productId
+        (i) =>
+          i.productId === item.productId &&
+          optionsKey(i.selectedOptions) === itemKey
       )
 
       if (existingIndex !== -1) {
@@ -109,6 +127,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
           productId: item.productId ?? null,
           weight: item.weight ?? null,
           items: item.items ?? [],
+          selectedOptions: item.selectedOptions ?? [],
         },
       ]
     })

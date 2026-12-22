@@ -224,6 +224,17 @@ export default async function OrderDetailPage({
                       {item.weight} گرم
                     </span>
                   )}
+                  {Array.isArray(item.options) &&
+                    (item.options as { title: string; value: string }[]).map(
+                      (opt, idx) => (
+                        <span
+                          key={`${opt.title}-${opt.value}-${idx}`}
+                          className="inline-flex items-center gap-1 text-[10px] font-bold text-forest bg-emerald-50 px-2 py-0.5 rounded-full"
+                        >
+                          {opt.title}: {opt.value}
+                        </span>
+                      )
+                    )}
                   <span className="inline-flex items-center gap-1 text-[10px] font-bold text-stone-500 bg-ivory-soft px-2 py-0.5 rounded-full">
                     × {item.quantity.toLocaleString('fa-IR')}
                   </span>

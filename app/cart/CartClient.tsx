@@ -130,6 +130,23 @@ function CartItem({
             {item.name}
           </h3>
 
+          {/* Selected options */}
+          {Array.isArray(item.selectedOptions) &&
+            item.selectedOptions.length > 0 && (
+              <div className="flex flex-wrap gap-1.5 mb-2">
+                {item.selectedOptions.map(
+                  (opt: { title: string; value: string }, idx: number) => (
+                    <span
+                      key={`${opt.title}-${opt.value}-${idx}`}
+                      className="inline-flex items-center text-[9px] sm:text-[10px] font-bold text-stone-600 bg-cream/70 px-2 py-0.5 rounded-full"
+                    >
+                      {opt.title}: {opt.value}
+                    </span>
+                  )
+                )}
+              </div>
+            )}
+
           {/* Price change alert */}
           {priceChanged && (
             <div className="flex items-start gap-1.5 bg-gold/10 border border-gold/20 rounded-xl p-2 mb-2">
