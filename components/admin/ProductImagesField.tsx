@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Image as ImageIcon, X, Check, Star, Plus, Upload, Link as LinkIcon } from 'lucide-react'
+import { Image as ImageIcon, Check, Star, Plus, Upload, Link as LinkIcon, Trash2 } from 'lucide-react'
 import MediaPicker from '@/components/admin/MediaPicker'
 
 type Media = {
@@ -90,27 +90,31 @@ export default function ProductImagesField({
                   تصویر اصلی
                 </span>
               )}
-              <div className="absolute inset-0 bg-gradient-to-t from-stone-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-              <div className="absolute bottom-2 inset-x-2 flex items-center justify-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                {index !== 0 && (
-                  <button
-                    type="button"
-                    onClick={() => setMainImage(index)}
-                    className="w-8 h-8 rounded-full bg-ivory-soft text-forest flex items-center justify-center hover:scale-110 transition-transform shadow-md"
-                    title="تعیین به عنوان تصویر اصلی"
-                  >
-                    <Check className="w-3.5 h-3.5" strokeWidth={3} />
-                  </button>
-                )}
+              <div className="absolute inset-0 bg-gradient-to-t from-stone-900/60 via-transparent to-transparent opacity-0 sm:group-hover:opacity-100 transition-opacity pointer-events-none" />
+
+              {/* حذف تصویر — همیشه نمایان (به‌خصوص موبایل) */}
+              <button
+                type="button"
+                onClick={() => removeImage(index)}
+                className="absolute top-2 left-2 z-10 w-8 h-8 rounded-full bg-burgundy hover:bg-burgundy-dark active:scale-90 text-ivory flex items-center justify-center transition-all shadow-lg shadow-black/25"
+                title="حذف تصویر"
+                aria-label="حذف تصویر"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+              </button>
+
+              {/* تعیین به عنوان تصویر اصلی */}
+              {index !== 0 && (
                 <button
                   type="button"
-                  onClick={() => removeImage(index)}
-                  className="w-8 h-8 rounded-full bg-ivory-soft text-burgundy flex items-center justify-center hover:scale-110 transition-transform shadow-md"
-                  title="حذف تصویر"
+                  onClick={() => setMainImage(index)}
+                  className="absolute bottom-2 left-2 z-10 inline-flex items-center gap-1 h-8 px-2.5 rounded-full bg-ivory-soft/95 hover:bg-ivory text-forest text-[9px] font-bold shadow-md transition-all active:scale-95 opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+                  title="تعیین به عنوان تصویر اصلی"
                 >
-                  <X className="w-3.5 h-3.5" />
+                  <Check className="w-3 h-3" strokeWidth={3} />
+                  اصلی
                 </button>
-              </div>
+              )}
             </div>
           ))}
         </div>
